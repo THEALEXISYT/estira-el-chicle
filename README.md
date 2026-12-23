@@ -12,7 +12,7 @@
   <img src="assets/en/insignia-pruebas.svg" alt="80 tests passing">
 </p>
 
-<p align="center"><b>A Claude Code plugin that uses the strong model only where it is needed.</b><br>
+<p align="center"><b>A Claude Code plugin that saves tokens and stretches your usage limits: the strong model only where it is needed.</b><br>
 It works as soon as you install it, and everything can be changed.</p>
 
 > **Beta.** It is being improved little by little, all the time. It may get things wrong: if something looks off or you have an idea, [leave a suggestion](https://github.com/THEALEXISYT/estira-el-chicle/issues/new).

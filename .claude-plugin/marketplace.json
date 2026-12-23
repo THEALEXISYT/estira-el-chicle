@@ -7,7 +7,19 @@
     {
       "name": "estira-el-chicle",
       "source": "./estira-el-chicle",
-      "description": "Más Claude con el mismo plan: elige el modelo y el esfuerzo según la tarea."
+      "description": "Stretch your Claude Code usage limits: picks the model and effort for each task to save tokens. English & Español.",
+      "keywords": [
+        "claude-code",
+        "token-saving",
+        "token-optimization",
+        "usage-limits",
+        "cost-optimization",
+        "model-selection",
+        "effort-level",
+        "productivity",
+        "spanish",
+        "english"
+      ]
     }
   ]
 }

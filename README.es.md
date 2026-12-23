@@ -12,7 +12,7 @@
   <img src="assets/insignia-pruebas.svg" alt="80 pruebas superadas">
 </p>
 
-<p align="center"><b>Un plugin para Claude Code que pone el modelo fuerte solo donde hace falta.</b><br>
+<p align="center"><b>Un plugin para Claude Code que ahorra tokens y estira tus límites de uso: el modelo fuerte solo donde hace falta.</b><br>
 Funciona nada más instalarlo y todo se puede cambiar.</p>
 
 > **Beta.** Se va mejorando poco a poco, todo el rato. Puede fallar: si algo no te cuadra o se te ocurre una mejora, [déjame una sugerencia](https://github.com/THEALEXISYT/estira-el-chicle/issues/new).
