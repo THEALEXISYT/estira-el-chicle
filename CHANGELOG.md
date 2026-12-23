@@ -1,0 +1,20 @@
+# Historial de cambios
+
+Qué trae cada versión. Cada cambio nuevo entra por una pull request.
+
+## 2.4 beta
+
+en automático, los ayudantes también suben y bajan de nivel según la tarea.
+
+## 2.3 beta
+
+esfuerzo fijo por modelo o automático (`/chicle fijo`, `/chicle auto`), recomendación de máximo o ultracode en encargos muy grandes.
+
+## 2.2
+
+modos de ahorro y aviso cuando el límite va justo.
+
+## 2.1
+
+cuatro niveles de esfuerzo, comando `/chicle`, español e inglés.
+
