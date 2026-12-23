@@ -104,7 +104,7 @@ When a conversation passes 120,000 tokens, "Save a summary to continue elsewhere
 
 ## Frequently asked
 
-**How much does it save?** It depends on the work and has not been measured. Each helper also has its own startup cost: for small tasks it may not pay off.
+**How much does it save?** It depends on the work and has not been measured. Each helper also has its own startup cost: for small tasks it may not pay off. To see your own numbers without using your limit: `python3 medicion/uso.py` (the report is in Spanish).
 
 **Does quality drop?** A lighter model can fall short on some tasks. That is what `arquitecto`, high effort on delicate subjects and the `force` keyword are for.
 
