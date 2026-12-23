@@ -1,13 +1,25 @@
 {
   "name": "estira-el-chicle",
-  "displayName": "EstiraElChicle para Claude",
+  "displayName": "EstiraElChicle for Claude",
   "version": "2.4.0",
-  "description": "Más Claude con el mismo plan: elige el modelo y el esfuerzo según la tarea.",
+  "description": "Stretch your Claude Code usage limits: picks the model and effort for each task to save tokens. English & Español.",
   "types": "./types/index.d.ts",
   "author": {
     "name": "THEALEXISYT",
     "url": "https://github.com/THEALEXISYT"
   },
   "license": "Apache-2.0",
-  "repository": "https://github.com/THEALEXISYT/estira-el-chicle"
+  "repository": "https://github.com/THEALEXISYT/estira-el-chicle",
+  "keywords": [
+    "claude-code",
+    "token-saving",
+    "token-optimization",
+    "usage-limits",
+    "cost-optimization",
+    "model-selection",
+    "effort-level",
+    "productivity",
+    "spanish",
+    "english"
+  ]
 }
