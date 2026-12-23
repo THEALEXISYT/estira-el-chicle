@@ -129,6 +129,9 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
   esfuerzos: { low: 'bajo', medium: 'medio', high: 'alto', xhigh: 'muy alto', max: 'máximo' } as Record<string, string>,
   agentes: { 'general-purpose': 'general', fork: 'copia' } as Record<string, string>,
   linea: {
+    minimizar: 'Minimizar',
+    abrir: 'Abrir',
+    quitar: 'Quitar',
     esfuerzo: (nivel: string) => `esfuerzo ${nivel}`,
     agentes: (lista: string[]) => `${lista.length > 1 ? 'agentes' : 'agente'}: ${lista.join(', ')}`,
     agente: 'agente',
@@ -167,7 +170,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
   },
   chicle: {
     descripcion: 'Ver o cambiar el comportamiento de EstiraElChicle',
-    pista: '[ahorro|fijo|auto|modelo|esfuerzo|max|ayudante|funcion|idioma|reset]',
+    pista: '[ahorro|fijo|auto|modelo|esfuerzo|max|ayudante|funcion|idioma|linea|reset]',
     estado: {
       titulo: 'EstiraElChicle (beta)',
       ahorro: 'Modo de ahorro',
@@ -193,6 +196,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
       '  /chicle ayudante <nombre> <modelo> [esfuerzo]  ·  /chicle ayudante <nombre> off',
       '  /chicle funcion <nombre> on|off',
       '  /chicle idioma es|en|auto',
+      '  /chicle linea entera|mini|oculta  (la línea de encima del cuadro de texto)',
       '  /chicle reset',
     ].join('\n'),
     uso: (uso: string) => `Uso: /chicle ${uso}`,
@@ -208,6 +212,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
     noBloque: (clave: string, ruta: string) => `No he cambiado nada: «${clave}» en ${ruta} no es un bloque entre llaves.`,
     noLeido: (ruta: string) => `No he cambiado nada: no se ha podido leer ${ruta}.`,
     noEscrito: (ruta: string) => `No se ha podido guardar ${ruta}.`,
+    lineaOculta: 'Línea quitada. Para que vuelva: /chicle linea entera',
     sinCarpeta: 'No he cambiado nada: no encuentro la carpeta de ajustes (HOME).',
   },
 }

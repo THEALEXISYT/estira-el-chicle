@@ -349,3 +349,17 @@ test('un ayudante propio sube de esfuerzo con la tarea, salvo que se pida otro a
   expect(s.pasos.map(p => p.effort)).toEqual(['high', 'low'])
 })
 
+test('la línea se minimiza, se quita y vuelve', async ($, on) => {
+  sesion(on)
+  mock.store(on)
+  await arranca($)
+  const pinta = async () => JSON.stringify(await $.ui.render(BANDA as never))
+  expect(await pinta()).toContain('Minimizar')
+  await chicle($, 'linea mini')
+  expect(await pinta()).toContain('Abrir')
+  expect(await pinta()).not.toContain('Minimizar')
+  expect(await chicle($, 'linea oculta')).toContain('/chicle linea entera')
+  expect(await pinta()).not.toContain('Quitar')
+  await chicle($, 'line full')
+  expect(await pinta()).toContain('Minimizar')
+})

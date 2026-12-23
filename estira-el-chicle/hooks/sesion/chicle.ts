@@ -6,6 +6,7 @@ import { entiende, escribe, estado } from '../logica/chicle'
 import { ajustesActuales, ARCHIVO, cargaAjustes, ruta } from './ajustes'
 import { limita, registraAyudantes } from './arranque'
 import { olvidaModos, temporal, ventanasActuales } from './limite'
+import { leeLinea, ponLinea } from './linea'
 import { memoria } from './memoria'
 
 export const COMANDO = 'chicle'
@@ -36,7 +37,15 @@ async function recarga($: EngineInterface): Promise<Ajustes> {
 export async function chicle($: EngineInterface, args: string): Promise<string> {
   const ajustes = await ajustesActuales($)
   const orden = entiende(args, ajustes)
-  if (orden.tipo === 'estado') return estado(ajustes, await ventanasActuales($, ajustes), (await temporal($)) !== undefined)
+  if (orden.tipo === 'estado') {
+    const texto = estado(ajustes, await ventanasActuales($, ajustes), (await temporal($)) !== undefined)
+    return (await leeLinea($)) === 'oculta' ? `${texto}\n${IDIOMAS[ajustes.lengua].chicle.lineaOculta}` : texto
+  }
+  if (orden.tipo === 'linea') {
+    await ponLinea($, orden.vista)
+    const r = IDIOMAS[ajustes.lengua].chicle
+    return orden.vista === 'oculta' ? r.lineaOculta : r.guardado(`linea = ${orden.vista}`)
+  }
   if (orden.tipo === 'error') return orden.texto
 
   const m = IDIOMAS[ajustes.lengua].chicle
@@ -59,6 +68,8 @@ export async function chicle($: EngineInterface, args: string): Promise<string> 
 
   // Un modo pedido a mano manda sobre lo contestado al aviso.
   if (orden.cambios.some(([clave]) => clave[0] === 'ahorro')) await olvidaModos($)
+  // `reset` (sin resumen) también devuelve la línea.
+  if (!orden.resumen) await ponLinea($, 'entera').catch(() => {})
   const despues = await recarga($)
   // La respuesta ya sale en el idioma nuevo.
   const r = IDIOMAS[despues.lengua].chicle

@@ -73,6 +73,7 @@ On its own it shows how everything is set.
 | `/chicle feature boton off` | Turns a feature off or on |
 | `/chicle save max` / `normal` / `min` | Savings mode |
 | `/chicle language es` / `en` / `auto` | Language |
+| `/chicle line mini` | Minimizes the status line (`hide` removes it, `full` brings it back) |
 | `/chicle reset` | Back to defaults; keeps your texts, words, keywords, rules and own helpers |
 
 It saves only what you change in `~/.claude/estira-el-chicle.json` and applies it from the next response. If the file is not valid JSON, it leaves it alone and says so. Turning off `limiteContexto` needs a new session.
