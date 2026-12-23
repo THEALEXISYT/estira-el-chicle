@@ -119,6 +119,8 @@ Siguiente paso: probar el formulario de pedidos.
 
 **¿Envía mis datos a algún sitio?** El código del plugin no hace peticiones de red. Tus mensajes van a Claude como siempre, y los ayudantes pueden usar la búsqueda web de Claude Code si su encargo lo pide.
 
+**La línea me sale dos veces.** Tienes activa también una versión antigua (por ejemplo `ahorro`): desactívala o desinstálala y abre una conversación nueva.
+
 **No se aplica mi cambio.** Abre una conversación nueva y mira el aviso: suele ser una coma o unas comillas.
 
 ## Más
