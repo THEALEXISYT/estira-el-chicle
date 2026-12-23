@@ -7,13 +7,15 @@
 <p align="center">A Claude plugin, written by Claude, fine-tuned by someone on the $20 plan who is tired of hitting the limit before lunch.</p>
 
 <p align="center">
-  <img src="assets/en/insignia-version.svg" alt="version 2.2.0">
+  <img src="assets/en/insignia-version.svg" alt="version 2.3 beta">
   <a href="LICENSE"><img src="assets/en/insignia-licencia.svg" alt="Apache 2.0 license"></a>
-  <img src="assets/en/insignia-pruebas.svg" alt="67 tests passing">
+  <img src="assets/en/insignia-pruebas.svg" alt="75 tests passing">
 </p>
 
 <p align="center"><b>A Claude Code plugin that uses the strong model only where it is needed.</b><br>
 It works as soon as you install it, and everything can be changed.</p>
+
+> **Beta.** It is being improved little by little, all the time. It may get things wrong: if something looks off or you have an idea, [leave a suggestion](https://github.com/THEALEXISYT/estira-el-chicle/issues/new).
 
 ## Install
 
@@ -74,9 +76,30 @@ So that it does not jump around:
 
 **`max`** spends a lot and never appears on its own. To ask for it on one task, type `max effort` on its own line or followed by punctuation. To use it for everything very hard, `/chicle max on`.
 
-**Ultracode.** If the task is very big (auditing or migrating a whole project, many things at once), a warning shows under the status line. The plugin does not turn it on: if you want it and your account has it, type `/effort ultracode`. It spends far more. Turn the warning off with `/chicle feature avisoUltracode off`.
+**Ultracode.** If the task is very big (auditing or migrating a whole project, many things at once), a warning shows under the status line. It also reminds you that you can ask for `max effort`. The plugin turns neither on: if you want ultracode and your account has it, type `/effort ultracode`. It spends far more. Turn the warning off with `/chicle feature avisoUltracode off`.
 
 Detection is by words, simple and predictable: it will sometimes miss. Without per-message effort, changing level rewrites the cache, which is why it goes down slowly.
+
+## Automatic or locked
+
+Out of the box it is **automatic**: effort comes from the table above, based on what you ask. If you prefer, lock the effort of each model and combine them as you like:
+
+```
+/chicle lock sonnet medium haiku low
+```
+
+Sonnet will always run on medium and Haiku on low, both in the conversation and in helpers. Models you do not lock stay automatic. To undo it, `/chicle auto` (all) or `/chicle auto sonnet` (one). The conversation model is chosen separately, with `/chicle model`.
+
+| You want | Do this |
+|---|---|
+| To touch nothing | Install it and that is it |
+| To set one and forget it | `/chicle model sonnet` and `/chicle lock sonnet medium` |
+| To lock some and leave the rest | `/chicle lock haiku low` |
+| It to decide on its own again | `/chicle auto` |
+
+Two exceptions, so saving does not backfire: on delicate subjects, a low lock does not lower what automatic would pick; and if you ask for `max effort` in a message, it applies to that task.
+
+In the settings file it is `"fijo": { "sonnet": "medium", "haiku": "low" }`.
 
 ## Savings modes and limit warning
 
@@ -101,6 +124,8 @@ On its own it shows how everything is set.
 | `/chicle model sonnet` | Model for conversations |
 | `/chicle effort opus medium high` | Normal and hard effort of a model |
 | `/chicle effort opus very-hard high` | A single level: `light`, `normal`, `hard` or `very-hard` |
+| `/chicle lock sonnet medium` | That model always at that effort |
+| `/chicle auto` | Back to automatic |
 | `/chicle max on` / `off` | Allows `max` (spends a lot) |
 | `/chicle agent scout sonnet low` / `scout off` | Changes or removes a helper |
 | `/chicle feature boton off` | Turns a feature off or on |
@@ -182,6 +207,16 @@ Source: [official pricing](https://platform.claude.com/docs/en/about-claude/pric
 **Does it send my data anywhere?** The plugin code makes no network requests. Your messages go to Claude as usual, and helpers may use Claude Code web search if their task calls for it.
 
 **My change is not applied.** Look for the warning: it is usually a comma or a quote.
+
+## What's new
+
+It is in **beta** and improves little by little.
+
+- **2.3 beta:** locked effort per model or automatic (`/chicle lock`, `/chicle auto`), max or ultracode recommendation on very big tasks.
+- **2.2:** savings modes and a warning when your limit runs low.
+- **2.1:** four effort levels, the `/chicle` command, Spanish and English.
+
+Ideas or bugs? [Open a suggestion](https://github.com/THEALEXISYT/estira-el-chicle/issues/new).
 
 ## Author and license
 

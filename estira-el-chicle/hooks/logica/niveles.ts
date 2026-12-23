@@ -24,6 +24,14 @@ export const familia = (modelo: string): Familia | undefined => FAMILIAS.find(f 
 export const esfuerzoDe = ({ esfuerzo, conversacion }: Ajustes, modelo: string): Esfuerzos =>
   esfuerzo[familia(modelo) ?? familia(conversacion.modelo) ?? 'sonnet']
 
+export const fijoDe = ({ fijo }: Ajustes, modelo: string): NivelEsfuerzo | undefined => fijo[familia(modelo) ?? 'sonnet']
+
+/** Un ayudante: el fijo de su modelo, si lo hay; si no, el suyo o el normal de su modelo. */
+export function esfuerzoAyudante(ajustes: Ajustes, { modelo, esfuerzo }: { modelo: string; esfuerzo?: NivelEsfuerzo }): NivelEsfuerzo {
+  const elegido = fijoDe(ajustes, modelo) ?? esfuerzo ?? esfuerzoDe(ajustes, modelo).normal
+  return elegido === 'max' && !ajustes.max ? 'xhigh' : elegido
+}
+
 /** En máximo ahorro, una conversación delicada se queda como en el modo normal. */
 export const paraMarcha = (ajustes: Ajustes, marcha: Marcha) => (marcha.delicado && ajustes.delicado) || ajustes
 
@@ -33,9 +41,10 @@ export function abarata(n: Nivel, ajustes: Ajustes, marcha: Marcha = INICIAL, co
   const { conversacion, modelosCaros, funciones } = suyos
   const cambia = funciones.cambiarModelo && esCaro(n.modelo, modelosCaros) && !mismo(conversacion.modelo, n.modelo)
   // Pedir el máximo en el mensaje manda sobre un esfuerzo bajo elegido antes.
-  const ajusta = funciones.ajustarEsfuerzo && (marcha.maximo || AJUSTABLES.includes(n.esfuerzo))
   // El nombre completo aprendido puede ser de otro modo.
   const largo = completo && mismo(conversacion.modelo, completo) ? completo : conversacion.modelo
   const modelo = cambia ? largo : n.modelo
+  // Un fijo de la persona vale también sobre un esfuerzo bajo.
+  const ajusta = funciones.ajustarEsfuerzo && (marcha.maximo || fijoDe(suyos, modelo) !== undefined || AJUSTABLES.includes(n.esfuerzo))
   return { modelo, esfuerzo: ajusta ? esfuerzoPara(marcha, modelo, suyos) : n.esfuerzo }
 }

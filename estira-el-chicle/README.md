@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> · <a href="README.es.md">Español</a></p>
 
-# EstiraElChicle for Claude
+# EstiraElChicle for Claude (beta)
 
 A Claude plugin, written by Claude, fine-tuned by someone on the $20 plan who is tired of hitting the limit before lunch.
 
@@ -9,6 +9,8 @@ A Claude plugin, written by Claude, fine-tuned by someone on the $20 plan who is
 ```
 /plugin install estira-el-chicle --marketplace THEALEXISYT/estira-el-chicle
 ```
+
+`/chicle lock sonnet medium haiku low` keeps those models at that effort; `/chicle auto` decides from each message again. In beta and improving: suggestions welcome in Issues.
 
 What it does, how to use it and how to customize it: see the [repository front page](https://github.com/THEALEXISYT/estira-el-chicle#readme). The `/chicle` command shows how everything is set and lets you change it.
 

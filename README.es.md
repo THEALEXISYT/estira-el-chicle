@@ -7,13 +7,15 @@
 <p align="center">El plugin de Claude, hecho por Claude y afinado por una persona con la suscripción de 20 $ que no quiere ver "has llegado al límite" antes de merendar.</p>
 
 <p align="center">
-  <img src="assets/insignia-version.svg" alt="versión 2.2.0">
+  <img src="assets/insignia-version.svg" alt="versión 2.3 beta">
   <a href="LICENSE"><img src="assets/insignia-licencia.svg" alt="licencia Apache 2.0"></a>
-  <img src="assets/insignia-pruebas.svg" alt="67 pruebas superadas">
+  <img src="assets/insignia-pruebas.svg" alt="75 pruebas superadas">
 </p>
 
 <p align="center"><b>Un plugin para Claude Code que pone el modelo fuerte solo donde hace falta.</b><br>
 Funciona nada más instalarlo y todo se puede cambiar.</p>
+
+> **Beta.** Se va mejorando poco a poco, todo el rato. Puede fallar: si algo no te cuadra o se te ocurre una mejora, [déjame una sugerencia](https://github.com/THEALEXISYT/estira-el-chicle/issues/new).
 
 ## Instalación
 
@@ -74,9 +76,30 @@ Para que no vaya saltando:
 
 **`max`** gasta mucho y nunca sale solo. Para pedirlo en un encargo, escribe `esfuerzo máximo` en una línea aparte o seguido de puntuación. Para usarlo en todo lo muy difícil, `/chicle max on`.
 
-**Ultracode.** Si el encargo es muy grande (auditar o migrar un proyecto entero, muchas cosas a la vez), sale un aviso bajo la línea. El plugin no lo activa: si lo quieres y tu cuenta lo tiene, escribe `/effort ultracode`. Gasta mucho más. El aviso se apaga con `/chicle funcion avisoUltracode off`.
+**Ultracode.** Si el encargo es muy grande (auditar o migrar un proyecto entero, muchas cosas a la vez), sale un aviso bajo la línea. También recuerda que puedes pedir `esfuerzo máximo`. El plugin no activa ninguno de los dos: si quieres ultracode y tu cuenta lo tiene, escribe `/effort ultracode`. Gasta mucho más. El aviso se apaga con `/chicle funcion avisoUltracode off`.
 
 La detección es por palabras, sencilla y previsible: alguna vez no acertará. Sin el nivel de esfuerzo fijado por mensaje, cambiar de nivel obliga a reescribir la caché, y por eso se baja despacio.
+
+## Automático o fijo
+
+De serie va en **automático**: el esfuerzo sale de la tabla de arriba según lo que pidas. Si lo prefieres, fija el de cada modelo y combínalos como quieras:
+
+```
+/chicle fijo sonnet medio haiku bajo
+```
+
+Sonnet irá siempre en medio y Haiku en bajo, tanto en la conversación como en los ayudantes. Los modelos que no fijes siguen en automático. Para volver atrás, `/chicle auto` (todos) o `/chicle auto sonnet` (uno). El modelo de la conversación se elige aparte, con `/chicle modelo`.
+
+| Quieres | Haz esto |
+|---|---|
+| No tocar nada | Instálalo y ya |
+| Dejar uno puesto y olvidarte | `/chicle modelo sonnet` y `/chicle fijo sonnet medio` |
+| Fijar unos y dejar otros solos | `/chicle fijo haiku bajo` |
+| Volver a que decida solo | `/chicle auto` |
+
+Dos excepciones, para que no salga caro el ahorro: en lo delicado, un fijo bajo no rebaja lo que saldría en automático; y si pides `esfuerzo máximo` en un mensaje, vale en ese encargo.
+
+En el archivo de ajustes es `"fijo": { "sonnet": "medium", "haiku": "low" }`.
 
 ## Modos de ahorro y aviso del límite
 
@@ -94,7 +117,7 @@ Los datos del límite solo existen con suscripción y tras la primera respuesta.
 
 ## El comando /chicle
 
-Sin nada detrás enseña cómo está todo. También admite las palabras en inglés (`save`, `model`, `effort`, `agent`, `feature`, `language`).
+Sin nada detrás enseña cómo está todo. También admite las palabras en inglés (`save`, `lock`, `model`, `effort`, `agent`, `feature`, `language`).
 
 | Escribe | Qué hace |
 |---|---|
@@ -102,6 +125,8 @@ Sin nada detrás enseña cómo está todo. También admite las palabras en ingl�
 | `/chicle modelo sonnet` | Modelo de las conversaciones |
 | `/chicle esfuerzo opus medium high` | Esfuerzo normal y difícil de un modelo |
 | `/chicle esfuerzo opus muy-dificil high` | Un nivel suelto: `ligero`, `normal`, `dificil` o `muy-dificil` |
+| `/chicle fijo sonnet medio` | Ese modelo siempre con ese esfuerzo |
+| `/chicle auto` | Vuelve al automático |
 | `/chicle max on` / `off` | Permite `max` (gasta mucho) |
 | `/chicle ayudante scout sonnet low` / `scout off` | Cambia o quita un ayudante |
 | `/chicle funcion boton off` | Apaga o enciende una función |
@@ -236,6 +261,16 @@ Fuente: [precios oficiales](https://platform.claude.com/docs/en/about-claude/pri
 **¿Envía mis datos a algún sitio?** El código del plugin no hace peticiones de red. Tus mensajes van a Claude como siempre, y los ayudantes pueden usar la búsqueda web de Claude Code si su encargo lo pide.
 
 **No se aplica mi cambio.** Abre una conversación nueva y mira el aviso: suele ser una coma o unas comillas.
+
+## Novedades
+
+Está en **beta** y se mejora poco a poco.
+
+- **2.3 beta:** esfuerzo fijo por modelo o automático (`/chicle fijo`, `/chicle auto`), recomendación de máximo o ultracode en encargos muy grandes.
+- **2.2:** modos de ahorro y aviso cuando el límite va justo.
+- **2.1:** cuatro niveles de esfuerzo, comando `/chicle`, español e inglés.
+
+¿Ideas o fallos? [Abre una sugerencia](https://github.com/THEALEXISYT/estira-el-chicle/issues/new).
 
 ## Autor y licencia
 

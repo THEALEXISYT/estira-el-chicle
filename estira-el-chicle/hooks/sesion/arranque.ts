@@ -2,7 +2,7 @@
 import type { EngineInterface } from 'claude-code'
 import type { Ajustes, Ayudante } from '../ajustes/tipos'
 import { IDIOMAS } from '../idiomas'
-import { esfuerzoDe } from '../logica/niveles'
+import { esfuerzoAyudante } from '../logica/niveles'
 import { memoria } from './memoria'
 
 /** Tope del resumen automático, solo en este proceso: no toca los ajustes del equipo ni sube un tope más bajo. */
@@ -19,7 +19,7 @@ const definicion = (name: string, a: Ayudante, ajustes: Ajustes) => ({
   prompt: a.instrucciones,
   tools: a.herramientas,
   model: a.modelo,
-  effort: a.esfuerzo ?? esfuerzoDe(ajustes, a.modelo).normal,
+  effort: esfuerzoAyudante(ajustes, a),
   maxTurns: a.maxTurnos,
   autoCompactWindow: a.ventana,
   ...(a.sinClaudeMd && { omitClaudeMd: true as const }),

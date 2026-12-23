@@ -1,6 +1,6 @@
 // Mezcla los ajustes de la persona con los de serie. Lo que esté mal se ignora con un aviso: nunca rompe el plugin.
 import { IDIOMAS, type Lengua, type Mensajes } from '../idiomas'
-import { AYUDANTE, CONVERSACION, ESFUERZOS, esObjeto, FAMILIAS, IDIOMA, LIMITE, LISTA, MODO, NOMBRE, PALABRAS, parsea, POR_GRADO, RESUMENES, SI_NO, TEXTO, todos, type Lectores } from './esquema'
+import { AYUDANTE, CONVERSACION, ESFUERZOS, esObjeto, FAMILIAS, FIJO, IDIOMA, LIMITE, LISTA, MODO, NOMBRE, PALABRAS, parsea, POR_GRADO, RESUMENES, SI_NO, TEXTO, todos, type Lectores } from './esquema'
 import { porDefecto } from './porDefecto'
 import type { Ajustes, Ayudante, Esfuerzos, Modo, NivelEsfuerzo } from './tipos'
 
@@ -135,6 +135,7 @@ export function validar(dado: unknown, sistema: Lengua = 'es', temporal?: Modo):
       limite: mezcla('limite', d.limite, dado.limite, LIMITE, ctx),
       conversacion: { modelo: antiguas.modelo },
       esfuerzo: tabla(d.esfuerzo, dado.esfuerzo, antiguas, ctx),
+      fijo: mezcla('fijo', d.fijo, dado.fijo, FIJO, ctx),
       // Quien ya había escrito «max» en las claves de la 2.0 lo sigue teniendo.
       max: SI_NO.lee(dado.max) ?? antiguas.esfuerzoDificil === 'max',
       modelosCaros,

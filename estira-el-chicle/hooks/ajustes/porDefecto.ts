@@ -21,6 +21,7 @@ export function porDefecto(lengua: Lengua, ahorro: Modo = 'normal'): Ajustes {
     lengua,
     conversacion: { modelo: maximo ? 'haiku' : 'sonnet' },
     esfuerzo: Object.fromEntries(FAMILIAS.map(f => [f, { ...ESFUERZOS_DE[ahorro] }])) as Ajustes['esfuerzo'],
+    fijo: {},
     max: false,
     modelosCaros: maximo ? ['opus', 'fable', 'sonnet'] : ['opus', 'fable'],
     funciones: {

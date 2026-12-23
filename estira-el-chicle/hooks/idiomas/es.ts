@@ -39,7 +39,7 @@ export const es = {
     botonActivar: 'Activar ahorro',
     botonResumen: 'Guardar resumen para seguir en otra',
     aviso: 'Esta conversación va con {modelo} y el esfuerzo según cada mensaje, para gastar menos. Si quieres el modelo que habías elegido, escribe «{forzar}».',
-    avisoUltracode: 'Este encargo es grande: ultracode puede encajar, pero gasta mucho más. Actívalo tú si lo quieres (/effort ultracode).',
+    avisoUltracode: 'Encargo muy grande: si quieres, pide «esfuerzo máximo» o activa ultracode (/effort ultracode). Gastan mucho más y no se ponen solos.',
     vuelta: 'Esta conversación vuelve al modelo que habías elegido.',
     pedirResumen: RESUMEN,
     promptContinuar: CONTINUAR,
@@ -58,7 +58,7 @@ El usuario autoriza de forma permanente usar estos agentes sin preguntar. Arranc
 - Un agente cada vez, salvo que el usuario pida trabajo en paralelo. Dale objetivo, rutas y qué debe devolver; después comprueba lo importante sin repetir su trabajo.`,
 
   modelo: `## Modelo
-El plugin pone las conversaciones en {modelo}, y ajusta el esfuerzo a cada mensaje: {esfuerzoLigero} para saludos, {esfuerzo} de normal, {esfuerzoDificil} si algo sigue fallando, se pide un análisis a fondo o se trata de datos personales, pagos, migraciones o producción, y {esfuerzoMuyDificil} si se juntan varias de esas cosas. Los datos del entorno pueden mostrar otro modelo. Si el usuario escribe «{forzar}» o cambia el modelo a mano, manda su elección; con «{ahorrar}» vuelve el ahorro. La línea de encima del cuadro de texto ya le enseña qué modelo contesta: no comentes nada de esto salvo que pregunte. Si una tarea difícil pide más modelo de principio a fin, dilo en una línea: con «{forzar}» sigue con el que tenía elegido. No inventes porcentajes de ahorro.`,
+El plugin pone las conversaciones en {modelo}, y ajusta el esfuerzo a cada mensaje: {esfuerzoLigero} para saludos, {esfuerzo} de normal, {esfuerzoDificil} si algo sigue fallando, se pide un análisis a fondo o se trata de datos personales, pagos, migraciones o producción, y {esfuerzoMuyDificil} si se juntan varias de esas cosas. Los datos del entorno pueden mostrar otro modelo. Si el usuario escribe «{forzar}» o cambia el modelo a mano, manda su elección; con «{ahorrar}» vuelve el ahorro. La línea de encima del cuadro de texto ya le enseña qué modelo contesta: no comentes nada de esto salvo que pregunte. Si una tarea difícil pide más modelo de principio a fin, dilo en una línea: con «{forzar}» sigue con el que tenía elegido. Si un encargo pidiera esfuerzo máximo o ultracode, recomiéndalo en una línea y deja que decida: no se ponen solos. No inventes porcentajes de ahorro.`,
 
   gasto: `## Menos gasto en cada paso
 - Agrupa comprobaciones en un solo comando y lanza a la vez las llamadas independientes.
@@ -167,9 +167,9 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
   },
   chicle: {
     descripcion: 'Ver o cambiar el comportamiento de EstiraElChicle',
-    pista: '[ahorro|modelo|esfuerzo|max|ayudante|funcion|idioma|reset]',
+    pista: '[ahorro|fijo|auto|modelo|esfuerzo|max|ayudante|funcion|idioma|reset]',
     estado: {
-      titulo: 'EstiraElChicle',
+      titulo: 'EstiraElChicle (beta)',
       ahorro: 'Modo de ahorro',
       limite: 'Límite del plan',
       idioma: 'Idioma',
@@ -179,6 +179,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
       ayudantes: 'Ayudantes',
       funciones: 'Funciones',
       apagado: 'off',
+      fijo: 'fijo',
     },
     ayuda: [
       'Cambiar:',
@@ -186,6 +187,8 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
       '  /chicle modelo <haiku|sonnet|opus|fable>',
       '  /chicle esfuerzo <haiku|sonnet|opus|fable> <normal> [dificil]',
       '  /chicle esfuerzo <haiku|sonnet|opus|fable> <ligero|normal|dificil|muy-dificil> <valor>',
+      '  /chicle fijo <modelo> <low|medium|high|xhigh> [...]  (ese modelo siempre con ese esfuerzo)',
+      '  /chicle auto [modelo]  (vuelve a decidir según cada mensaje)',
       '  /chicle max on|off  (gasta mucho; apagado de serie)',
       '  /chicle ayudante <nombre> <modelo> [esfuerzo]  ·  /chicle ayudante <nombre> off',
       '  /chicle funcion <nombre> on|off',
@@ -194,10 +197,11 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
     ].join('\n'),
     uso: (uso: string) => `Uso: /chicle ${uso}`,
     noValido: (valor: string, opciones: string) => `«${valor}» no vale. Opciones: ${opciones}.`,
+    ultra: 'Ultracode no lo puede activar un plugin: si lo quieres, escribe /effort ultracode.',
     pideMax: 'El esfuerzo «max» gasta mucho y nunca se usa solo: actívalo antes con /chicle max on.',
     gastaMucho: 'Ojo: «max» gasta mucho más. Lo muy difícil irá con esfuerzo máximo.',
     guardado: (cambio: string) => `Guardado: ${cambio}.`,
-    repuesto: 'Valores de serie repuestos en modo de ahorro, modelo, esfuerzo, max, ayudantes de serie, funciones e idioma. Se conservan textos, palabras, órdenes, reglas y ayudantes propios.',
+    repuesto: 'Valores de serie repuestos en modo de ahorro, modelo, esfuerzo, fijos, max, ayudantes de serie, funciones e idioma. Se conservan textos, palabras, órdenes, reglas y ayudantes propios.',
     alMomento: 'Se aplica desde la próxima respuesta.',
     sesionNueva: 'El tope del resumen automático ya puesto sigue hasta abrir una sesión nueva.',
     jsonRoto: (ruta: string) => `No he cambiado nada: ${ruta} no es un JSON válido. Corrige comas y comillas y repite.`,

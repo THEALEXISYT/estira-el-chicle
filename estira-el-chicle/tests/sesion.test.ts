@@ -322,3 +322,19 @@ test('el aviso se puede apagar', async ($, on) => {
   expect(await ui.find({ key: 'ahorro-maximo' })).toBeUndefined()
   await ui.unmount()
 })
+
+test('«/chicle fijo» se aplica a mitad de conversación y «auto» lo suelta', async ($, on) => {
+  const s = sesion(on)
+  mock.store(on)
+  await arranca($)
+  const turno = async (t: string, orden?: string) => {
+    if (orden) await chicle($, orden)
+    await escribe($, t)
+    await paso($)
+  }
+  await turno('cambia el color del botón')
+  await turno('el inicio no funciona', 'fijo sonnet bajo')
+  await turno('gracias, cambia el título', 'auto')
+  expect(s.pasos.map(p => p.effort)).toEqual(['medium', 'low', 'high'])
+  expect(s.pasos.map(p => p.model)).toEqual(['sonnet', 'sonnet', 'sonnet'])
+})

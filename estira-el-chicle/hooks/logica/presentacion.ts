@@ -3,7 +3,7 @@ import type { Visto } from '../../types'
 import type { Ajustes, Grado } from '../ajustes/tipos'
 import { IDIOMAS } from '../idiomas'
 import { duracion, type Ventana } from './limite'
-import { esfuerzoDe } from './niveles'
+import { esfuerzoDe, fijoDe } from './niveles'
 import { rellena } from './texto'
 
 export const nombreEsfuerzo = (esfuerzo: string | number, { lengua }: Ajustes) => IDIOMAS[lengua].esfuerzos[String(esfuerzo)] ?? String(esfuerzo)
@@ -20,7 +20,7 @@ export function nombreModelo(modelo: string): string {
 export function huecos(ajustes: Ajustes): Record<string, string> {
   const { conversacion, ordenes, resumenes } = ajustes
   const tabla = esfuerzoDe(ajustes, conversacion.modelo)
-  const nombre = (grado: Grado) => nombreEsfuerzo(tabla[grado], ajustes)
+  const nombre = (grado: Grado) => nombreEsfuerzo(fijoDe(ajustes, conversacion.modelo) ?? tabla[grado], ajustes)
   return {
     modelo: nombreModelo(conversacion.modelo),
     esfuerzoLigero: nombre('ligero'),

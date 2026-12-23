@@ -4,7 +4,7 @@ import { ESFUERZO, ESFUERZOS, esObjeto, FAMILIAS, GRADOS, IDIOMA, MODOS, parsea,
 import type { Ajustes, Funciones, Grado, Modo } from '../ajustes/tipos'
 import { IDIOMAS, type Mensajes } from '../idiomas'
 import { duracion, type Ventana } from './limite'
-import { esfuerzoDe, familia } from './niveles'
+import { esfuerzoAyudante, familia } from './niveles'
 import { llano } from './texto'
 
 /** Ruta de claves y su valor nuevo; `undefined` borra la clave. */
@@ -27,6 +27,14 @@ const leeGrado = (dado: string): Grado | undefined => {
   return Object.hasOwn(GRADO_ESCRITO, clave) ? GRADO_ESCRITO[clave] : undefined
 }
 
+// Los niveles también se pueden escribir como se dicen.
+const NIVEL_ESCRITO: Record<string, string> = { bajo: 'low', medio: 'medium', alto: 'high', extra: 'xhigh', maximo: 'max' }
+const leeNivel = (dado: string) => {
+  const clave = llano(dado)
+  return ESFUERZO.lee(Object.hasOwn(NIVEL_ESCRITO, clave) ? NIVEL_ESCRITO[clave] : clave)
+}
+const esUltra = (dado: string) => /^ultra(code)?$/.test(llano(dado))
+
 const siNo = (dado: string) => ({ on: true, off: false })[llano(dado) as 'on' | 'off'] as boolean | undefined
 
 const modelo: Manejador = ([dado, sobra], { m }) => {
@@ -48,12 +56,40 @@ const esfuerzo: Manejador = ([de, primero, segundo, sobra], { m, ajustes }) => {
   if (!grado && segundo !== undefined) pedidos.push(['dificil', segundo])
   const cambios: Cambio[] = []
   for (const [g, dado] of pedidos) {
-    const nivel = ESFUERZO.lee(dado.toLowerCase())
+    const nivel = leeNivel(dado)
+    if (esUltra(dado)) return error(m.ultra)
     if (!nivel) return error(m.noValido(dado, ESFUERZOS.join(', ')))
     if (nivel === 'max' && !ajustes.max) return error(m.pideMax)
     cambios.push([['esfuerzo', cual, g], nivel])
   }
   return cambia(cambios.map(([ruta, valor]) => `${ruta.join('.')} = ${valor}`).join(', '), ...cambios)
+}
+
+/** `fijo <modelo> <valor|auto>`, uno o varios pares. */
+const fijo: Manejador = (args, { m, ajustes }) => {
+  if (!args.length || args.length % 2) return error(m.uso(`fijo <${FAMILIAS.join('|')}> <${ESFUERZOS.join('|')}|auto> [...]`))
+  const cambios: Cambio[] = []
+  const resumen: string[] = []
+  for (let i = 0; i < args.length; i += 2) {
+    const [de, dado] = [args[i]!, args[i + 1]!]
+    const cual = familia(de)
+    if (!cual) return error(m.noValido(de, FAMILIAS.join(', ')))
+    if (esUltra(dado)) return error(m.ultra)
+    const nivel = llano(dado) === 'auto' ? undefined : leeNivel(dado)
+    if (llano(dado) !== 'auto' && !nivel) return error(m.noValido(dado, [...ESFUERZOS, 'auto'].join(', ')))
+    if (nivel === 'max' && !ajustes.max) return error(m.pideMax)
+    cambios.push([['fijo', cual], nivel])
+    resumen.push(`${cual} = ${nivel ?? 'auto'}`)
+  }
+  return cambia(resumen.join(', '), ...cambios)
+}
+
+/** `auto` suelta todos los fijos; `auto <modelo>`, solo ese. */
+const auto: Manejador = ([de, sobra], { m }) => {
+  if (sobra !== undefined) return error(m.uso('auto [modelo]'))
+  if (de === undefined) return cambia('auto', [['fijo'], undefined])
+  const cual = familia(de)
+  return cual ? cambia(`${cual} = auto`, [['fijo', cual], undefined]) : error(m.noValido(de, FAMILIAS.join(', ')))
 }
 
 const max: Manejador = ([dado, sobra], { m }) => {
@@ -75,7 +111,7 @@ const ayudante: Manejador = ([quien, que, nivel, sobra], { m, ajustes }) => {
   }
   const leido = leeModelo(que)
   if (!leido) return error(m.noValido(que, [...FAMILIAS, 'off'].join(', ')))
-  const conEsfuerzo = nivel === undefined ? undefined : ESFUERZO.lee(nivel.toLowerCase())
+  const conEsfuerzo = nivel === undefined ? undefined : leeNivel(nivel)
   if (nivel !== undefined && !conEsfuerzo) return error(m.noValido(nivel, ESFUERZOS.join(', ')))
   if (conEsfuerzo === 'max' && !ajustes.max) return error(m.pideMax)
   const cambios: Cambio[] = [[[...ruta, 'activo'], undefined], [[...ruta, 'modelo'], leido]]
@@ -114,13 +150,13 @@ const ahorro: Manejador = ([dado, sobra], { m }) => {
 const reset: Manejador = () => ({
   tipo: 'cambia',
   cambios: [
-    ...[['ahorro'], ['idioma'], ['esfuerzo'], ['max'], ['funciones'], ['conversacion', 'modelo'], ['conversacion', 'esfuerzo'], ['conversacion', 'esfuerzoDificil']].map((ruta): Cambio => [ruta, undefined]),
+    ...[['ahorro'], ['idioma'], ['esfuerzo'], ['fijo'], ['max'], ['funciones'], ['conversacion', 'modelo'], ['conversacion', 'esfuerzo'], ['conversacion', 'esfuerzoDificil']].map((ruta): Cambio => [ruta, undefined]),
     ...Object.keys(AYUDANTES).flatMap(nombre => ['activo', 'modelo', 'esfuerzo'].map((clave): Cambio => [['ayudantes', nombre, clave], undefined])),
   ],
 })
 
-const RUTAS: Record<string, Manejador> = { modelo, esfuerzo, max, ayudante, funcion, idioma, ahorro, reset }
-const INGLES: Record<string, string> = { model: 'modelo', effort: 'esfuerzo', agent: 'ayudante', feature: 'funcion', language: 'idioma', save: 'ahorro' }
+const RUTAS: Record<string, Manejador> = { modelo, esfuerzo, fijo, auto, max, ayudante, funcion, idioma, ahorro, reset }
+const INGLES: Record<string, string> = { model: 'modelo', effort: 'esfuerzo', agent: 'ayudante', feature: 'funcion', language: 'idioma', save: 'ahorro', lock: 'fijo', fix: 'fijo' }
 
 export function entiende(args: string, ajustes: Ajustes): Orden {
   const m = IDIOMAS[ajustes.lengua].chicle
@@ -174,7 +210,7 @@ export function estado(ajustes: Ajustes, ventanas: Ventana[] = [], temporal = fa
     : ventanas.length && ventanas.every(v => v.sobrado) && ajustes.ahorro !== 'minimo' ? limite.sobrado : limite.bien
   const helpers = [...new Set([...Object.keys(AYUDANTES), ...Object.keys(ayudantes)])].map(nombre => {
     const a = ayudantes[nombre]
-    return `${nombre}: ${a ? `${a.modelo} ${a.esfuerzo ?? esfuerzoDe(ajustes, a.modelo).normal}` : t.apagado}`
+    return `${nombre}: ${a ? `${a.modelo} ${esfuerzoAyudante(ajustes, a)}` : t.apagado}`
   })
   return [
     t.titulo,
@@ -183,7 +219,7 @@ export function estado(ajustes: Ajustes, ventanas: Ventana[] = [], temporal = fa
     ...(usos.length ? [consejo] : []),
     `${t.idioma}: ${idioma}${idioma === 'auto' ? ` (${lengua})` : ''}`,
     `${t.modelo}: ${conversacion.modelo}`,
-    `${t.esfuerzo}: ${FAMILIAS.map(f => `${f} ${GRADOS.map(g => ajustes.esfuerzo[f][g]).join('/')}`).join(' · ')}`,
+    `${t.esfuerzo}: ${FAMILIAS.map(f => `${f} ${ajustes.fijo[f] ? `${t.fijo} ${ajustes.fijo[f]}` : `auto ${GRADOS.map(g => ajustes.esfuerzo[f][g]).join('/')}`}`).join(' · ')}`,
     `${t.max}: ${max ? 'on' : 'off'}`,
     `${t.ayudantes}: ${helpers.join(' · ')}`,
     `${t.funciones}: ${Object.entries(funciones).map(([nombre, si]) => `${nombre} ${si ? 'on' : 'off'}`).join(' · ')}`,

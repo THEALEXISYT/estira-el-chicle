@@ -1,6 +1,6 @@
 <p align="right"><a href="README.md">English</a> · <b>Español</b></p>
 
-# EstiraElChicle para Claude
+# EstiraElChicle para Claude (beta)
 
 El plugin de Claude, hecho por Claude y afinado por una persona con la suscripción de 20 $ que no quiere ver "has llegado al límite" antes de merendar.
 
@@ -11,6 +11,10 @@ El plugin de Claude, hecho por Claude y afinado por una persona con la suscripci
 ```
 
 Qué hace, cómo se usa y cómo se personaliza, en la [portada del repositorio](https://github.com/THEALEXISYT/estira-el-chicle/blob/main/README.es.md). El comando `/chicle` enseña cómo está todo y permite cambiarlo.
+
+## Automático o fijo
+
+`/chicle fijo sonnet medio haiku bajo` deja esos modelos con ese esfuerzo; `/chicle auto` vuelve a decidir según cada mensaje.
 
 ## Modos y aviso
 

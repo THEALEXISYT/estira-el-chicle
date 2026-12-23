@@ -84,6 +84,8 @@ export type Ajustes = {
   limite: Limite
   /** El esfuerzo de cada modelo según lo que pida el mensaje. */
   esfuerzo: Record<Familia, Esfuerzos>
+  /** Modelos con esfuerzo fijo. El que no está va en automático, según el mensaje. */
+  fijo: Partial<Record<Familia, NivelEsfuerzo>>
   /** Usar «max» en lo muy difícil. Gasta mucho. */
   max: boolean
   /** Modelos que se cambian por el de la conversación (vale una parte del nombre). */

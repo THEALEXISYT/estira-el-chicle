@@ -1,8 +1,8 @@
 // Cuánto esfuerzo toca. Funciones puras: se sube en el acto y se baja despacio, para no ir saltando ni gastar caché.
-import { GRADOS } from '../ajustes/esquema'
+import { ESFUERZOS, GRADOS } from '../ajustes/esquema'
 import type { Ajustes, Grado, NivelEsfuerzo } from '../ajustes/tipos'
 import { leeMensaje, type Lectura } from './mensaje'
-import { esfuerzoDe } from './niveles'
+import { esfuerzoDe, fijoDe } from './niveles'
 
 /** Lo que se arrastra de un mensaje al siguiente. */
 export type Marcha = {
@@ -47,10 +47,17 @@ export function avanza(l: Lectura, previo: Marcha | undefined): Marcha {
   return { grado: suelo(GRADOS[posicion(actual) - 1]!), calma: 0, ...marcas }
 }
 
-/** El esfuerzo de un modelo con esta marcha. «max» solo sale si la persona lo quiere. */
+/**
+ * El esfuerzo de un modelo con esta marcha. Manda, por este orden: pedir el máximo en el mensaje,
+ * el fijo de la persona y lo automático. En lo delicado, un fijo bajo no rebaja lo automático.
+ * «max» solo sale si la persona lo quiere.
+ */
 export function esfuerzoPara(marcha: Marcha, modelo: string, ajustes: Ajustes): NivelEsfuerzo {
-  if (marcha.maximo || (ajustes.max && marcha.grado === 'muyDificil')) return 'max'
-  const elegido = esfuerzoDe(ajustes, modelo)[marcha.grado]
+  if (marcha.maximo) return 'max'
+  const fijo = fijoDe(ajustes, modelo)
+  const auto = ajustes.max && marcha.grado === 'muyDificil' ? 'max' : esfuerzoDe(ajustes, modelo)[marcha.grado]
+  const rebaja = fijo !== undefined && marcha.delicado && ESFUERZOS.indexOf(fijo) < ESFUERZOS.indexOf(auto)
+  const elegido = fijo === undefined || rebaja ? auto : fijo
   return elegido === 'max' && !ajustes.max ? 'xhigh' : elegido
 }
 

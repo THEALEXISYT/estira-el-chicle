@@ -306,7 +306,7 @@ describe('/chicle', () => {
   })
   test('sin argumentos enseña el estado y la ayuda', () => {
     expect(entiende('', POR_DEFECTO)).toEqual({ tipo: 'estado' })
-    expect(estado(POR_DEFECTO)).toContain('sonnet low/medium/high/xhigh')
+    expect(estado(POR_DEFECTO)).toContain('sonnet auto low/medium/high/xhigh')
     expect(estado(porDefecto('en'))).toContain('Effort (light / normal / hard / very hard)')
   })
 })
@@ -418,5 +418,42 @@ describe('aviso del límite', () => {
     expect(estado(POR_DEFECTO, [uso(85, H)!])).toContain('vas justo')
     expect(estado(POR_DEFECTO)).toContain('sin datos')
     expect(linea({ modo: 'estirado' }, con({ ahorro: 'minimo' }).ajustes)).toBe('Ahorro activado · Más rendimiento')
+  })
+})
+
+describe('fijo y automático', () => {
+  const fijos = con({ fijo: { sonnet: 'medium', haiku: 'low' } }).ajustes
+  test('cada modelo con su fijo; el que no lo tiene, automático', () => {
+    for (const g of ['ligero', 'normal', 'muyDificil'] as const) expect(esfuerzoPara(marcha(g), 'sonnet', fijos)).toBe('medium')
+    expect(esfuerzoPara(marcha('muyDificil'), 'claude-haiku-5-5', fijos)).toBe('low')
+    expect(esfuerzoPara(marcha('dificil'), 'opus', fijos)).toBe('high')
+  })
+  test('el fijo vale aunque el selector estuviera en bajo', () => {
+    expect(abarata({ modelo: 'claude-opus-5-6', esfuerzo: 'low' }, fijos)).toEqual({ modelo: 'sonnet', esfuerzo: 'medium' })
+  })
+  test('en lo delicado un fijo bajo no rebaja, y pedir el máximo manda', () => {
+    expect(esfuerzoPara({ grado: 'dificil', calma: 0, delicado: true }, 'sonnet', fijos)).toBe('high')
+    expect(esfuerzoPara({ grado: 'normal', calma: 0, maximo: true }, 'sonnet', fijos)).toBe('max')
+  })
+  test('un max fijo sin permiso se queda en xhigh', () => {
+    expect(esfuerzoPara(marcha('normal'), 'opus', con({ fijo: { opus: 'max' } }).ajustes)).toBe('xhigh')
+  })
+  test('sin ajustes nada queda fijo', () => {
+    expect(POR_DEFECTO.fijo).toEqual({})
+    expect(con({ fijo: { sonnet: 'mucho' } }).ajustes.fijo).toEqual({})
+  })
+  test('/chicle fijo y auto', () => {
+    const orden = (t: string, a = POR_DEFECTO) => entiende(t, a)
+    expect(orden('fijo sonnet medio haiku bajo')).toMatchObject({ tipo: 'cambia', cambios: [[['fijo', 'sonnet'], 'medium'], [['fijo', 'haiku'], 'low']] })
+    expect(orden('lock opus xhigh')).toMatchObject({ tipo: 'cambia', cambios: [[['fijo', 'opus'], 'xhigh']] })
+    expect(orden('auto')).toMatchObject({ tipo: 'cambia', cambios: [[['fijo'], undefined]] })
+    expect(orden('auto sonnet')).toMatchObject({ cambios: [[['fijo', 'sonnet'], undefined]] })
+    for (const t of ['fijo', 'fijo sonnet', 'fijo nada low', 'fijo sonnet max', 'fijo sonnet ultra']) expect(orden(t).tipo).toBe('error')
+    const escrito = escribe(undefined, [[['fijo', 'sonnet'], 'medium']])
+    expect('contenido' in escrito && con(JSON.parse(escrito.contenido)).ajustes.fijo).toEqual({ sonnet: 'medium' })
+  })
+  test('el estado lo enseña', () => {
+    expect(estado(fijos)).toContain('sonnet fijo medium')
+    expect(estado(fijos)).toContain('opus auto ')
   })
 })

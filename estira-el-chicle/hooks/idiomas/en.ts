@@ -40,7 +40,7 @@ export const en: Mensajes = {
     botonActivar: 'Turn savings on',
     botonResumen: 'Save a summary to continue elsewhere',
     aviso: 'This conversation runs on {modelo} with effort matched to each message, to spend less. If you want the model you had picked, type «{forzar}».',
-    avisoUltracode: 'This is a big task: ultracode may fit, but it spends far more. Turn it on yourself if you want it (/effort ultracode).',
+    avisoUltracode: 'Very big task: if you want, ask for «max effort» or turn on ultracode (/effort ultracode). Both spend far more and never switch on by themselves.',
     vuelta: 'This conversation is back on the model you had picked.',
     pedirResumen: RESUMEN,
     promptContinuar: CONTINUAR,
@@ -59,7 +59,7 @@ The user gives standing permission to use these agents without asking. They star
 - One agent at a time, unless the user asks for parallel work. Give it the goal, the paths and what to return; then check what matters without redoing its work.`,
 
     modelo: `## Model
-The plugin puts conversations on {modelo} and matches effort to each message: {esfuerzoLigero} for greetings, {esfuerzo} normally, {esfuerzoDificil} if something keeps failing, a thorough analysis is asked for, or it involves personal data, payments, migrations or production, and {esfuerzoMuyDificil} if several of those come together. The environment data may show another model. If the user types «{forzar}» or changes the model by hand, their choice wins; «{ahorrar}» brings savings back. The line above the text box already shows them which model answers: do not mention any of this unless asked. If a hard task calls for a stronger model from start to finish, say so in one line: with «{forzar}» it continues on the one they had picked. Do not make up savings percentages.`,
+The plugin puts conversations on {modelo} and matches effort to each message: {esfuerzoLigero} for greetings, {esfuerzo} normally, {esfuerzoDificil} if something keeps failing, a thorough analysis is asked for, or it involves personal data, payments, migrations or production, and {esfuerzoMuyDificil} if several of those come together. The environment data may show another model. If the user types «{forzar}» or changes the model by hand, their choice wins; «{ahorrar}» brings savings back. The line above the text box already shows them which model answers: do not mention any of this unless asked. If a hard task calls for a stronger model from start to finish, say so in one line: with «{forzar}» it continues on the one they had picked. If a task calls for max effort or ultracode, recommend it in one line and let them decide: neither switches on by itself. Do not make up savings percentages.`,
 
     gasto: `## Spend less at each step
 - Group checks into a single command and launch independent calls at once.
@@ -168,9 +168,9 @@ Personal data, payments, deletions, migrations, security and production servers:
   },
   chicle: {
     descripcion: 'Show or change how EstiraElChicle behaves',
-    pista: '[save|model|effort|max|agent|feature|language|reset]',
+    pista: '[save|lock|auto|model|effort|max|agent|feature|language|reset]',
     estado: {
-      titulo: 'EstiraElChicle',
+      titulo: 'EstiraElChicle (beta)',
       ahorro: 'Savings mode',
       limite: 'Plan limit',
       idioma: 'Language',
@@ -180,6 +180,7 @@ Personal data, payments, deletions, migrations, security and production servers:
       ayudantes: 'Helpers',
       funciones: 'Features',
       apagado: 'off',
+      fijo: 'locked',
     },
     ayuda: [
       'Change:',
@@ -187,6 +188,8 @@ Personal data, payments, deletions, migrations, security and production servers:
       '  /chicle model <haiku|sonnet|opus|fable>',
       '  /chicle effort <haiku|sonnet|opus|fable> <normal> [hard]',
       '  /chicle effort <haiku|sonnet|opus|fable> <light|normal|hard|very-hard> <value>',
+      '  /chicle lock <model> <low|medium|high|xhigh> [...]  (that model always at that effort)',
+      '  /chicle auto [model]  (decide again from each message)',
       '  /chicle max on|off  (spends a lot; off by default)',
       '  /chicle agent <name> <model> [effort]  ·  /chicle agent <name> off',
       '  /chicle feature <name> on|off',
@@ -195,10 +198,11 @@ Personal data, payments, deletions, migrations, security and production servers:
     ].join('\n'),
     uso: uso => `Usage: /chicle ${uso}`,
     noValido: (valor, opciones) => `«${valor}» is not valid. Options: ${opciones}.`,
+    ultra: 'A plugin cannot turn ultracode on: if you want it, type /effort ultracode.',
     pideMax: '«max» effort spends a lot and is never used on its own: turn it on first with /chicle max on.',
     gastaMucho: 'Careful: «max» spends far more. Very hard messages will run at max effort.',
     guardado: cambio => `Saved: ${cambio}.`,
-    repuesto: 'Defaults restored for savings mode, model, effort, max, built-in helpers, features and language. Your texts, words, keywords, rules and own helpers are kept.',
+    repuesto: 'Defaults restored for savings mode, model, effort, locks, max, built-in helpers, features and language. Your texts, words, keywords, rules and own helpers are kept.',
     alMomento: 'It applies from the next response.',
     sesionNueva: 'The auto-summary cap already set stays until you open a new session.',
     jsonRoto: ruta => `Nothing changed: ${ruta} is not valid JSON. Fix commas and quotes and try again.`,

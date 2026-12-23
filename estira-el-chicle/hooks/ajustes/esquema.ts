@@ -32,6 +32,7 @@ export const CONVERSACION: Lectores<{ modelo: string; esfuerzo: NivelEsfuerzo; e
   esfuerzo: ESFUERZO,
   esfuerzoDificil: ESFUERZO,
 }
+export const FIJO: Lectores<Partial<Record<Familia, NivelEsfuerzo>>> = { haiku: ESFUERZO, sonnet: ESFUERZO, opus: ESFUERZO, fable: ESFUERZO }
 export const POR_GRADO: Lectores<Esfuerzos> = { ligero: ESFUERZO, normal: ESFUERZO, dificil: ESFUERZO, muyDificil: ESFUERZO }
 export const PALABRAS: Lectores<Ajustes['palabras']> = { usarLasDeSerie: SI_NO, delicado: LISTA, dificil: LISTA }
 export const RESUMENES: Lectores<Ajustes['resumenes']> = { avisarDesde: entero(1), resumirAl: entero(100_000), carpeta: TEXTO }
