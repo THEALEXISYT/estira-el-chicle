@@ -107,6 +107,8 @@ When a conversation passes 120,000 tokens, "Save a summary to continue elsewhere
 
 **Does it send my data anywhere?** The plugin code makes no network requests. Your messages go to Claude as usual, and helpers may use Claude Code web search if their task calls for it.
 
+**I see the line twice.** An older version (for example `ahorro`) is also enabled: turn it off or uninstall it and start a new conversation.
+
 **My change is not applied.** Look for the warning: it is usually a comma or a quote.
 
 ## More
