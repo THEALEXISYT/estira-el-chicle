@@ -116,7 +116,16 @@ Siguiente paso: probar el formulario de pedidos.
 
 ## Preguntas frecuentes
 
-**¿Cuánto ahorro?** Depende del trabajo y no está medido. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar. Para ver tus propias cifras sin gastar límite: `python3 medicion/uso.py`.
+**¿Cuánto ahorro?** Depende del trabajo. Esta es una primera vista aproximada, sacada del historial real de una sola persona (23 de diciembre de 2026):
+
+| | Sin el plugin | Con el plugin |
+|---|---:|---:|
+| Sesiones | 47 | 6 |
+| Mensajes | 1622 | 129 |
+| Coste estimado por mensaje | 0,61 $ | 0,43 $ (30 % menos) |
+| Coste estimado por respuesta | 0,099 $ | 0,046 $ (54 % menos) |
+
+No es una prueba: son tareas distintas, «con» es apenas un día y medio y el coste es a tarifa de API, no el porcentaje del límite. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar. Para ver tus propias cifras sin gastar límite: `python3 medicion/uso.py`.
 
 **¿Baja la calidad?** Un modelo más ligero puede quedarse corto en algunas tareas. Para eso están `arquitecto`, el esfuerzo alto en lo delicado y la orden `forzar`.
 
