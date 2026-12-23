@@ -23,14 +23,14 @@ Un solo paso, en una conversación de Claude Code (2.1.275 o posterior):
 
 ## Qué hace
 
-| | Función | En pocas palabras |
-|:-:|---|---|
-| <img src="assets/icono-modelo.svg" width="36" alt=""> | **Modelo según la tarea** | Las conversaciones con un modelo caro pasan a Sonnet. Haiku, si lo habías elegido, se respeta. |
-| <img src="assets/icono-esfuerzo.svg" width="36" alt=""> | **Esfuerzo a medida** | Medio de normal. Alto cuando algo sigue fallando o pides un análisis a fondo, y en toda la conversación si trata de datos personales, pagos, migraciones o producción. |
-| <img src="assets/icono-linea.svg" width="36" alt=""> | **Línea y botón** | Encima del cuadro de texto ves si está activado y qué modelo ha contestado de verdad. Un botón lo pausa. |
-| <img src="assets/icono-ayudantes.svg" width="36" alt=""> | **Ayudantes** | `scout` busca, `builder` implementa y `arquitecto` decide lo difícil. |
-| <img src="assets/icono-resumen.svg" width="36" alt=""> | **Resumen para seguir en otra** | En conversaciones largas, un botón guarda el estado y te da el texto para continuar. |
-| <img src="assets/icono-ajustes.svg" width="36" alt=""> | **A tu manera** | Modelos, palabras, órdenes, textos, ayudantes y reglas, en un solo archivo. |
+| Función | En pocas palabras |
+|:-:|---|
+| <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Modelo según la tarea** | Las conversaciones con un modelo caro pasan a Sonnet. Haiku, si lo habías elegido, se respeta. |
+| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Esfuerzo a medida** | Medio de normal. Alto cuando algo sigue fallando o pides un análisis a fondo, y en toda la conversación si trata de datos personales, pagos, migraciones o producción. |
+| <img src="assets/icono-linea.svg" width="40" alt=""><br>**Línea y botón** | Encima del cuadro de texto ves si está activado y qué modelo ha contestado de verdad. Un botón lo pausa. |
+| <img src="assets/icono-ayudantes.svg" width="40" alt=""><br>**Ayudantes** | `scout` busca, `builder` implementa y `arquitecto` decide lo difícil. |
+| <img src="assets/icono-resumen.svg" width="40" alt=""><br>**Resumen para seguir en otra** | En conversaciones largas, un botón guarda el estado y te da el texto para continuar. |
+| <img src="assets/icono-ajustes.svg" width="40" alt=""><br>**A tu manera** | Modelos, palabras, órdenes, textos, ayudantes y reglas, en un solo archivo. |
 
 <p align="center">
   <img src="assets/reparto.svg" alt="Reparto de tareas entre la conversación y los ayudantes scout, builder y arquitecto" width="100%">
