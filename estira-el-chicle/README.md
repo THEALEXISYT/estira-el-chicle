@@ -1,21 +1,30 @@
-# EstiraElChicle para Claude
+<p align="right"><b>English</b> · <a href="README.es.md">Español</a></p>
 
-**Más Claude con el mismo plan: elige el modelo y el esfuerzo según la tarea.**
+# EstiraElChicle for Claude
+
+A Claude plugin, written by Claude, fine-tuned by someone on the $20 plan who is tired of hitting the limit before lunch.
+
+**More Claude on the same plan: model and effort matched to each task.**
 
 ```
 /plugin install estira-el-chicle --marketplace THEALEXISYT/estira-el-chicle
 ```
 
-Qué hace, cómo se usa y cómo se personaliza, en la [portada del repositorio](https://github.com/THEALEXISYT/estira-el-chicle#readme).
+What it does, how to use it and how to customize it: see the [repository front page](https://github.com/THEALEXISYT/estira-el-chicle#readme). The `/chicle` command shows how everything is set and lets you change it.
 
-## El código
+## Modes and warning
 
-- `hooks/register.tsx`: conecta los eventos.
-- `hooks/ajustes/`: valores de serie y lectura de tu archivo.
-- `hooks/logica/`: decisiones, sin acceso a la sesión.
-- `hooks/sesion/` y `hooks/vista/`: estado, acciones y lo que se ve.
-- `tests/`: se ejecutan con `claude plugin test .`
+`/chicle save max`, `normal` or `min` chooses between spending the least, the usual, or more performance (spends more). When your limit is running low, the line asks how to continue; you decide.
 
-Creado por [THEALEXISYT](https://github.com/THEALEXISYT). Licencia [Apache 2.0](LICENSE); conserva el archivo [NOTICE](NOTICE). Proyecto original: https://github.com/THEALEXISYT/estira-el-chicle.
+## The code
+
+- `hooks/register.tsx`: wires the events.
+- `hooks/ajustes/`: defaults and reading your file.
+- `hooks/idiomas/`: texts in English and Spanish.
+- `hooks/logica/`: decisions, with no session access.
+- `hooks/sesion/` and `hooks/vista/`: state, actions and what you see.
+- `tests/`: run with `claude plugin test .`
+
+Created by [THEALEXISYT](https://github.com/THEALEXISYT). [Apache 2.0](LICENSE) license; keep the [NOTICE](NOTICE) file. Original project: https://github.com/THEALEXISYT/estira-el-chicle.
 
 Proyecto personal, no oficial y sin relación con Anthropic. Claude es una marca de Anthropic.

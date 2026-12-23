@@ -3,7 +3,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import type { Engine } from 'claude-code/testing'
 import type { On } from 'claude-code'
 
-type Opciones = { archivo?: string; entorno?: Record<string, string> }
+type Opciones = { archivo?: string; entorno?: Record<string, string>; superficie?: 'desktop' }
 
 const BANDA = {
   plugin: 'estira-el-chicle', surface: 'terminal',
@@ -11,17 +11,26 @@ const BANDA = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 10, bodyColumns: 100, scroll: { offset: 0, bodyRows: 10 }, view: {} },
 } as const
 
-function sesion(on: On, { archivo, entorno = {} }: Opciones = {}) {
-  const visto = { ayudantes: [] as { name: string; model?: string }[], avisos: [] as string[], pasos: [] as { model: string; effort?: unknown }[], enviados: [] as string[], lanzados: [] as (string | undefined)[] }
+function sesion(on: On, { archivo, entorno = {}, superficie }: Opciones = {}) {
+  const visto = { ayudantes: [] as { name: string; model?: string }[], avisos: [] as string[], pasos: [] as { model: string; effort?: unknown }[], enviados: [] as string[], escrito: [] as string[], comandos: [] as string[], lanzados: [] as (string | undefined)[] }
   const reloj = mock.clock(on)
   const variables: Record<string, string> = { HOME: '/casa', ...entorno }
   on('env.get', (_, e) => ({ value: variables[e.name] }))
   on('env.set', () => ({ value: {} }))
-  on('fs.exists', (_, e) => ({ value: archivo !== undefined && e.path === '/casa/.claude/estira-el-chicle.json' }))
-  on('fs.read', () => ({ value: archivo ?? '' }))
+  let guardado = archivo
+  on('fs.exists', (_, e) => ({ value: guardado !== undefined && e.path === '/casa/.claude/estira-el-chicle.json' }))
+  on('fs.read', () => ({ value: guardado ?? '' }))
+  on('fs.write', (_, e) => {
+    visto.escrito.push((guardado = e.text))
+    return { value: undefined } as never
+  })
+  on('command.register', (_, e) => {
+    visto.comandos.push(e.name)
+    return { value: { command: e.name } }
+  })
   on('settings.read', () => ({ value: {} }))
   on('session.model', () => ({ value: 'claude-opus-5-6' }))
-  on('session.surfaces', () => ({ value: ['terminal'] as const }))
+  on('session.surfaces', () => ({ value: [superficie ?? 'terminal'] as never }))
   on('session.id', () => ({ value: 'abc-123' }))
   on('session.root', () => ({ value: '/proyectos/tienda' }))
   on('session.info', () => ({ value: { transcriptPath: '/h/abc-123.jsonl' } as never }))
@@ -54,6 +63,8 @@ async function escribe($: Engine, text: string) {
   await $.prompt.submit({ text, origin: { kind: 'composer' } } as never)
 }
 
+const chicle = async ($: Engine, args: string) => (await $.command.run({ command: 'chicle', args } as never)).text
+
 async function paso($: Engine) {
   for await (const _ of $.turn.step({ turnId: 't', index: 0, model: 'claude-opus-5-6', effort: 'xhigh', messageCount: 1 } as never)) void _
 }
@@ -73,7 +84,7 @@ test('los ajustes de la persona cambian ayudantes y modelo', async ($, on) => {
   await escribe($, 'hola')
   await paso($)
   expect(s.ayudantes.map(a => `${a.name}:${a.model}`)).toEqual(['scout:sonnet', 'builder:sonnet'])
-  expect(s.pasos).toEqual([{ model: 'haiku', effort: 'medium' }])
+  expect(s.pasos).toEqual([{ model: 'haiku', effort: 'low' }])
 })
 
 test('un archivo roto avisa y sigue', async ($, on) => {
@@ -86,7 +97,7 @@ test('un archivo roto avisa y sigue', async ($, on) => {
 test('estira, sube en lo delicado y «forzar» devuelve lo elegido', async ($, on) => {
   const s = sesion(on)
   await arranca($)
-  await escribe($, 'hola')
+  await escribe($, 'cambia el título')
   await paso($)
   await escribe($, 'ahora los pagos')
   await paso($)
@@ -128,7 +139,7 @@ test('la línea, los botones y el resumen', async ($, on) => {
   await escribe($, 'hola')
   await paso($)
   const ui = await $.ui.mount(BANDA)
-  expect((await ui.find({ type: 'Text', text: /Ahorro activado · Sonnet 5\.6/ }))?.text).toContain('esfuerzo medio')
+  expect((await ui.find({ type: 'Text', text: /Ahorro activado · Sonnet 5\.6/ }))?.text).toContain('esfuerzo bajo')
   expect((await ui.find({ key: 'pausar' }))?.text).toBe('Volver a Opus 5.6')
   await ui.press({ key: 'resumen' })
   expect(s.enviados.at(-1)).toContain('(identificador abc-123)')
@@ -146,5 +157,168 @@ test('textos y botones se cambian o se apagan', async ($, on) => {
   const ui = await $.ui.mount(BANDA)
   expect(await ui.find({ type: 'Text', text: /Chicle estirado/ })).not.toBeUndefined()
   expect(await ui.find({ type: 'Button' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('/chicle guarda, aplica al momento y habla el idioma nuevo', async ($, on) => {
+  const s = sesion(on, { archivo: JSON.stringify({ ajeno: true }) })
+  await arranca($)
+  expect(s.comandos).toEqual(['chicle'])
+  expect(await chicle($, '')).toContain('Modelo de la conversación: sonnet')
+  expect(await chicle($, 'modelo haiku')).toContain('Guardado')
+  expect(await chicle($, 'language en')).toContain('Saved')
+  expect(JSON.parse(s.escrito.at(-1)!)).toEqual({ ajeno: true, conversacion: { modelo: 'haiku' }, idioma: 'en' })
+  await escribe($, 'change the title')
+  await paso($)
+  expect(s.pasos).toEqual([{ model: 'haiku', effort: 'medium' }])
+})
+
+test('/chicle no toca un archivo roto', async ($, on) => {
+  const s = sesion(on, { archivo: '{' })
+  await arranca($)
+  expect(await chicle($, 'max on')).toContain('No he cambiado nada')
+  expect(s.escrito).toEqual([])
+})
+
+test('con el sistema en inglés se habla en inglés', async ($, on) => {
+  const s = sesion(on, { entorno: { LANG: 'en_US.UTF-8' } })
+  await arranca($)
+  await escribe($, 'audit the whole project')
+  await paso($)
+  expect(s.pasos).toEqual([{ model: 'sonnet', effort: 'xhigh' }])
+  const ui = await $.ui.mount(BANDA)
+  expect(await ui.find({ type: 'Text', text: /Savings on/ })).not.toBeUndefined()
+  expect((await ui.find({ type: 'Text', text: /ultracode/ }))?.text).toContain('/effort ultracode')
+  await escribe($, 'go on')
+  await paso($)
+  expect(s.pasos.at(-1)!.effort).toBe('xhigh')
+  expect(await ui.find({ type: 'Text', text: /ultracode/ })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('un «bajo» puesto por el plugin no impide volver a subir', async ($, on) => {
+  const s = sesion(on)
+  await arranca($)
+  for (const t of ['hola', 'el inicio no funciona']) {
+    await escribe($, t)
+    await paso($)
+  }
+  expect(s.pasos.map(p => p.effort)).toEqual(['low', 'high'])
+})
+
+const HORA = 3_600_000
+
+/** Límite de 5 h al porcentaje dado, que se renueva en una hora. */
+function limite(on: On, percentUsed: number) {
+  mock.store(on)
+  on('session.usage', () => ({ value: { startedAt: 0, context: { tokens: 0, window: 200_000 }, rateLimits: [{ kind: 'five_hour', percentUsed, resetsAt: new Date(HORA).toISOString() }] } as never }))
+}
+
+test('los tres modos a mitad de conversación, sin parecer cambios a mano', async ($, on) => {
+  const s = sesion(on)
+  mock.store(on)
+  await arranca($)
+  const turno = async (modo?: string) => {
+    if (modo) await chicle($, `ahorro ${modo}`)
+    await escribe($, 'cambia el título')
+    await paso($)
+    return s.pasos.at(-1)!
+  }
+  expect((await turno()).model).toBe('sonnet')
+  expect(await turno('maximo')).toEqual({ model: 'haiku', effort: 'low' })
+  expect(await turno('minimo')).toEqual({ model: 'sonnet', effort: 'high' })
+  expect((await turno('normal')).effort).toBe('medium')
+  await chicle($, 'save max')
+  await escribe($, 'ahora los pagos')
+  await paso($)
+  // Tras /chicle aún no se sabe el nombre completo de Sonnet.
+  expect(s.pasos.at(-1)).toEqual({ model: 'sonnet', effort: 'high' })
+})
+
+test('con el selector cambiando de verdad (opus, sonnet, haiku y vuelta) no se toma por cambio a mano', async ($, on) => {
+  const s = sesion(on, { superficie: 'desktop' })
+  mock.store(on)
+  const selector = { model: 'claude-opus-5-6', effort: 'xhigh' }
+  on('command.run', (_, e) => {
+    if (e.command === 'model') selector.model = `claude-${e.args}-5-6`
+    if (e.command === 'effort') selector.effort = e.args!
+    return { text: '' }
+  })
+  on('turn.complete', () => ({ text: '' }) as never)
+  await arranca($)
+  const vistos: string[] = []
+  for (const modo of ['normal', 'maximo', 'minimo', 'normal']) {
+    await chicle($, `ahorro ${modo}`)
+    await escribe($, 'cambia el título')
+    for await (const _ of $.turn.step({ turnId: 't', index: 0, ...selector, messageCount: 1 } as never)) void _
+    await $.turn.complete({ turnId: 't', reason: 'answer', answer: 'ok' } as never)
+    await s.reloj.advance(10)
+    vistos.push(selector.model)
+  }
+  expect(vistos).toEqual(['claude-sonnet-5-6', 'claude-haiku-5-6', 'claude-sonnet-5-6', 'claude-sonnet-5-6'])
+  const ui = await $.ui.mount(BANDA)
+  expect(await ui.find({ type: 'Text', text: /a mano/ })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('el aviso pregunta, aplica lo elegido y caduca al renovarse', async ($, on) => {
+  const s = sesion(on)
+  limite(on, 85)
+  await arranca($)
+  await escribe($, 'cambia el título')
+  await paso($)
+  const ui = await $.ui.mount(BANDA)
+  expect((await ui.find({ type: 'Text', text: /Te queda poco/ }))?.text).toContain('al 85 %')
+  await ui.press({ key: 'ahorro-maximo' })
+  expect(await ui.find({ key: 'ahorro-maximo' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Máximo ahorro · Haiku/ })).not.toBeUndefined()
+  expect(s.ayudantes.at(-1)!.model).toBe('sonnet')
+  await escribe($, 'cambia el título')
+  await paso($)
+  expect(s.pasos.at(-1)).toEqual({ model: 'haiku', effort: 'low' })
+  expect(await chicle($, '')).toContain('hasta que se renueve')
+  await s.reloj.advance(HORA + 1)
+  await escribe($, 'cambia el título')
+  await paso($)
+  expect(s.pasos.at(-1)!.effort).toBe('medium')
+  expect(s.ayudantes.at(-1)!.model).toBe('opus')
+  await ui.unmount()
+})
+
+test('«seguir así» no vuelve a preguntar ni cambia; «más rendimiento» sube', async ($, on) => {
+  const s = sesion(on)
+  limite(on, 90)
+  await arranca($)
+  await escribe($, 'cambia el título')
+  await paso($)
+  const ui = await $.ui.mount(BANDA)
+  await ui.press({ key: 'ahorro-seguir' })
+  expect(await ui.find({ key: 'ahorro-seguir' })).toBeUndefined()
+  await escribe($, 'cambia el título')
+  await paso($)
+  expect(s.pasos.at(-1)!.effort).toBe('medium')
+  await ui.unmount()
+})
+
+test('«más rendimiento» sube el esfuerzo', async ($, on) => {
+  const s = sesion(on)
+  limite(on, 90)
+  await arranca($)
+  await escribe($, 'cambia el título')
+  await paso($)
+  const ui = await $.ui.mount(BANDA)
+  await ui.press({ key: 'ahorro-minimo' })
+  await escribe($, 'cambia el título')
+  await paso($)
+  expect(s.pasos.at(-1)!.effort).toBe('high')
+  await ui.unmount()
+})
+
+test('el aviso se puede apagar', async ($, on) => {
+  sesion(on, { archivo: JSON.stringify({ funciones: { avisoLimite: false } }) })
+  limite(on, 95)
+  await arranca($)
+  const ui = await $.ui.mount(BANDA)
+  expect(await ui.find({ key: 'ahorro-maximo' })).toBeUndefined()
   await ui.unmount()
 })

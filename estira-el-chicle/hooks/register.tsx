@@ -1,13 +1,16 @@
 // Solo conecta los eventos de Claude Code. Las decisiones están en logica/ y el acceso a la sesión en sesion/.
 import type { Register } from 'claude-code'
 import type { Nivel, Visto } from '../types'
-import { esCaro, igual, mismo } from './logica/niveles'
+import { IDIOMAS } from './idiomas'
+import { esCaro, igual, mismo, paraMarcha } from './logica/niveles'
 import { huecos, instrucciones, nombreAgente, nombreModelo } from './logica/presentacion'
 import { rellena } from './logica/texto'
 import { ajustesActuales, cargaAjustes } from './sesion/ajustes'
-import { limita, registraAyudantes } from './sesion/arranque'
+import { alDia, limita, registraAyudantes } from './sesion/arranque'
+import { chicle, COMANDO, registraComando } from './sesion/chicle'
 import { aplica, reescribe } from './sesion/comandos'
 import { decide, decision } from './sesion/decision'
+import { avisoActual } from './sesion/limite'
 import { eleccionActual, ensena, memoria, recuerda, vistoActual } from './sesion/memoria'
 import { ajustado, sincroniza, toca, via } from './sesion/selector'
 import { banda } from './vista/banda'
@@ -22,8 +25,12 @@ export const register: Register = on => {
     const ajustes = await cargaAjustes($)
     if (ajustes.funciones.limiteContexto) await limita($, ajustes.resumenes.resumirAl)
     await registraAyudantes($, ajustes)
+    await registraComando($, ajustes)
     return next(e)
   })
+
+  // La respuesta es para la persona: no se le envía al modelo.
+  on('command.run', { command: COMANDO }, async ($, e) => ({ text: await chicle($, e.args), isTextDisplayOnly: true as const }))
 
   // Solo se anota el título, para el resumen.
   on('classic.SessionStart', (_, e, next) => {
@@ -45,11 +52,12 @@ export const register: Register = on => {
 
   on('prompt.submit', async ($, e, next) => {
     if (e.isMeta) return next(e)
+    await alDia($, await ajustesActuales($))
     const suyo = DE_LA_PERSONA.includes(e.origin.kind)
-    await decide($, suyo ? e.text : undefined)
+    const ultracode = await decide($, suyo ? e.text : undefined)
     const { modelo, esfuerzo, original, largo, agentes } = memoria.enPantalla
     const d = await decision($)
-    await ensena($, { ...d, ...(modelo && { modelo, esfuerzo }), ...(d.modo === 'estirado' && original && { original }), ...(largo && { largo }), ...(!suyo && agentes && { agentes }) })
+    await ensena($, { ...d, ...(modelo && { modelo, esfuerzo }), ...(d.modo === 'estirado' && original && { original }), ...(largo && { largo }), ...(!suyo && agentes && { agentes }), ...((ultracode || (!suyo && memoria.enPantalla.ultracode)) && { ultracode: true }) })
     return next(e)
   })
 
@@ -59,10 +67,11 @@ export const register: Register = on => {
     const ahora: Nivel = { modelo: e.model, esfuerzo: e.effort }
 
     if (e.agentId !== undefined) {
-      const tipo = (await $.agent.list()).find(a => a.id === e.agentId)?.type ?? 'agente'
+      const tipo = (await $.agent.list()).find(a => a.id === e.agentId)?.type ?? IDIOMAS[ajustes.lengua].linea.agente
       // Una bifurcación relee toda la conversación con el modelo de la sesión, que en la primera respuesta aún es el caro.
-      const suyo = guardado?.modo === 'estirado' && tipo === 'fork' ? ajustado(ahora, ajustes) : ahora
-      const quien = `${nombreAgente(tipo)} con ${nombreModelo(suyo.modelo)}`
+      // Se parte del esfuerzo que eligió la persona: el actual puede ser el bajo que puso el plugin.
+      const suyo = guardado?.modo === 'estirado' && tipo === 'fork' ? ajustado({ ...ahora, esfuerzo: guardado.original?.esfuerzo ?? ahora.esfuerzo }, ajustes) : ahora
+      const quien = IDIOMAS[ajustes.lengua].linea.con(nombreAgente(tipo, ajustes), nombreModelo(suyo.modelo))
       const { agentes = [] } = memoria.enPantalla
       if (!agentes.includes(quien)) await ensena($, { ...memoria.enPantalla, agentes: [...agentes, quien] })
       return yield* next(igual(suyo, ahora) ? e : { ...e, model: suyo.modelo, effort: suyo.esfuerzo })
@@ -72,10 +81,10 @@ export const register: Register = on => {
     await sincroniza($, ajustes, usa)
     const d = await decision($)
     const original = d.modo === 'estirado' ? (memoria.deAntes ?? ahora).modelo : undefined
-    const { modelo: visto, largo: eraLargo, agentes } = memoria.enPantalla
+    const { modelo: visto, largo: eraLargo, agentes, ultracode } = memoria.enPantalla
     // Con un alias («sonnet») se deja el nombre completo que ya se veía.
     const modelo = visto?.includes(usa.modelo) ? visto : usa.modelo
-    await ensena($, { ...d, modelo, esfuerzo: usa.esfuerzo, ...(original && { original }), ...(eraLargo && { largo: true }), ...(agentes && { agentes }) })
+    await ensena($, { ...d, modelo, esfuerzo: usa.esfuerzo, ...(original && { original }), ...(eraLargo && { largo: true }), ...(agentes && { agentes }), ...(ultracode && { ultracode }) })
 
     const r = yield* next(igual(usa, ahora) ? e : { ...e, model: usa.modelo, effort: usa.esfuerzo })
     if (!r.usage) return r
@@ -87,7 +96,7 @@ export const register: Register = on => {
       await ensena($, { ...resto, modelo: model, ...(largo && { largo }) })
     }
     // La primera vez, el nombre completo del modelo llega con la respuesta.
-    const alias = ajustes.conversacion.modelo
+    const alias = paraMarcha(ajustes, memoria.marcha).conversacion.modelo
     if (usa.modelo === alias && model !== alias && mismo(alias, model)) {
       memoria.completo = model
       await sincroniza($, ajustes, { ...usa, modelo: model })
@@ -99,11 +108,17 @@ export const register: Register = on => {
     if (e.props.hasSurvey) return next(e)
     const ajustes = await ajustesActuales($)
     const v: Visto = (await vistoActual($)) ?? (await decision($))
-    return banda($, $.ui.resolve(e), ajustes, v) ?? next(e)
+    return banda($, $.ui.resolve(e), ajustes, v, await avisoActual($, ajustes)) ?? next(e)
+  })
+
+  // El límite se ha movido: la línea puede tener que avisar.
+  on('session.measure', ($, e, next) => {
+    if (e.changed.includes('rateLimits')) $.ui.invalidate('ui.render')
+    return next(e)
   })
 
   on('agent.spawn', async ($, e, next) => {
-    const { funciones, modelosCaros, conversacion } = await ajustesActuales($)
+    const { funciones, modelosCaros, conversacion } = paraMarcha(await ajustesActuales($), memoria.marcha)
     const baja =
       funciones.ayudantesDeSerie &&
       funciones.cambiarModelo &&

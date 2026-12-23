@@ -1,13 +1,13 @@
 // Los textos que ven la persona y Claude.
 import type { Visto } from '../../types'
-import type { Ajustes } from '../ajustes/tipos'
+import type { Ajustes, Grado } from '../ajustes/tipos'
+import { IDIOMAS } from '../idiomas'
+import { duracion, type Ventana } from './limite'
+import { esfuerzoDe } from './niveles'
 import { rellena } from './texto'
 
-const ESFUERZOS: Record<string, string> = { low: 'bajo', medium: 'medio', high: 'alto', xhigh: 'muy alto', max: 'máximo' }
-const AGENTES: Record<string, string> = { 'general-purpose': 'general', fork: 'copia' }
-
-export const nombreEsfuerzo = (esfuerzo: string | number) => ESFUERZOS[String(esfuerzo)] ?? String(esfuerzo)
-export const nombreAgente = (tipo: string) => AGENTES[tipo] ?? tipo.split(':').pop() ?? tipo
+export const nombreEsfuerzo = (esfuerzo: string | number, { lengua }: Ajustes) => IDIOMAS[lengua].esfuerzos[String(esfuerzo)] ?? String(esfuerzo)
+export const nombreAgente = (tipo: string, { lengua }: Ajustes) => IDIOMAS[lengua].agentes[tipo] ?? tipo.split(':').pop() ?? tipo
 
 /** «claude-sonnet-5-6» → «Sonnet 5.6»; el alias «sonnet» → «Sonnet». */
 export function nombreModelo(modelo: string): string {
@@ -17,22 +17,38 @@ export function nombreModelo(modelo: string): string {
 }
 
 /** Los huecos que admiten los textos y las reglas. */
-export const huecos = ({ conversacion, ordenes, resumenes }: Ajustes): Record<string, string> => ({
-  modelo: nombreModelo(conversacion.modelo),
-  esfuerzo: nombreEsfuerzo(conversacion.esfuerzo),
-  esfuerzoDificil: nombreEsfuerzo(conversacion.esfuerzoDificil),
-  forzar: ordenes.forzar,
-  ahorrar: ordenes.ahorrar,
-  carpeta: resumenes.carpeta,
-})
+export function huecos(ajustes: Ajustes): Record<string, string> {
+  const { conversacion, ordenes, resumenes } = ajustes
+  const tabla = esfuerzoDe(ajustes, conversacion.modelo)
+  const nombre = (grado: Grado) => nombreEsfuerzo(tabla[grado], ajustes)
+  return {
+    modelo: nombreModelo(conversacion.modelo),
+    esfuerzoLigero: nombre('ligero'),
+    esfuerzo: nombre('normal'),
+    esfuerzoDificil: nombre('dificil'),
+    esfuerzoMuyDificil: nombre('muyDificil'),
+    forzar: ordenes.forzar,
+    ahorrar: ordenes.ahorrar,
+    carpeta: resumenes.carpeta,
+  }
+}
 
-export function linea(v: Visto, { textos }: Ajustes): string {
+export function linea(v: Visto, ajustes: Ajustes): string {
+  const { textos, lengua } = ajustes
+  const m = IDIOMAS[lengua].linea
   const motivo = v.motivo && { forzado: textos.motivoForzado, 'a mano': textos.motivoAMano }[v.motivo]
   const partes = [v.modo === 'estirado' ? textos.activado : `${textos.enPausa}${motivo ? `: ${motivo}` : ''}`]
+  if (ajustes.ahorro !== 'normal') partes.push(IDIOMAS[lengua].modos[ajustes.ahorro])
   if (v.modelo !== undefined) partes.push(nombreModelo(v.modelo))
-  if (v.modelo !== undefined && v.esfuerzo !== undefined) partes.push(`esfuerzo ${nombreEsfuerzo(v.esfuerzo)}`)
-  if (v.agentes?.length) partes.push(`${v.agentes.length > 1 ? 'agentes' : 'agente'}: ${v.agentes.join(', ')}`)
+  if (v.modelo !== undefined && v.esfuerzo !== undefined) partes.push(m.esfuerzo(nombreEsfuerzo(v.esfuerzo, ajustes)))
+  if (v.agentes?.length) partes.push(m.agentes(v.agentes))
   return partes.join(' · ')
+}
+
+/** La pregunta cuando el límite va justo. */
+export function avisoLimite({ kind, porciento, queda, noLlega }: Ventana, { lengua }: Ajustes): string {
+  const m = IDIOMAS[lengua].limite
+  return m.poco(m.ventanas[kind], Math.round(porciento), queda === undefined ? undefined : duracion(queda), noLlega)
 }
 
 export const textoPausar = (original: string | undefined, modelo: string | undefined, { textos }: Ajustes) =>

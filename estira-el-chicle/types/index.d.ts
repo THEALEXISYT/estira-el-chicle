@@ -1,3 +1,9 @@
+/** Cuánto ahorrar: lo que menos gasta, lo de siempre o más rendimiento (gasta más). */
+export type Modo = 'maximo' | 'normal' | 'minimo'
+
+/** Lo contestado al aviso del límite, por ventana y en `$.store`: vale hasta `hasta` (cuando la ventana se renueva). Sin `modo`, «seguir así». */
+export type Contestado = Record<string, { modo?: Modo; hasta: number; cuando: number }>
+
 export type Nivel = { modelo: string; esfuerzo?: 'low' | 'medium' | 'high' | 'xhigh' | 'max' | number }
 
 /** «estirado»: el plugin ajusta modelo y esfuerzo. «elegido»: manda lo que eligió la persona y, en ese caso, por qué. */
@@ -9,12 +15,19 @@ export type Eleccion = Decision & {
   original?: Nivel
   /** Lo último que confirmó la app para el selector. */
   puesto?: Nivel
-  delicado?: true
+  /** Cuánto pide lo que se está haciendo. */
+  marcha?: {
+    grado: 'ligero' | 'normal' | 'dificil' | 'muyDificil'
+    calma: number
+    delicado?: true
+    maximo?: true
+    grande?: true
+  }
   avisado?: true
 }
 
 /** Lo que enseña la línea de encima del cuadro de texto. */
-export type Visto = Decision & { modelo?: string; esfuerzo?: Nivel['esfuerzo']; original?: string; largo?: true; agentes?: string[] }
+export type Visto = Decision & { modelo?: string; esfuerzo?: Nivel['esfuerzo']; original?: string; largo?: true; agentes?: string[]; ultracode?: true }
 
 declare module 'claude-code' {
   interface PluginState {

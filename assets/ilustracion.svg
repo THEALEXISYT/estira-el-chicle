@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="415" viewBox="0 0 1000 415" role="img" aria-label="Ilustración de la línea de estado y los botones sobre el cuadro de texto" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-label="Ilustración de la línea de estado y los botones sobre el cuadro de texto" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title>Ilustración de la línea de estado y los botones sobre el cuadro de texto</title>
-<rect width="1000" height="415" rx="20" fill="#1b1230"/>
+<rect width="1000" height="520" rx="20" fill="#1b1230"/>
 <text x="40" y="42" font-size="15" fill="#ffd166" font-weight="700" text-anchor="start" >Ilustración · así se ve encima del cuadro de texto</text>
 <text x="40" y="80" font-size="14" fill="#c3b8de" font-weight="400" text-anchor="start" >En marcha</text>
 <circle cx="47" cy="104" r="6" fill="#5eead4"/>
@@ -14,4 +14,8 @@
 <text x="62" y="305" font-size="15" fill="#c3b8de" font-weight="400" text-anchor="start" >Ahorro en pausa: lo has forzado · Opus 5.6 · esfuerzo muy alto</text>
 <rect x="645" y="283" width="140" height="34" rx="8" fill="#3a2a63" stroke="#7a63b0" stroke-width="1.5"/><text x="715.0" y="305" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" >Activar ahorro</text>
 <rect x="40" y="330" width="920" height="56" rx="14" fill="#120b22" stroke="#4a3776" stroke-width="1.5"/><text x="62" y="364" font-size="15" fill="#8c80ad" font-weight="400" text-anchor="start" >Escribe tu mensaje…</text>
+<text x="40" y="420" font-size="14" fill="#c3b8de">Encargo grande: avisa una vez; ultracode lo activas tú</text>
+<circle cx="47" cy="446" r="6" fill="#5eead4"/>
+<text x="62" y="451" font-size="15" fill="#c3b8de">Ahorro activado · Sonnet 5.6 · esfuerzo muy alto</text>
+<text x="40" y="486" font-size="15" fill="#ffd166">Este encargo es grande: ultracode puede encajar, pero gasta mucho más. Actívalo tú si lo quieres (/effort ultracode).</text>
 </svg>

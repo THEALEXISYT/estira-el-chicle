@@ -1,5 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 import type { Ajustes } from '../ajustes/tipos'
+import { IDIOMAS } from '../idiomas'
 import { encargoResumen, type Origen } from '../logica/resumen'
 import { memoria } from './memoria'
 
@@ -21,5 +22,5 @@ async function origen($: EngineInterface): Promise<Origen> {
 /** Lo pide como si lo escribiera la persona; si Claude está ocupado, espera a que acabe. */
 export async function pideResumen($: EngineInterface, ajustes: Ajustes): Promise<void> {
   const text = encargoResumen(await origen($), ajustes)
-  await $.prompt.submit({ text, asUser: true, consent: `El usuario ha pulsado el botón «${ajustes.textos.botonResumen}».` })
+  await $.prompt.submit({ text, asUser: true, consent: IDIOMAS[ajustes.lengua].resumen.consentimiento(ajustes.textos.botonResumen) })
 }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-label="How work is split between the conversation and the scout, builder and arquitecto helpers" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>How work is split between the conversation and the scout, builder and arquitecto helpers</title>
+<rect width="1000" height="440" rx="20" fill="#1b1230"/>
+<text x="500" y="46" font-size="28" fill="#ffffff" font-weight="800" text-anchor="middle" >Each task on its model</text>
+<text x="500" y="76" font-size="16" fill="#c3b8de" font-weight="400" text-anchor="middle" >Default split. Models and effort can be changed with /chicle.</text>
+<rect x="340" y="100" width="320" height="108" rx="14" fill="#281c44" stroke="#ff6fae" stroke-width="1.5"/>
+<text x="500" y="132" font-size="20" fill="#ffffff" font-weight="700" text-anchor="middle" >Your conversation</text>
+<text x="500" y="161" font-size="17" fill="#ff6fae" font-weight="600" text-anchor="middle" >Sonnet · effort per message</text>
+<text x="500" y="188" font-size="15" fill="#c3b8de" font-weight="400" text-anchor="middle" >low · medium · high · extra high</text>
+<path d="M500 208 C500 250 180 225 180 268" fill="none" stroke="#5eead4" stroke-width="3"/>
+<path d="M173 260 L180 272 L187 260Z" fill="#5eead4"/>
+<rect x="40" y="274" width="280" height="140" rx="14" fill="#281c44" stroke="#5eead4" stroke-width="1.5"/>
+<text x="180" y="308" font-size="20" fill="#5eead4" font-weight="800" text-anchor="middle" >scout</text>
+<text x="180" y="338" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle" >Haiku · medium effort</text>
+<text x="180" y="370" font-size="16" fill="#c3b8de" font-weight="400" text-anchor="middle" >Finds files, reads</text>
+<text x="180" y="393" font-size="16" fill="#c3b8de" font-weight="400" text-anchor="middle" >and summarizes</text>
+<path d="M500 208 C500 250 500 225 500 268" fill="none" stroke="#ff6fae" stroke-width="3"/>
+<path d="M493 260 L500 272 L507 260Z" fill="#ff6fae"/>
+<rect x="360" y="274" width="280" height="140" rx="14" fill="#281c44" stroke="#ff6fae" stroke-width="1.5"/>
+<text x="500" y="308" font-size="20" fill="#ff6fae" font-weight="800" text-anchor="middle" >builder</text>
+<text x="500" y="338" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle" >Sonnet · medium effort</text>
+<text x="500" y="370" font-size="16" fill="#c3b8de" font-weight="400" text-anchor="middle" >Builds, fixes</text>
+<text x="500" y="393" font-size="16" fill="#c3b8de" font-weight="400" text-anchor="middle" >and tests</text>
+<path d="M500 208 C500 250 820 225 820 268" fill="none" stroke="#ffd166" stroke-width="3"/>
+<path d="M813 260 L820 272 L827 260Z" fill="#ffd166"/>
+<rect x="680" y="274" width="280" height="140" rx="14" fill="#281c44" stroke="#ffd166" stroke-width="1.5"/>
+<text x="820" y="308" font-size="20" fill="#ffd166" font-weight="800" text-anchor="middle" >arquitecto</text>
+<text x="820" y="338" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle" >Opus · high effort</text>
+<text x="820" y="370" font-size="16" fill="#c3b8de" font-weight="400" text-anchor="middle" >Decides what is hard</text>
+<text x="820" y="393" font-size="16" fill="#c3b8de" font-weight="400" text-anchor="middle" >or delicate</text>
+</svg>

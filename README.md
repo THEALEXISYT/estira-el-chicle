@@ -1,177 +1,192 @@
-<p align="center">
-  <img src="assets/cabecera.svg" alt="EstiraElChicle para Claude: más Claude con el mismo plan" width="100%">
-</p>
+<p align="right"><b>English</b> · <a href="README.es.md">Español</a></p>
 
 <p align="center">
-  <img src="assets/insignia-version.svg" alt="versión 2.0.0">
-  <a href="LICENSE"><img src="assets/insignia-licencia.svg" alt="licencia Apache 2.0"></a>
-  <img src="assets/insignia-pruebas.svg" alt="29 pruebas superadas">
+  <img src="assets/en/cabecera.svg" alt="EstiraElChicle for Claude: more Claude on the same plan" width="100%">
 </p>
 
-<p align="center"><b>Un plugin para Claude Code que pone el modelo fuerte solo donde hace falta.</b><br>
-Funciona nada más instalarlo y todo se puede cambiar.</p>
+<p align="center">A Claude plugin, written by Claude, fine-tuned by someone on the $20 plan who is tired of hitting the limit before lunch.</p>
 
-## Instalación
+<p align="center">
+  <img src="assets/en/insignia-version.svg" alt="version 2.2.0">
+  <a href="LICENSE"><img src="assets/en/insignia-licencia.svg" alt="Apache 2.0 license"></a>
+  <img src="assets/en/insignia-pruebas.svg" alt="67 tests passing">
+</p>
 
-Un solo paso, en una conversación de Claude Code (2.1.275 o posterior):
+<p align="center"><b>A Claude Code plugin that uses the strong model only where it is needed.</b><br>
+It works as soon as you install it, and everything can be changed.</p>
+
+## Install
+
+One step, in a Claude Code conversation (2.1.275 or later):
 
 ```
 /plugin install estira-el-chicle --marketplace THEALEXISYT/estira-el-chicle
 ```
 
-¿Tenías instalada una versión anterior con otro nombre? Desinstálala antes para que no actúen las dos.
+Had an earlier version installed under another name? Uninstall it first so both do not act.
 
-## Qué hace
+## What it does
 
-| Función | En pocas palabras |
+| Feature | In short |
 |:-:|---|
-| <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Modelo según la tarea** | Las conversaciones con un modelo caro pasan a Sonnet. Haiku, si lo habías elegido, se respeta. |
-| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Esfuerzo a medida** | Medio de normal. Alto cuando algo sigue fallando o pides un análisis a fondo, y en toda la conversación si trata de datos personales, pagos, migraciones o producción. |
-| <img src="assets/icono-linea.svg" width="40" alt=""><br>**Línea y botón** | Encima del cuadro de texto ves si está activado y qué modelo ha contestado de verdad. Un botón lo pausa. |
-| <img src="assets/icono-ayudantes.svg" width="40" alt=""><br>**Ayudantes** | `scout` busca, `builder` implementa y `arquitecto` decide lo difícil. |
-| <img src="assets/icono-resumen.svg" width="40" alt=""><br>**Resumen para seguir en otra** | En conversaciones largas, un botón guarda el estado y te da el texto para continuar. |
-| <img src="assets/icono-ajustes.svg" width="40" alt=""><br>**A tu manera** | Modelos, palabras, órdenes, textos, ayudantes y reglas, en un solo archivo. |
+| <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Model matched to the task** | Conversations on an expensive model move to Sonnet. Haiku, if you had picked it, stays. |
+| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Effort to measure** | Four levels, per message: low, medium, high and extra high. `max` only if you ask for it. |
+| <img src="assets/icono-linea.svg" width="40" alt=""><br>**Status line and button** | Above the text box you see whether it is on and which model really answered. A button pauses it. |
+| <img src="assets/icono-ayudantes.svg" width="40" alt=""><br>**Helpers** | `scout` searches, `builder` implements and `arquitecto` decides what is hard. |
+| <img src="assets/icono-resumen.svg" width="40" alt=""><br>**Summary to continue elsewhere** | In long conversations, a button saves the state and gives you the text to carry on. |
+| <img src="assets/icono-linea.svg" width="40" alt=""><br>**Ultracode warning** | On a very big task it warns you once. It does not turn it on. |
+| <img src="assets/icono-ajustes.svg" width="40" alt=""><br>**Your way** | With `/chicle` or in a single file. In English or Spanish. |
 
 <p align="center">
-  <img src="assets/reparto.svg" alt="Reparto de tareas entre la conversación y los ayudantes scout, builder y arquitecto" width="100%">
+  <img src="assets/en/reparto.svg" alt="How work is split between the conversation and the scout, builder and arquitecto helpers" width="100%">
 </p>
 
 <p align="center">
-  <img src="assets/ilustracion.svg" alt="Ilustración de la línea de estado y los botones sobre el cuadro de texto" width="100%">
+  <img src="assets/en/ilustracion.svg" alt="Illustration of the status line, the buttons and the ultracode warning above the text box" width="100%">
 </p>
 
-## Antes y después
+## Before and after
 
-| | Sin el plugin | Con EstiraElChicle |
+| | Without the plugin | With EstiraElChicle |
 |---|---|---|
-| Modelo | El que esté puesto, para todo | Sonnet de normal; Opus cuando se le encarga algo difícil |
-| Buscar en muchos archivos | Lo hace la conversación | Lo puede hacer `scout`, con Haiku |
-| Tema delicado | Depende de que te acuerdes | Sube el esfuerzo solo |
-| Conversación muy larga | Sigue creciendo | Se resume a los 200.000 tokens y puedes saltar a otra |
+| Model | Whatever is set, for everything | Sonnet normally; Opus when handed something hard |
+| Searching many files | The conversation does it | `scout` can do it, on Haiku |
+| Delicate subject | Depends on you remembering | Effort goes up on its own |
+| A "thanks" | At whatever effort was set | Low effort |
+| Very long conversation | Keeps growing | Summarized at 200,000 tokens and you can move to another |
 
-## Uso
+## How effort is chosen
 
-No hay que hacer nada: escribe como siempre.
+| Level | When | Haiku | Sonnet | Opus | Fable |
+|---|---|:-:|:-:|:-:|:-:|
+| Light | Greeting, thanks or a minimal question | `low` | `low` | `low` | `low` |
+| Normal | The usual, and whenever in doubt | `medium` | `medium` | `medium` | `medium` |
+| Hard | Something is not working, you ask for a thorough look, a technical task or a delicate subject | `high` | `high` | `high` | `high` |
+| Very hard | Two signals together, or still failing while already on hard | `xhigh` | `xhigh` | `xhigh` | `xhigh` |
 
-| Quieres | Haz |
+So that it does not jump around:
+
+- It goes up at once. It goes down one step only, after two calm messages in a row.
+- "Yes", "ok", "go on" or "do it" keep the level.
+- Delicate subjects (personal data, payments, payroll, migrations, production servers, deletions and passwords) keep the conversation on hard at least.
+- Code blocks, log lines and long pasted text do not count.
+- A low effort that you had picked is kept, as is anything you change by hand or with `force`.
+
+**`max`** spends a lot and never appears on its own. To ask for it on one task, type `max effort` on its own line or followed by punctuation. To use it for everything very hard, `/chicle max on`.
+
+**Ultracode.** If the task is very big (auditing or migrating a whole project, many things at once), a warning shows under the status line. The plugin does not turn it on: if you want it and your account has it, type `/effort ultracode`. It spends far more. Turn the warning off with `/chicle feature avisoUltracode off`.
+
+Detection is by words, simple and predictable: it will sometimes miss. Without per-message effort, changing level rewrites the cache, which is why it goes down slowly.
+
+## Savings modes and limit warning
+
+Choose how much to save with `/chicle save max`, `normal` or `min`:
+
+- **Max savings:** the conversation moves to Haiku, even if you had Sonnet, with low effort and lighter helpers. A delicate conversation stays as in Normal.
+- **Normal:** the default, what this page describes.
+- **More performance:** stays on Sonnet with more effort. It spends more.
+
+Whatever you set yourself in your settings file wins over the mode.
+
+When the 5-hour or 7-day limit is running low (at 80 %, or at a pace that will not make it), the line asks how to continue: **Max savings**, **Keep as is** or **More performance**. Your choice applies to all conversations until that limit resets. The plugin never changes mode on its own. `/chicle` shows the mode, the use of each limit and a tip.
+
+Limit data only exists with a subscription and after the first response. Turn the warning off with `/chicle feature avisoLimite off`; its thresholds go in the file: `"limite": { "justo": 80, "ritmoDesde": 40, "tiempoDesde": 10, "sobrado": 50 }`.
+
+## The /chicle command
+
+On its own it shows how everything is set.
+
+| Type | What it does |
 |---|---|
-| Usar el modelo que habías elegido | Escribe `forzar` en una línea aparte o seguido de puntuación («Forzar: revisa este contrato»), o pulsa el botón |
-| Volver a estirar | Escribe `ahorrar` o pulsa «Activar ahorro» |
-| Elegir tú a mitad de conversación | Cambia el modelo o el esfuerzo a mano: se respeta |
-| Quitarlo | Desactiva o desinstala el plugin |
+| `/chicle model sonnet` | Model for conversations |
+| `/chicle effort opus medium high` | Normal and hard effort of a model |
+| `/chicle effort opus very-hard high` | A single level: `light`, `normal`, `hard` or `very-hard` |
+| `/chicle max on` / `off` | Allows `max` (spends a lot) |
+| `/chicle agent scout sonnet low` / `scout off` | Changes or removes a helper |
+| `/chicle feature boton off` | Turns a feature off or on |
+| `/chicle save max` / `normal` / `min` | Savings mode |
+| `/chicle language es` / `en` / `auto` | Language |
+| `/chicle reset` | Back to defaults; keeps your texts, words, keywords, rules and own helpers |
 
-Las conversaciones que lanza un script usan siempre el modelo elegido. En la app de escritorio, el plugin cambia también el selector con la herramienta de la propia app, solo en los modos automático y sin permisos.
+It saves only what you change in `~/.claude/estira-el-chicle.json` and applies it from the next response. If the file is not valid JSON, it leaves it alone and says so. Turning off `limiteContexto` needs a new session.
 
-Funciona en la pestaña Code de la app de escritorio, en la terminal y en los editores, con una versión reciente de Claude Code. En el chat normal no actúa.
+## Usage
 
-### Seguir en otra conversación
+There is nothing to do: type as usual.
 
-Cuando una conversación pasa de 120.000 tokens aparece «Guardar resumen para seguir en otra». Claude guarda el resumen en `~/resumenes-claude/`, anota al principio de qué conversación viene (lo que se sepa: identificador, título, carpeta, fecha e historial) y termina con un bloque para copiar en otra conversación o agente. Ejemplo inventado:
+| You want | Do |
+|---|---|
+| Use the model you had picked | Type `force` on its own line or followed by punctuation ("Force: review this contract"), or press the button |
+| Stretch again | Type `save` or press "Turn savings on" |
+| Choose yourself mid-conversation | Change model or effort by hand: it is respected |
+| Remove it | Disable or uninstall the plugin |
 
-```
-Lee el resumen en /home/ana/resumenes-claude/tienda-ejemplo.md y sigue ese trabajo.
-Viene de:
-- Conversación de origen: «Tienda de ejemplo» (identificador 0000-ejemplo)
-- Carpeta del proyecto: /home/ana/proyectos/tienda-ejemplo
-- Fecha del resumen: 2026-12-23
-- Historial completo: /home/ana/.claude/projects/tienda-ejemplo/0000-ejemplo.jsonl
-Solo si te falta algo, búscalo en el historial completo (por palabras clave; es grande, no lo leas entero).
-Antes de actuar, comprueba lo que pueda haber cambiado (rama, PR, versión desplegada).
-Siguiente paso: probar el formulario de pedidos.
-```
+Conversations launched by a script always use the chosen model. In the desktop app the plugin also changes the selector with the app's own tool, only in auto and bypass permission modes.
 
-## Personalizar
+It works in the Code tab of the desktop app, in the terminal and in editors, with a recent version of Claude Code. It does nothing in the regular chat.
 
-Crea el archivo `~/.claude/estira-el-chicle.json` (en Windows, `.claude\estira-el-chicle.json` dentro de tu carpeta de usuario). Pon **solo lo que quieras cambiar**: lo demás queda como viene. Se lee al abrir una conversación, sobrevive a las actualizaciones y, si algo está mal, sale un aviso y se usa el valor de serie.
+### Continuing in another conversation
 
-**Otros modelos y esfuerzos.** Esfuerzos válidos: `low`, `medium`, `high`, `xhigh` y `max`.
+When a conversation passes 120,000 tokens, "Save a summary to continue elsewhere" appears. Claude saves the summary in `~/resumenes-claude/`, notes at the top which conversation it comes from (whatever is known: id, title, folder, date and history) and ends with a block to copy into another conversation or agent.
+
+## Customize
+
+Use `/chicle` or create `~/.claude/estira-el-chicle.json` (on Windows, `.claude\estira-el-chicle.json` inside your user folder). Put **only what you want to change**. It is read when a conversation opens, survives updates and, if something is wrong, you get a warning and the default is used. Key names are in Spanish.
+
+Valid effort values: `low`, `medium`, `high`, `xhigh` and `max`. The 2.0 keys `conversacion.esfuerzo` and `esfuerzoDificil` still work.
 
 ```json
 {
-  "conversacion": { "modelo": "opus", "esfuerzo": "medium", "esfuerzoDificil": "xhigh" },
+  "idioma": "en",
+  "max": false,
+  "conversacion": { "modelo": "opus" },
+  "esfuerzo": { "opus": { "ligero": "low", "normal": "medium", "dificil": "high", "muyDificil": "xhigh" } },
   "modelosCaros": ["fable"],
-  "ayudantes": { "scout": { "modelo": "sonnet" } }
-}
-```
-
-**Apagar funciones.** Estas son todas; `false` apaga cada una.
-
-```json
-{
-  "funciones": {
-    "cambiarModelo": true,
-    "ajustarEsfuerzo": true,
-    "cambiarSelector": false,
-    "lineaEstado": true,
-    "boton": true,
-    "botonResumen": true,
-    "limiteContexto": true,
-    "ayudantes": true,
-    "ayudantesDeSerie": true,
-    "reglas": true
-  }
-}
-```
-
-`ayudantesDeSerie` hace que los agentes genéricos de Claude Code usen el modelo de la conversación cuando el tuyo es caro.
-
-**Tus órdenes y tus palabras.** Un `*` al final vale por cualquier terminación. Con `usarLasDeSerie` en `false` solo cuentan las tuyas.
-
-```json
-{
-  "ordenes": { "forzar": "a tope", "ahorrar": "estira" },
-  "palabras": { "usarLasDeSerie": true, "delicado": ["contrato*"], "dificil": ["no compila"] }
-}
-```
-
-**Textos, ayudantes y reglas.** `false` quita un ayudante o una regla; un nombre nuevo lo añade (un ayudante nuevo necesita `descripcion` e `instrucciones`).
-
-```json
-{
-  "textos": { "activado": "Chicle estirado", "enPausa": "Chicle quieto", "botonActivar": "Estirar" },
-  "resumenes": { "avisarDesde": 90000, "resumirAl": 150000, "carpeta": "~/notas" },
+  "funciones": { "cambiarSelector": false, "avisoUltracode": true },
+  "ordenes": { "forzar": "full power", "ahorrar": "stretch", "maximo": "all in" },
+  "palabras": { "usarLasDeSerie": true, "delicado": ["contract*"], "dificil": ["does not compile"] },
+  "textos": { "activado": "Gum stretched" },
+  "resumenes": { "avisarDesde": 90000, "resumirAl": 150000, "carpeta": "~/notes" },
   "ayudantes": {
     "arquitecto": false,
-    "traductor": {
-      "modelo": "haiku",
-      "descripcion": "Traduce textos.",
-      "instrucciones": "Eres traductor. Devuelve solo la traducción."
-    }
+    "translator": { "modelo": "haiku", "descripcion": "Translates texts.", "instrucciones": "You translate. Return only the translation." }
   },
-  "reglas": { "gasto": false, "tono": "Contesta de tú y sin tecnicismos." }
+  "reglas": { "gasto": false, "tone": "Answer without jargon." }
 }
 ```
 
-Todo lo que se puede cambiar, con sus valores de serie:
+Features (`funciones`), all on by default: `cambiarModelo` (switch model), `ajustarEsfuerzo` (adjust effort), `cambiarSelector` (move the selector), `lineaEstado` (status line), `boton` (button), `botonResumen` (summary button), `avisoUltracode`, `avisoLimite` (limit warning), `limiteContexto` (auto-summary cap), `ayudantes` (helpers), `ayudantesDeSerie` (built-in agents use the conversation model when yours is expensive), `reglas` (rules).
 
-| Qué | Dónde mirar |
+| What | Where to look |
 |---|---|
-| Modelos, funciones, órdenes, textos, botones y plantillas del resumen (`textos.pedirResumen`, `textos.promptContinuar`) | [`porDefecto.ts`](estira-el-chicle/hooks/ajustes/porDefecto.ts) |
-| Ayudantes (`modelo`, `esfuerzo`, `descripcion`, `cuando`, `instrucciones`, `herramientas`, `maxTurnos`, `ventana`, `sinClaudeMd`) | [`ayudantes.ts`](estira-el-chicle/hooks/ajustes/ayudantes.ts) |
-| Reglas de trabajo (`base`, `reparto`, `modelo`, `gasto`, `cuidado`) | [`reglas.ts`](estira-el-chicle/hooks/ajustes/reglas.ts) |
+| Defaults | [`porDefecto.ts`](estira-el-chicle/hooks/ajustes/porDefecto.ts) |
+| Helpers | [`ayudantes.ts`](estira-el-chicle/hooks/ajustes/ayudantes.ts) |
+| All texts and work rules | [`en.ts`](estira-el-chicle/hooks/idiomas/en.ts) and [`es.ts`](estira-el-chicle/hooks/idiomas/es.ts) |
 
-## Precios, como referencia
+## Prices, for reference
 
 <p align="center">
-  <img src="assets/precios.svg" alt="Precio de la API de Claude (diciembre 2026): Opus 5.6 4 y 20 dólares; Sonnet 5.6 2 y 10; Haiku 5.5 0,10 y 0,50 hasta 100.000 tokens, y 0,50 y 2,50 por encima (entrada y salida por millón de tokens)" width="100%">
+  <img src="assets/en/precios.svg" alt="Claude API pricing (December 2026), input and output per million tokens: Opus 5.6 $4 and $20; Sonnet 5.6 $2 and $10; Haiku 5.5 $0.10 and $0.50 up to 100,000 tokens, $0.50 and $2.50 above" width="100%">
 </p>
 
-Fuente: [precios oficiales](https://platform.claude.com/docs/en/about-claude/pricing). Es el precio de la API, **no** el cálculo del límite de tu plan, que Anthropic no publica así.
+Source: [official pricing](https://platform.claude.com/docs/en/about-claude/pricing). It is the API price, **not** how your plan limit is counted, which Anthropic does not publish that way.
 
-## Preguntas frecuentes
+## Frequently asked
 
-**¿Cuánto ahorro?** Depende del trabajo y no está medido. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar.
+**How much does it save?** It depends on the work and has not been measured. Each helper also has its own startup cost: for small tasks it may not pay off.
 
-**¿Baja la calidad?** Un modelo más ligero puede quedarse corto en algunas tareas. Para eso están `arquitecto`, el esfuerzo alto en lo delicado y la orden `forzar`.
+**Does quality drop?** A lighter model can fall short on some tasks. That is what `arquitecto`, high effort on delicate subjects and the `force` keyword are for.
 
-**¿Y si escribo en otro idioma?** Las órdenes, los textos y las palabras de serie están en español. Puedes cambiarlos en tu archivo.
+**What about other languages?** There is English and Spanish. With `auto` the language set in Claude Code or on your system is used; if it is not recognized, Spanish. The words that detect hard and delicate work count in both; keywords (`force` or `forzar`) follow the language.
 
-**¿Envía mis datos a algún sitio?** El código del plugin no hace peticiones de red. Tus mensajes van a Claude como siempre, y los ayudantes pueden usar la búsqueda web de Claude Code si su encargo lo pide.
+**Does it send my data anywhere?** The plugin code makes no network requests. Your messages go to Claude as usual, and helpers may use Claude Code web search if their task calls for it.
 
-**No se aplica mi cambio.** Abre una conversación nueva y mira el aviso: suele ser una coma o unas comillas.
+**My change is not applied.** Look for the warning: it is usually a comma or a quote.
 
-## Autor y licencia
+## Author and license
 
-Creado por [THEALEXISYT](https://github.com/THEALEXISYT). Licencia [Apache 2.0](LICENSE): puedes usarlo, modificarlo y compartirlo, pero debes conservar la licencia y el archivo [NOTICE](NOTICE) con la autoría, e indicar qué has cambiado. El proyecto original es https://github.com/THEALEXISYT/estira-el-chicle.
+Created by [THEALEXISYT](https://github.com/THEALEXISYT). [Apache 2.0](LICENSE) license: you may use, modify and share it, but you must keep the license and the [NOTICE](NOTICE) file with the authorship, and state what you changed. The original project is https://github.com/THEALEXISYT/estira-el-chicle.
 
 Proyecto personal, no oficial y sin relación con Anthropic. Claude es una marca de Anthropic.
+
+(Personal project, unofficial and not affiliated with Anthropic. Claude is a trademark of Anthropic.)

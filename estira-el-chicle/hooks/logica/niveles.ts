@@ -1,6 +1,8 @@
 // Nivel = modelo + esfuerzo. Funciones puras.
 import type { Nivel } from '../../types'
-import type { Ajustes, NivelEsfuerzo } from '../ajustes/tipos'
+import { FAMILIAS } from '../ajustes/esquema'
+import type { Ajustes, Esfuerzos, Familia, NivelEsfuerzo } from '../ajustes/tipos'
+import { esfuerzoPara, INICIAL, type Marcha } from './grado'
 import { escapa } from './texto'
 
 const ALIAS = /^(opus|sonnet|haiku|fable)$/i
@@ -16,12 +18,24 @@ export const cabe = (n: Nivel, lista: Nivel[]) => lista.some(l => mismo(l.modelo
 
 export const esCaro = (modelo: string, caros: string[]) => caros.length > 0 && new RegExp(caros.map(escapa).join('|'), 'i').test(modelo)
 
+export const familia = (modelo: string): Familia | undefined => FAMILIAS.find(f => modelo.toLowerCase().includes(f))
+
+/** La tabla de un modelo; si no se reconoce, la del modelo de la conversación. */
+export const esfuerzoDe = ({ esfuerzo, conversacion }: Ajustes, modelo: string): Esfuerzos =>
+  esfuerzo[familia(modelo) ?? familia(conversacion.modelo) ?? 'sonnet']
+
+/** En máximo ahorro, una conversación delicada se queda como en el modo normal. */
+export const paraMarcha = (ajustes: Ajustes, marcha: Marcha) => (marcha.delicado && ajustes.delicado) || ajustes
+
 /** El nivel con el que va la conversación cuando el plugin está activado. `completo` es el nombre largo del modelo, si ya se sabe. */
-export function abarata(n: Nivel, { conversacion, modelosCaros, funciones }: Ajustes, intenso: boolean, completo?: string): Nivel {
+export function abarata(n: Nivel, ajustes: Ajustes, marcha: Marcha = INICIAL, completo?: string): Nivel {
+  const suyos = paraMarcha(ajustes, marcha)
+  const { conversacion, modelosCaros, funciones } = suyos
   const cambia = funciones.cambiarModelo && esCaro(n.modelo, modelosCaros) && !mismo(conversacion.modelo, n.modelo)
-  const ajusta = funciones.ajustarEsfuerzo && AJUSTABLES.includes(n.esfuerzo)
-  return {
-    modelo: cambia ? (completo ?? conversacion.modelo) : n.modelo,
-    esfuerzo: ajusta ? (intenso ? conversacion.esfuerzoDificil : conversacion.esfuerzo) : n.esfuerzo,
-  }
+  // Pedir el máximo en el mensaje manda sobre un esfuerzo bajo elegido antes.
+  const ajusta = funciones.ajustarEsfuerzo && (marcha.maximo || AJUSTABLES.includes(n.esfuerzo))
+  // El nombre completo aprendido puede ser de otro modo.
+  const largo = completo && mismo(conversacion.modelo, completo) ? completo : conversacion.modelo
+  const modelo = cambia ? largo : n.modelo
+  return { modelo, esfuerzo: ajusta ? esfuerzoPara(marcha, modelo, suyos) : n.esfuerzo }
 }

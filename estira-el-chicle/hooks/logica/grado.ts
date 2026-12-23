@@ -1,0 +1,63 @@
+// Cuánto esfuerzo toca. Funciones puras: se sube en el acto y se baja despacio, para no ir saltando ni gastar caché.
+import { GRADOS } from '../ajustes/esquema'
+import type { Ajustes, Grado, NivelEsfuerzo } from '../ajustes/tipos'
+import { leeMensaje, type Lectura } from './mensaje'
+import { esfuerzoDe } from './niveles'
+
+/** Lo que se arrastra de un mensaje al siguiente. */
+export type Marcha = {
+  grado: Grado
+  /** Mensajes tranquilos seguidos. */
+  calma: number
+  delicado?: true
+  maximo?: true
+  grande?: true
+}
+
+export const INICIAL: Marcha = { grado: 'normal', calma: 0 }
+/** Mensajes tranquilos seguidos para bajar un escalón. */
+const CALMA_PARA_BAJAR = 2
+
+const posicion = (g: Grado) => GRADOS.indexOf(g)
+
+/** El grado que pide el mensaje, sin mirar la histéresis. */
+function pedido(l: Lectura, previo: Marcha | undefined, delicado: boolean): Grado {
+  if (l.tipo === 'ligero' && !delicado) return 'ligero'
+  const seguiaFallando = l.falla && previo !== undefined && posicion(previo.grado) >= posicion('dificil')
+  if (l.senales >= 2 || seguiaFallando) return 'muyDificil'
+  return l.senales === 1 ? 'dificil' : 'normal'
+}
+
+/** La marcha tras un mensaje. `previo` es `undefined` en el primero. */
+export function avanza(l: Lectura, previo: Marcha | undefined): Marcha {
+  // Lo delicado vale para el resto de la conversación y pone un suelo.
+  const delicado = previo?.delicado || l.delicado
+  const suelo = (g: Grado): Grado => (delicado && posicion(g) < posicion('dificil') ? 'dificil' : g)
+  const marcas = { ...(delicado && { delicado: true as const }), ...(l.maximo && { maximo: true as const }), ...(l.grande && { grande: true as const }) }
+
+  // «Sí», «sigue», «hazlo»: el mismo encargo.
+  if (l.tipo === 'continua' && !l.maximo) return previo ? { ...previo } : { ...INICIAL, ...marcas }
+
+  const meta = suelo(pedido(l, previo, delicado))
+  if (!previo) return { grado: meta, calma: 0, ...marcas }
+  const actual = suelo(previo.grado)
+  if (posicion(meta) >= posicion(actual)) return { grado: meta, calma: 0, ...marcas }
+  const calma = previo.calma + 1
+  if (calma < CALMA_PARA_BAJAR) return { grado: actual, calma, ...marcas }
+  return { grado: suelo(GRADOS[posicion(actual) - 1]!), calma: 0, ...marcas }
+}
+
+/** El esfuerzo de un modelo con esta marcha. «max» solo sale si la persona lo quiere. */
+export function esfuerzoPara(marcha: Marcha, modelo: string, ajustes: Ajustes): NivelEsfuerzo {
+  if (marcha.maximo || (ajustes.max && marcha.grado === 'muyDificil')) return 'max'
+  const elegido = esfuerzoDe(ajustes, modelo)[marcha.grado]
+  return elegido === 'max' && !ajustes.max ? 'xhigh' : elegido
+}
+
+/** Lee un mensaje y devuelve la marcha nueva; `avisaUltracode` solo la primera vez de cada encargo grande. */
+export function decideGrado(texto: string, previo: Marcha | undefined, ajustes: Ajustes) {
+  const lectura = leeMensaje(texto, ajustes)
+  const marcha = avanza(lectura, previo)
+  const avisaUltracode = ajustes.funciones.avisoUltracode && !!marcha.grande && !previo?.grande && !/\bultracode\b/i.test(texto)
+  return { lectura, marcha, avisaUltracode }
+}
