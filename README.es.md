@@ -116,7 +116,7 @@ Siguiente paso: probar el formulario de pedidos.
 
 ## Preguntas frecuentes
 
-**¿Cuánto ahorro?** Depende del trabajo y no está medido. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar.
+**¿Cuánto ahorro?** Depende del trabajo y no está medido. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar. Para ver tus propias cifras sin gastar límite: `python3 medicion/uso.py`.
 
 **¿Baja la calidad?** Un modelo más ligero puede quedarse corto en algunas tareas. Para eso están `arquitecto`, el esfuerzo alto en lo delicado y la orden `forzar`.
 
