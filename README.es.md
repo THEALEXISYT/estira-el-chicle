@@ -29,6 +29,11 @@ Un solo paso, en una conversación de Claude Code (2.1.275 o posterior):
 
 ## Qué hace
 
+<p align="center">
+  <img src="assets/captura-linea.png" alt="Línea de estado real en la app de Claude" width="778">
+  <br><sub>La línea en la app, con «Minimizar» y «Quitar».</sub>
+</p>
+
 | Función | En pocas palabras |
 |:-:|---|
 | <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Modelo según la tarea** | Las conversaciones con un modelo caro pasan a Sonnet. Haiku, si lo habías elegido, se respeta. |

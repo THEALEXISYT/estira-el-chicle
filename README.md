@@ -29,6 +29,11 @@ Had an earlier version installed under another name? Uninstall it first so both 
 
 ## What it does
 
+<p align="center">
+  <img src="assets/captura-linea.png" alt="The real status line in the Claude app" width="778">
+  <br><sub>The line in the app (Spanish UI), with “Minimize” and “Remove”.</sub>
+</p>
+
 | Feature | In short |
 |:-:|---|
 | <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Model matched to the task** | Conversations on an expensive model move to Sonnet. Haiku, if you had picked it, stays. |
