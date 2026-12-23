@@ -1,0 +1,21 @@
+name: Opinión, idea o fallo / Feedback, idea or bug
+description: Cuéntame qué tal te ha ido / Tell me how it went
+body:
+  - type: markdown
+    attributes:
+      value: "En español o en inglés. No pegues claves ni datos personales. / English or Spanish. Do not paste keys or personal data."
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué has probado y qué ha pasado? / What did you try and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: mejora
+    attributes:
+      label: ¿Qué cambiarías? / What would you change?
+  - type: input
+    id: entorno
+    attributes:
+      label: Plan y dónde lo usas / Plan and where you use it
+      placeholder: Pro, app de escritorio / Pro, desktop app
