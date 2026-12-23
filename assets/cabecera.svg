@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="295" viewBox="0 0 1000 295" role="img" aria-label="EstiraElChicle para Claude: más Claude con el mismo plan" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>EstiraElChicle para Claude: más Claude con el mismo plan</title>
+<style>
+.hebra{transform-box:fill-box;transform-origin:left center;animation:estira 3.6s ease-in-out infinite}
+.punta{animation:viaja 3.6s ease-in-out infinite}
+@keyframes estira{0%,100%{transform:scale(1,1)}50%{transform:scale(1.35,.72)}}
+@keyframes viaja{0%,100%{transform:translateX(0)}50%{transform:translateX(95px)}}
+@media (prefers-reduced-motion:reduce){.hebra,.punta{animation:none}}
+</style>
+<rect width="1000" height="295" rx="20" fill="#1b1230"/>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff4f9a"/><stop offset="1" stop-color="#ff9ecb"/></linearGradient></defs>
+<g transform="translate(60 0)">
+<path class="hebra" d="M330 62 C370 62 385 82 425 82 C465 82 480 62 520 62 L520 122 C480 122 465 102 425 102 C385 102 370 122 330 122 Z" fill="url(#g)"/>
+<circle cx="330" cy="92" r="44" fill="url(#g)"/><circle cx="315" cy="76" r="11" fill="#fff" opacity=".45"/>
+<g class="punta"><circle cx="520" cy="92" r="36" fill="url(#g)"/><circle cx="508" cy="79" r="9" fill="#fff" opacity=".45"/></g></g>
+<text x="500" y="208" font-size="54" fill="#ffffff" font-weight="800" text-anchor="middle" >EstiraElChicle <tspan fill="#ff6fae">para Claude</tspan></text>
+<text x="500" y="256" font-size="23" fill="#c3b8de" font-weight="400" text-anchor="middle" >Más Claude con el mismo plan: elige el modelo y el esfuerzo según la tarea</text>
+<circle cx="80" cy="70" r="9" fill="#5eead4"/><circle cx="915" cy="60" r="14" fill="#ffd166"/><circle cx="868" cy="132" r="6" fill="#5eead4"/><circle cx="142" cy="142" r="5" fill="#ffd166"/>
+</svg>

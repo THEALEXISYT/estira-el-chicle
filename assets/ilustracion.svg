@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="415" viewBox="0 0 1000 415" role="img" aria-label="Ilustración de la línea de estado y los botones sobre el cuadro de texto" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Ilustración de la línea de estado y los botones sobre el cuadro de texto</title>
+<rect width="1000" height="415" rx="20" fill="#1b1230"/>
+<text x="40" y="42" font-size="15" fill="#ffd166" font-weight="700" text-anchor="start" >Ilustración · así se ve encima del cuadro de texto</text>
+<text x="40" y="80" font-size="14" fill="#c3b8de" font-weight="400" text-anchor="start" >En marcha</text>
+<circle cx="47" cy="104" r="6" fill="#5eead4"/>
+<text x="62" y="109" font-size="15" fill="#c3b8de" font-weight="400" text-anchor="start" >Ahorro activado · Sonnet 5.6 · esfuerzo medio · agente: scout con Haiku 5.5</text>
+<rect x="645" y="87" width="140" height="34" rx="8" fill="#3a2a63" stroke="#7a63b0" stroke-width="1.5"/><text x="715.0" y="109" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" >Volver a Opus 5.6</text>
+<rect x="40" y="128" width="290" height="34" rx="8" fill="#3a2a63" stroke="#7a63b0" stroke-width="1.5"/><text x="185.0" y="150" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" >Guardar resumen para seguir en otra</text>
+<text x="345" y="150" font-size="13" fill="#8c80ad" font-weight="400" text-anchor="start" >aparece en conversaciones largas</text>
+<rect x="40" y="174" width="920" height="56" rx="14" fill="#120b22" stroke="#4a3776" stroke-width="1.5"/><text x="62" y="208" font-size="15" fill="#8c80ad" font-weight="400" text-anchor="start" >Escribe tu mensaje…</text>
+<text x="40" y="270" font-size="14" fill="#c3b8de" font-weight="400" text-anchor="start" >En pausa (has escrito «forzar» o pulsado el botón)</text>
+<circle cx="47" cy="300" r="6" fill="#ffd166"/>
+<text x="62" y="305" font-size="15" fill="#c3b8de" font-weight="400" text-anchor="start" >Ahorro en pausa: lo has forzado · Opus 5.6 · esfuerzo muy alto</text>
+<rect x="645" y="283" width="140" height="34" rx="8" fill="#3a2a63" stroke="#7a63b0" stroke-width="1.5"/><text x="715.0" y="305" font-size="14" fill="#ffffff" font-weight="400" text-anchor="middle" >Activar ahorro</text>
+<rect x="40" y="330" width="920" height="56" rx="14" fill="#120b22" stroke="#4a3776" stroke-width="1.5"/><text x="62" y="364" font-size="15" fill="#8c80ad" font-weight="400" text-anchor="start" >Escribe tu mensaje…</text>
+</svg>

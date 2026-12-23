@@ -1,0 +1,13 @@
+{
+  "name": "estira-el-chicle",
+  "displayName": "EstiraElChicle para Claude",
+  "version": "2.0.0",
+  "description": "Más Claude con el mismo plan: elige el modelo y el esfuerzo según la tarea.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "THEALEXISYT",
+    "url": "https://github.com/THEALEXISYT"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/THEALEXISYT/estira-el-chicle"
+}

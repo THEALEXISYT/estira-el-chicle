@@ -1,0 +1,13 @@
+{
+  "name": "estira-el-chicle",
+  "owner": {
+    "name": "THEALEXISYT"
+  },
+  "plugins": [
+    {
+      "name": "estira-el-chicle",
+      "source": "./estira-el-chicle",
+      "description": "Más Claude con el mismo plan: elige el modelo y el esfuerzo según la tarea."
+    }
+  ]
+}
