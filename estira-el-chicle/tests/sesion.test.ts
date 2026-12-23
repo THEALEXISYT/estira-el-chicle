@@ -338,3 +338,14 @@ test('«/chicle fijo» se aplica a mitad de conversación y «auto» lo suelta',
   expect(s.pasos.map(p => p.effort)).toEqual(['medium', 'low', 'high'])
   expect(s.pasos.map(p => p.model)).toEqual(['sonnet', 'sonnet', 'sonnet'])
 })
+
+test('un ayudante propio sube de esfuerzo con la tarea, salvo que se pida otro al lanzarlo', async ($, on) => {
+  const s = sesion(on)
+  on('agent.list', () => ({ value: [{ id: 'a1', type: 'estira-el-chicle:builder' }, { id: 'a2', type: 'estira-el-chicle:builder' }] as never }))
+  await escribe($, 'haz la migración en producción')
+  for (const [agentId, effort] of [['a1', 'medium'], ['a2', 'low']]) {
+    for await (const _ of $.turn.step({ turnId: 't', index: 0, model: 'claude-sonnet-5-6', effort, agentId, messageCount: 1 } as never)) void _
+  }
+  expect(s.pasos.map(p => p.effort)).toEqual(['high', 'low'])
+})
+

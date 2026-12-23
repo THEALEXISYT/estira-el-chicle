@@ -1,7 +1,7 @@
 // Nivel = modelo + esfuerzo. Funciones puras.
 import type { Nivel } from '../../types'
-import { FAMILIAS } from '../ajustes/esquema'
-import type { Ajustes, Esfuerzos, Familia, NivelEsfuerzo } from '../ajustes/tipos'
+import { ESFUERZOS, FAMILIAS } from '../ajustes/esquema'
+import type { Ajustes, Ayudante, Esfuerzos, Familia, NivelEsfuerzo } from '../ajustes/tipos'
 import { esfuerzoPara, INICIAL, type Marcha } from './grado'
 import { escapa } from './texto'
 
@@ -26,14 +26,29 @@ export const esfuerzoDe = ({ esfuerzo, conversacion }: Ajustes, modelo: string):
 
 export const fijoDe = ({ fijo }: Ajustes, modelo: string): NivelEsfuerzo | undefined => fijo[familia(modelo) ?? 'sonnet']
 
-/** Un ayudante: el fijo de su modelo, si lo hay; si no, el suyo o el normal de su modelo. */
-export function esfuerzoAyudante(ajustes: Ajustes, { modelo, esfuerzo }: { modelo: string; esfuerzo?: NivelEsfuerzo }): NivelEsfuerzo {
-  const elegido = fijoDe(ajustes, modelo) ?? esfuerzo ?? esfuerzoDe(ajustes, modelo).normal
-  return elegido === 'max' && !ajustes.max ? 'xhigh' : elegido
-}
-
 /** En máximo ahorro, una conversación delicada se queda como en el modo normal. */
 export const paraMarcha = (ajustes: Ajustes, marcha: Marcha) => (marcha.delicado && ajustes.delicado) || ajustes
+
+/** El nivel que pide la tarea, movido según el ayudante. Mover el escalón nunca llega a «max». */
+function desplaza(base: NivelEsfuerzo, { escalon = 0, minimo }: Pick<Ayudante, 'escalon' | 'minimo'>): NivelEsfuerzo {
+  const desde = ESFUERZOS.indexOf(base)
+  const tope = Math.max(desde, ESFUERZOS.indexOf('xhigh'))
+  const movido = Math.min(Math.max(desde + escalon, 0), tope)
+  return ESFUERZOS[Math.max(movido, minimo ? ESFUERZOS.indexOf(minimo) : 0)]!
+}
+
+/**
+ * El esfuerzo de un ayudante con esta marcha. Manda el fijo de su modelo, después su esfuerzo propio y,
+ * si no tiene ninguno, la tarea. En lo delicado, un fijo bajo no rebaja.
+ */
+export function esfuerzoAyudante(ajustes: Ajustes, a: Pick<Ayudante, 'modelo' | 'esfuerzo' | 'escalon' | 'minimo'>, marcha: Marcha = INICIAL): NivelEsfuerzo {
+  const suyos = paraMarcha(ajustes, marcha)
+  const auto = a.esfuerzo ?? desplaza(esfuerzoDe(suyos, a.modelo)[marcha.grado], a)
+  const fijo = fijoDe(suyos, a.modelo)
+  const rebaja = fijo !== undefined && marcha.delicado && ESFUERZOS.indexOf(fijo) < ESFUERZOS.indexOf(auto)
+  const elegido = fijo === undefined || rebaja ? auto : fijo
+  return elegido === 'max' && !suyos.max ? 'xhigh' : elegido
+}
 
 /** El nivel con el que va la conversación cuando el plugin está activado. `completo` es el nombre largo del modelo, si ya se sabe. */
 export function abarata(n: Nivel, ajustes: Ajustes, marcha: Marcha = INICIAL, completo?: string): Nivel {

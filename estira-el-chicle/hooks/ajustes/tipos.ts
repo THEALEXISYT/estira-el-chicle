@@ -25,8 +25,12 @@ export type Esfuerzos = Record<Grado, NivelEsfuerzo>
 
 export type Ayudante = {
   modelo: string
-  /** Sin él, el normal de su modelo. */
+  /** Con él, va siempre así. Sin él, sigue a la tarea con la tabla de su modelo. */
   esfuerzo?: NivelEsfuerzo
+  /** Escalones por encima (1) o por debajo (-1) de lo que pida la tarea. */
+  escalon?: number
+  /** Nunca baja de aquí al seguir a la tarea. */
+  minimo?: NivelEsfuerzo
   /** Lo que lee Claude para saber qué es. */
   descripcion: string
   /** Cuándo delegar en él; aparece en las reglas de reparto. */

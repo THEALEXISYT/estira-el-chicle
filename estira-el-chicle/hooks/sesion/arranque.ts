@@ -1,5 +1,6 @@
 // Lo que se prepara al empezar la sesión.
 import type { EngineInterface } from 'claude-code'
+import type { Nivel } from '../../types'
 import type { Ajustes, Ayudante } from '../ajustes/tipos'
 import { IDIOMAS } from '../idiomas'
 import { esfuerzoAyudante } from '../logica/niveles'
@@ -47,4 +48,18 @@ export async function registraAyudantes($: EngineInterface, ajustes: Ajustes): P
 /** Los ayudantes siguen al modo cuando este cambia sin /chicle. */
 export async function alDia($: EngineInterface, ajustes: Ajustes): Promise<void> {
   if (memoria.ayudantesDe !== undefined && memoria.ayudantesDe !== ajustes.ahorro) await registraAyudantes($, ajustes)
+}
+
+/**
+ * El esfuerzo de un ayudante propio según la tarea en curso; `undefined` si no le toca.
+ * Un esfuerzo pedido al lanzarlo no se cambia, y cada uno se queda con el de su arranque para no gastar caché.
+ */
+export function nivelAyudante(plugin: string, ajustes: Ajustes, tipo: string, id: string, actual: Nivel['esfuerzo']) {
+  const nombre = tipo.startsWith(`${plugin}:`) ? tipo.slice(plugin.length + 1) : ''
+  const a = Object.hasOwn(ajustes.ayudantes, nombre) ? ajustes.ayudantes[nombre] : undefined
+  const { ayudantes, ajustarEsfuerzo } = ajustes.funciones
+  if (!a || !ayudantes || !ajustarEsfuerzo || actual !== esfuerzoAyudante(ajustes, a)) return undefined
+  const suyo = memoria.niveles.get(id) ?? esfuerzoAyudante(ajustes, a, memoria.marcha)
+  memoria.niveles.set(id, suyo)
+  return suyo
 }

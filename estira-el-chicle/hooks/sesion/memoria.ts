@@ -1,4 +1,5 @@
 // Lo que se recuerda: en $.state lo de cada conversación; en `memoria` lo de este proceso.
+import type { NivelEsfuerzo } from '../ajustes/tipos'
 import type { EngineInterface } from 'claude-code'
 import type { Eleccion, Nivel, Visto } from '../../types'
 import type { Ajustes, Modo } from '../ajustes/tipos'
@@ -15,6 +16,8 @@ export const memoria: {
   ayudantesDe?: Modo
   /** Cómo retirar cada ayudante creado. */
   ayudantes: Map<string, () => Promise<void>>
+  /** Esfuerzo con el que arrancó cada ayudante lanzado, por su id. */
+  niveles: Map<string, NivelEsfuerzo>
   /** Los niveles que puede tener la sesión sin que la persona haya tocado el selector. */
   suyos: Nivel[]
   /** Lo que enseña el selector según lo último que confirmó la app, y cuándo lo confirmó. */
@@ -35,7 +38,7 @@ export const memoria: {
   deAntes?: Nivel
   /** Lo que enseña la línea. Los agentes escriben a la vez que la conversación, así que manda esta copia. */
   enPantalla: Visto
-} = { ayudantes: new Map(), suyos: [], confirmado: 0, cambiando: false, negado: false, marcha: INICIAL, intentado: new Set(), enPantalla: { modo: 'elegido' } }
+} = { ayudantes: new Map(), niveles: new Map(), suyos: [], confirmado: 0, cambiando: false, negado: false, marcha: INICIAL, intentado: new Set(), enPantalla: { modo: 'elegido' } }
 
 export async function eleccionActual($: EngineInterface): Promise<Eleccion | undefined> {
   return (await $.state.get({ plugin: 'estira-el-chicle', key: 'eleccion' })).value

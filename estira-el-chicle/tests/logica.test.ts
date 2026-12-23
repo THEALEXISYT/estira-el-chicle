@@ -6,7 +6,7 @@ import { entiende, escribe, estado } from '../hooks/logica/chicle'
 import { decideGrado, esfuerzoPara, type Marcha } from '../hooks/logica/grado'
 import { leeMensaje } from '../hooks/logica/mensaje'
 import { contesta, modoTemporal, porPreguntar, sinModos, ventanas } from '../hooks/logica/limite'
-import { abarata, cabe } from '../hooks/logica/niveles'
+import { abarata, cabe, esfuerzoAyudante } from '../hooks/logica/niveles'
 import { avisoLimite, instrucciones, linea, nombreModelo, textoPausar } from '../hooks/logica/presentacion'
 import { encargoResumen } from '../hooks/logica/resumen'
 
@@ -358,7 +358,7 @@ describe('modos de ahorro', () => {
     expect(abarata(sonnet, a)).toEqual({ modelo: 'haiku', esfuerzo: 'low' })
     expect(abarata(caro, a, marcha('muyDificil'))).toEqual({ modelo: 'haiku', esfuerzo: 'high' })
     expect([a.max, a.funciones.avisoUltracode]).toEqual([false, false])
-    expect([a.ayudantes.scout!.modelo, a.ayudantes.builder!.modelo, a.ayudantes.arquitecto!.modelo, a.ayudantes.arquitecto!.esfuerzo]).toEqual(['haiku', 'sonnet', 'sonnet', 'high'])
+    expect([a.ayudantes.scout!.modelo, a.ayudantes.builder!.modelo, a.ayudantes.arquitecto!.modelo, a.ayudantes.arquitecto!.minimo]).toEqual(['haiku', 'sonnet', 'sonnet', 'high'])
     expect(a.esfuerzo.haiku.normal).toBe('low')
   })
   test('máximo: lo delicado se queda como en normal, aunque se supiera el nombre de Haiku', () => {
@@ -455,5 +455,29 @@ describe('fijo y automático', () => {
   test('el estado lo enseña', () => {
     expect(estado(fijos)).toContain('sonnet fijo medium')
     expect(estado(fijos)).toContain('opus auto ')
+  })
+})
+
+describe('ayudantes según la tarea', () => {
+  const con = (dado: object) => leeAjustes(JSON.stringify(dado)).ajustes
+  const GRADOS = ['ligero', 'normal', 'dificil', 'muyDificil'] as const
+  const niveles = (nombre: string, a = con({})) => GRADOS.map(grado => esfuerzoAyudante(a, a.ayudantes[nombre]!, { grado, calma: 0 }))
+
+  test('cada uno va por su escalón', () => {
+    expect(niveles('scout')).toEqual(['low', 'low', 'medium', 'high'])
+    expect(niveles('builder')).toEqual(['low', 'medium', 'high', 'xhigh'])
+    expect(niveles('arquitecto')).toEqual(['high', 'high', 'high', 'xhigh'])
+  })
+  test('el fijo y el esfuerzo propio mandan sobre la tarea', () => {
+    expect(niveles('scout', con({ fijo: { haiku: 'medium' } }))).toEqual(['medium', 'medium', 'medium', 'medium'])
+    expect(niveles('builder', con({ ayudantes: { builder: { esfuerzo: 'low' } } }))).toEqual(['low', 'low', 'low', 'low'])
+  })
+  test('en lo delicado, un fijo bajo no rebaja', () => {
+    const a = con({ fijo: { sonnet: 'low' } })
+    expect(esfuerzoAyudante(a, a.ayudantes.builder!, { grado: 'dificil', calma: 0, delicado: true })).toBe('high')
+  })
+  test('subir el escalón no llega a max', () => {
+    const a = con({ max: true, ayudantes: { builder: { escalon: 3 } } })
+    expect(niveles('builder', a)).toEqual(['xhigh', 'xhigh', 'xhigh', 'xhigh'])
   })
 })

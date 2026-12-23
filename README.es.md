@@ -7,9 +7,9 @@
 <p align="center">El plugin de Claude, hecho por Claude y afinado por una persona con la suscripción de 20 $ que no quiere ver "has llegado al límite" antes de merendar.</p>
 
 <p align="center">
-  <img src="assets/insignia-version.svg" alt="versión 2.3 beta">
+  <img src="assets/insignia-version.svg" alt="versión 2.4 beta">
   <a href="LICENSE"><img src="assets/insignia-licencia.svg" alt="licencia Apache 2.0"></a>
-  <img src="assets/insignia-pruebas.svg" alt="75 pruebas superadas">
+  <img src="assets/insignia-pruebas.svg" alt="80 pruebas superadas">
 </p>
 
 <p align="center"><b>Un plugin para Claude Code que pone el modelo fuerte solo donde hace falta.</b><br>
@@ -100,6 +100,19 @@ Sonnet irá siempre en medio y Haiku en bajo, tanto en la conversación como en 
 Dos excepciones, para que no salga caro el ahorro: en lo delicado, un fijo bajo no rebaja lo que saldría en automático; y si pides `esfuerzo máximo` en un mensaje, vale en ese encargo.
 
 En el archivo de ajustes es `"fijo": { "sonnet": "medium", "haiku": "low" }`.
+
+### Los ayudantes también cambian
+
+En automático, cada ayudante sigue a la tarea a su manera (modo `normal` de ahorro):
+
+| Tarea | `scout` (Haiku) | `builder` (Sonnet) | `arquitecto` (Opus) |
+|---|---|---|---|
+| Sencilla | bajo | bajo | alto |
+| Normal | bajo | medio | alto |
+| Difícil | medio | alto | alto |
+| Muy difícil | alto | extra | extra |
+
+`scout` va un escalón por debajo (`"escalon": -1`) y `arquitecto` nunca baja de alto (`"minimo": "high"`). Si fijas un modelo o le pones `esfuerzo` a un ayudante, va siempre así. Un esfuerzo pedido al lanzarlo no se cambia.
 
 ## Modos de ahorro y aviso del límite
 
@@ -238,7 +251,7 @@ Todo lo que se puede cambiar, con sus valores de serie:
 | Qué | Dónde mirar |
 |---|---|
 | Modelos, funciones, órdenes, textos, botones y plantillas del resumen (`textos.pedirResumen`, `textos.promptContinuar`) | [`porDefecto.ts`](estira-el-chicle/hooks/ajustes/porDefecto.ts) |
-| Ayudantes (`modelo`, `esfuerzo`, `descripcion`, `cuando`, `instrucciones`, `herramientas`, `maxTurnos`, `ventana`, `sinClaudeMd`) | [`ayudantes.ts`](estira-el-chicle/hooks/ajustes/ayudantes.ts) |
+| Ayudantes (`modelo`, `esfuerzo`, `escalon`, `minimo`, `descripcion`, `cuando`, `instrucciones`, `herramientas`, `maxTurnos`, `ventana`, `sinClaudeMd`) | [`ayudantes.ts`](estira-el-chicle/hooks/ajustes/ayudantes.ts) |
 | Todos los textos en cada idioma | [`es.ts`](estira-el-chicle/hooks/idiomas/es.ts) y [`en.ts`](estira-el-chicle/hooks/idiomas/en.ts) |
 | Reglas de trabajo (`base`, `reparto`, `modelo`, `gasto`, `cuidado`) | [`es.ts`](estira-el-chicle/hooks/idiomas/es.ts) |
 
@@ -266,6 +279,7 @@ Fuente: [precios oficiales](https://platform.claude.com/docs/en/about-claude/pri
 
 Está en **beta** y se mejora poco a poco.
 
+- **2.4 beta:** en automático, los ayudantes también suben y bajan de nivel según la tarea.
 - **2.3 beta:** esfuerzo fijo por modelo o automático (`/chicle fijo`, `/chicle auto`), recomendación de máximo o ultracode en encargos muy grandes.
 - **2.2:** modos de ahorro y aviso cuando el límite va justo.
 - **2.1:** cuatro niveles de esfuerzo, comando `/chicle`, español e inglés.

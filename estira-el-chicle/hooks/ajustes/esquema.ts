@@ -40,6 +40,8 @@ export const AYUDANTE: Lectores<Ayudante & { activo: boolean }> = {
   activo: SI_NO,
   modelo: MODELO,
   esfuerzo: ESFUERZO,
+  escalon: entero(-4),
+  minimo: ESFUERZO,
   descripcion: TEXTO,
   cuando: TEXTO,
   instrucciones: TEXTO,

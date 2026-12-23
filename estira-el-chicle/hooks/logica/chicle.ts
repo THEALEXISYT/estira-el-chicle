@@ -210,7 +210,10 @@ export function estado(ajustes: Ajustes, ventanas: Ventana[] = [], temporal = fa
     : ventanas.length && ventanas.every(v => v.sobrado) && ajustes.ahorro !== 'minimo' ? limite.sobrado : limite.bien
   const helpers = [...new Set([...Object.keys(AYUDANTES), ...Object.keys(ayudantes)])].map(nombre => {
     const a = ayudantes[nombre]
-    return `${nombre}: ${a ? `${a.modelo} ${esfuerzoAyudante(ajustes, a)}` : t.apagado}`
+    if (!a) return `${nombre}: ${t.apagado}`
+    const quieto = a.esfuerzo ?? ajustes.fijo[familia(a.modelo) ?? 'sonnet']
+    const sigue = funciones.ajustarEsfuerzo && quieto === undefined
+    return `${nombre}: ${a.modelo} ${sigue ? `auto ${GRADOS.map(grado => esfuerzoAyudante(ajustes, a, { grado, calma: 0 })).join('/')}` : esfuerzoAyudante(ajustes, a)}`
   })
   return [
     t.titulo,

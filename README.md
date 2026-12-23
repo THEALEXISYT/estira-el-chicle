@@ -7,9 +7,9 @@
 <p align="center">A Claude plugin, written by Claude, fine-tuned by someone on the $20 plan who is tired of hitting the limit before lunch.</p>
 
 <p align="center">
-  <img src="assets/en/insignia-version.svg" alt="version 2.3 beta">
+  <img src="assets/en/insignia-version.svg" alt="version 2.4 beta">
   <a href="LICENSE"><img src="assets/en/insignia-licencia.svg" alt="Apache 2.0 license"></a>
-  <img src="assets/en/insignia-pruebas.svg" alt="75 tests passing">
+  <img src="assets/en/insignia-pruebas.svg" alt="80 tests passing">
 </p>
 
 <p align="center"><b>A Claude Code plugin that uses the strong model only where it is needed.</b><br>
@@ -100,6 +100,19 @@ Sonnet will always run on medium and Haiku on low, both in the conversation and 
 Two exceptions, so saving does not backfire: on delicate subjects, a low lock does not lower what automatic would pick; and if you ask for `max effort` in a message, it applies to that task.
 
 In the settings file it is `"fijo": { "sonnet": "medium", "haiku": "low" }`.
+
+### Helpers change too
+
+In automatic mode each helper follows the task in its own way (`normal` savings mode):
+
+| Task | `scout` (Haiku) | `builder` (Sonnet) | `arquitecto` (Opus) |
+|---|---|---|---|
+| Simple | low | low | high |
+| Normal | low | medium | high |
+| Hard | medium | high | high |
+| Very hard | high | xhigh | xhigh |
+
+`scout` runs one step below (`"escalon": -1`) and `arquitecto` never drops below high (`"minimo": "high"`). If you lock a model or give a helper its own `esfuerzo`, it always runs that way. An effort requested when the helper is launched is left alone.
 
 ## Savings modes and limit warning
 
@@ -212,6 +225,7 @@ Source: [official pricing](https://platform.claude.com/docs/en/about-claude/pric
 
 It is in **beta** and improves little by little.
 
+- **2.4 beta:** in automatic mode, helpers also raise and lower their level with the task.
 - **2.3 beta:** locked effort per model or automatic (`/chicle lock`, `/chicle auto`), max or ultracode recommendation on very big tasks.
 - **2.2:** savings modes and a warning when your limit runs low.
 - **2.1:** four effort levels, the `/chicle` command, Spanish and English.

@@ -3,10 +3,10 @@ import type { Register } from 'claude-code'
 import type { Nivel, Visto } from '../types'
 import { IDIOMAS } from './idiomas'
 import { esCaro, igual, mismo, paraMarcha } from './logica/niveles'
-import { huecos, instrucciones, nombreAgente, nombreModelo } from './logica/presentacion'
+import { huecos, instrucciones, nombreAgente, nombreEsfuerzo, nombreModelo } from './logica/presentacion'
 import { rellena } from './logica/texto'
 import { ajustesActuales, cargaAjustes } from './sesion/ajustes'
-import { alDia, limita, registraAyudantes } from './sesion/arranque'
+import { alDia, limita, nivelAyudante, registraAyudantes } from './sesion/arranque'
 import { chicle, COMANDO, registraComando } from './sesion/chicle'
 import { aplica, reescribe } from './sesion/comandos'
 import { decide, decision } from './sesion/decision'
@@ -70,8 +70,11 @@ export const register: Register = on => {
       const tipo = (await $.agent.list()).find(a => a.id === e.agentId)?.type ?? IDIOMAS[ajustes.lengua].linea.agente
       // Una bifurcación relee toda la conversación con el modelo de la sesión, que en la primera respuesta aún es el caro.
       // Se parte del esfuerzo que eligió la persona: el actual puede ser el bajo que puso el plugin.
-      const suyo = guardado?.modo === 'estirado' && tipo === 'fork' ? ajustado({ ...ahora, esfuerzo: guardado.original?.esfuerzo ?? ahora.esfuerzo }, ajustes) : ahora
-      const quien = IDIOMAS[ajustes.lengua].linea.con(nombreAgente(tipo, ajustes), nombreModelo(suyo.modelo))
+      const estirado = guardado?.modo === 'estirado'
+      const nivel = estirado ? nivelAyudante($.plugin.name, ajustes, tipo, e.agentId, e.effort) : undefined
+      const suyo = estirado && tipo === 'fork' ? ajustado({ ...ahora, esfuerzo: guardado.original?.esfuerzo ?? ahora.esfuerzo }, ajustes) : nivel ? { ...ahora, esfuerzo: nivel } : ahora
+      const con = IDIOMAS[ajustes.lengua].linea.con(nombreAgente(tipo, ajustes), nombreModelo(suyo.modelo))
+      const quien = nivel ? `${con} (${nombreEsfuerzo(nivel, ajustes)})` : con
       const { agentes = [] } = memoria.enPantalla
       if (!agentes.includes(quien)) await ensena($, { ...memoria.enPantalla, agentes: [...agentes, quien] })
       return yield* next(igual(suyo, ahora) ? e : { ...e, model: suyo.modelo, effort: suyo.esfuerzo })

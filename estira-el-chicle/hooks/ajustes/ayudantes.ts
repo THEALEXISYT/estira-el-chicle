@@ -1,4 +1,4 @@
-// Lo que no depende del idioma; sus textos están en idiomas/. Sin «esfuerzo» propio toman el normal de su modelo.
+// Lo que no depende del idioma; sus textos están en idiomas/. Sin «esfuerzo» propio siguen a la tarea; «escalon» y «minimo» los separan entre sí.
 import type { Ayudante } from './tipos'
 
 type Tecnico = Omit<Ayudante, 'descripcion' | 'cuando' | 'instrucciones'>
@@ -6,7 +6,7 @@ type Tecnico = Omit<Ayudante, 'descripcion' | 'cuando' | 'instrucciones'>
 const CONSULTA = ['Read', 'Grep', 'Glob', 'Bash', 'PowerShell']
 
 export const AYUDANTES = {
-  scout: { modelo: 'haiku', herramientas: [...CONSULTA, 'WebSearch', 'WebFetch'], maxTurnos: 25, ventana: 100_000, sinClaudeMd: true },
+  scout: { modelo: 'haiku', escalon: -1, herramientas: [...CONSULTA, 'WebSearch', 'WebFetch'], maxTurnos: 25, ventana: 100_000, sinClaudeMd: true },
   builder: { modelo: 'sonnet', herramientas: [...CONSULTA, 'Edit', 'Write'], maxTurnos: 80, ventana: 200_000, sinClaudeMd: false },
-  arquitecto: { modelo: 'opus', esfuerzo: 'high', herramientas: CONSULTA, maxTurnos: 30, ventana: 200_000, sinClaudeMd: false },
+  arquitecto: { modelo: 'opus', minimo: 'high', herramientas: CONSULTA, maxTurnos: 30, ventana: 200_000, sinClaudeMd: false },
 } satisfies Record<string, Tecnico>
