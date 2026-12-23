@@ -104,7 +104,16 @@ When a conversation passes 120,000 tokens, "Save a summary to continue elsewhere
 
 ## Frequently asked
 
-**How much does it save?** It depends on the work and has not been measured. Each helper also has its own startup cost: for small tasks it may not pay off. To see your own numbers without using your limit: `python3 medicion/uso.py` (the report is in Spanish).
+**How much does it save?** It depends on the work. This is a first rough view, taken from one person's real history (23 December 2026):
+
+| | Without the plugin | With the plugin |
+|---|---:|---:|
+| Sessions | 47 | 6 |
+| Messages | 1622 | 129 |
+| Estimated cost per message | $0.61 | $0.43 (30% less) |
+| Estimated cost per reply | $0.099 | $0.046 (54% less) |
+
+This is not proof: the tasks differ, "with" covers barely a day and a half, and cost is at API prices, not your plan limit. Each helper also has its own startup cost: for small tasks it may not pay off. To see your own numbers without using your limit: `python3 medicion/uso.py` (the report is in Spanish).
 
 **Does quality drop?** A lighter model can fall short on some tasks. That is what `arquitecto`, high effort on delicate subjects and the `force` keyword are for.
 
