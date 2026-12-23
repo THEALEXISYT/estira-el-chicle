@@ -11,6 +11,7 @@ import { chicle, COMANDO, registraComando } from './sesion/chicle'
 import { aplica, reescribe } from './sesion/comandos'
 import { decide, decision } from './sesion/decision'
 import { avisoActual } from './sesion/limite'
+import { leeLinea } from './sesion/linea'
 import { eleccionActual, ensena, memoria, recuerda, vistoActual } from './sesion/memoria'
 import { ajustado, sincroniza, toca, via } from './sesion/selector'
 import { banda } from './vista/banda'
@@ -109,9 +110,11 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
+    const vista = await leeLinea($)
+    if (vista === 'oculta') return next(e)
     const ajustes = await ajustesActuales($)
     const v: Visto = (await vistoActual($)) ?? (await decision($))
-    return banda($, $.ui.resolve(e), ajustes, v, await avisoActual($, ajustes)) ?? next(e)
+    return banda($, $.ui.resolve(e), ajustes, v, await avisoActual($, ajustes), vista) ?? next(e)
   })
 
   // El límite se ha movido: la línea puede tener que avisar.

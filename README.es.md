@@ -73,6 +73,7 @@ Sin nada detrás enseña cómo está todo. También admite las palabras en ingl�
 | `/chicle ayudante scout sonnet low` / `scout off` | Cambia o quita un ayudante |
 | `/chicle funcion boton off` | Apaga o enciende una función |
 | `/chicle idioma es` / `en` / `auto` | Idioma |
+| `/chicle linea mini` | Minimiza la línea (`oculta` la quita, `entera` la devuelve) |
 | `/chicle reset` | Vuelve a lo de serie; conserva tus textos, palabras, órdenes, reglas y ayudantes propios |
 
 Guarda solo lo que cambias en `~/.claude/estira-el-chicle.json` y lo aplica desde la próxima respuesta. Si el archivo no es un JSON válido, no lo toca y lo dice. Apagar `limiteContexto` necesita abrir una sesión nueva.

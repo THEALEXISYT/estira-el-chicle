@@ -10,7 +10,7 @@ import { llano } from './texto'
 /** Ruta de claves y su valor nuevo; `undefined` borra la clave. */
 type Cambio = [ruta: string[], valor: unknown]
 
-export type Orden = { tipo: 'estado' } | { tipo: 'error'; texto: string } | { tipo: 'cambia'; cambios: Cambio[]; resumen?: string; nota?: string }
+export type Orden = { tipo: 'estado' } | { tipo: 'error'; texto: string } | { tipo: 'linea'; vista: 'entera' | 'mini' | 'oculta' } | { tipo: 'cambia'; cambios: Cambio[]; resumen?: string; nota?: string }
 
 type Contexto = { m: Mensajes['chicle']; ajustes: Ajustes }
 type Manejador = (args: string[], ctx: Contexto) => Orden
@@ -146,6 +146,16 @@ const ahorro: Manejador = ([dado, sobra], { m }) => {
   return cambia(`ahorro = ${modo}`, [['ahorro'], modo])
 }
 
+const VISTAS = { entera: 'entera', full: 'entera', mini: 'mini', min: 'mini', oculta: 'oculta', off: 'oculta', hide: 'oculta' } as const
+
+const linea: Manejador = ([dado, sobra], { m }) => {
+  const uso = 'entera|mini|oculta'
+  if (dado === undefined || sobra !== undefined) return error(m.uso(`linea ${uso}`))
+  const clave = llano(dado)
+  if (!Object.hasOwn(VISTAS, clave)) return error(m.noValido(dado, uso))
+  return { tipo: 'linea', vista: VISTAS[clave as keyof typeof VISTAS] }
+}
+
 /** Quita solo lo que se puede cambiar con /chicle. */
 const reset: Manejador = () => ({
   tipo: 'cambia',
@@ -155,8 +165,8 @@ const reset: Manejador = () => ({
   ],
 })
 
-const RUTAS: Record<string, Manejador> = { modelo, esfuerzo, fijo, auto, max, ayudante, funcion, idioma, ahorro, reset }
-const INGLES: Record<string, string> = { model: 'modelo', effort: 'esfuerzo', agent: 'ayudante', feature: 'funcion', language: 'idioma', save: 'ahorro', lock: 'fijo', fix: 'fijo' }
+const RUTAS: Record<string, Manejador> = { modelo, esfuerzo, fijo, auto, max, ayudante, funcion, idioma, ahorro, linea, reset }
+const INGLES: Record<string, string> = { line: 'linea', model: 'modelo', effort: 'esfuerzo', agent: 'ayudante', feature: 'funcion', language: 'idioma', save: 'ahorro', lock: 'fijo', fix: 'fijo' }
 
 export function entiende(args: string, ajustes: Ajustes): Orden {
   const m = IDIOMAS[ajustes.lengua].chicle

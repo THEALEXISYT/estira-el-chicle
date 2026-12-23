@@ -2,6 +2,10 @@
 
 Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
+## 2.4.1 beta
+
+La línea tiene botones para minimizarla o quitarla (`/chicle linea entera` la devuelve). Si te sale repetida, desactiva el plugin antiguo `ahorro`.
+
 ## 2.4 beta
 
 en automático, los ayudantes también suben y bajan de nivel según la tarea.

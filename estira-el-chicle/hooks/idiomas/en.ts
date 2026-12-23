@@ -130,6 +130,9 @@ Personal data, payments, deletions, migrations, security and production servers:
   esfuerzos: { low: 'low', medium: 'medium', high: 'high', xhigh: 'extra high', max: 'max' },
   agentes: { 'general-purpose': 'general', fork: 'copy' },
   linea: {
+    minimizar: 'Minimize',
+    abrir: 'Expand',
+    quitar: 'Remove',
     esfuerzo: nivel => `${nivel} effort`,
     agentes: lista => `${lista.length > 1 ? 'agents' : 'agent'}: ${lista.join(', ')}`,
     agente: 'agent',
@@ -168,7 +171,7 @@ Personal data, payments, deletions, migrations, security and production servers:
   },
   chicle: {
     descripcion: 'Show or change how EstiraElChicle behaves',
-    pista: '[save|lock|auto|model|effort|max|agent|feature|language|reset]',
+    pista: '[save|lock|auto|model|effort|max|agent|feature|language|line|reset]',
     estado: {
       titulo: 'EstiraElChicle (beta)',
       ahorro: 'Savings mode',
@@ -194,6 +197,7 @@ Personal data, payments, deletions, migrations, security and production servers:
       '  /chicle agent <name> <model> [effort]  ·  /chicle agent <name> off',
       '  /chicle feature <name> on|off',
       '  /chicle language es|en|auto',
+      '  /chicle line full|mini|hide  (the line above the prompt)',
       '  /chicle reset',
     ].join('\n'),
     uso: uso => `Usage: /chicle ${uso}`,
@@ -209,6 +213,7 @@ Personal data, payments, deletions, migrations, security and production servers:
     noBloque: (clave, ruta) => `Nothing changed: «${clave}» in ${ruta} is not a block in braces.`,
     noLeido: ruta => `Nothing changed: ${ruta} could not be read.`,
     noEscrito: ruta => `Could not save ${ruta}.`,
+    lineaOculta: 'Line removed. To bring it back: /chicle line full',
     sinCarpeta: 'Nothing changed: I cannot find the settings folder (HOME).',
   },
 }

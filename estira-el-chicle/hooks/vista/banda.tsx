@@ -8,6 +8,7 @@ import { avisoLimite, linea, textoPausar } from '../logica/presentacion'
 import { ajustesActuales } from '../sesion/ajustes'
 import { alDia } from '../sesion/arranque'
 import { decision, guarda } from '../sesion/decision'
+import { ponLinea, type VistaLinea } from '../sesion/linea'
 import { responde } from '../sesion/limite'
 import { eleccionActual, ensena, memoria } from '../sesion/memoria'
 import { pideResumen } from '../sesion/resumen'
@@ -41,28 +42,43 @@ async function elige($: EngineInterface, v: Ventana, modo: Modo | undefined) {
 }
 
 /** `undefined` si con estos ajustes no queda nada que pintar. */
-export function banda($: EngineInterface, { Box, Text, Button }: Elements[RenderSurface], ajustes: Ajustes, v: Visto, justa?: Ventana) {
+export function banda($: EngineInterface, { Box, Text, Button }: Elements[RenderSurface], ajustes: Ajustes, v: Visto, justa?: Ventana, vista: VistaLinea = 'entera') {
   const { funciones, textos } = ajustes
   const pausar = funciones.boton && v.modo === 'estirado'
   const activar = funciones.boton && v.motivo !== undefined
   const resumen = funciones.botonResumen && v.largo
   const ultracode = funciones.avisoUltracode && v.ultracode
   if (!funciones.lineaEstado && !pausar && !activar && !resumen && !ultracode && !justa) return undefined
-  const fila = (
+  const m = IDIOMAS[ajustes.lengua]
+  const quita = async () => {
+    await ponLinea($, 'oculta')
+    await $.ui.toast(m.chicle.lineaOculta)
+  }
+  const mini = vista === 'mini'
+  const fila = mini ? (
+    <Box gap={1}>
+      <Text color={v.modo === 'estirado' ? 'success' : 'warning'}>●</Text>
+      <Text dimColor>Chicle</Text>
+      {funciones.boton && <Button key="abrir" label={m.linea.abrir} onPress={() => ponLinea($, 'entera')} />}
+      {funciones.boton && <Button key="quitar" label={m.linea.quitar} onPress={quita} />}
+    </Box>
+  ) : (
     <Box gap={1}>
       {funciones.lineaEstado && <Text color={v.modo === 'estirado' ? 'success' : 'warning'}>●</Text>}
       {funciones.lineaEstado && <Text dimColor>{linea(v, ajustes)}</Text>}
       {pausar && <Button key="pausar" label={textoPausar(v.original, v.modelo, ajustes)} onPress={() => pulsa($, ajustes, { modo: 'elegido', motivo: 'forzado' })} />}
       {activar && <Button key="activar" label={textos.botonActivar} onPress={() => pulsa($, ajustes, { modo: 'estirado' })} />}
       {resumen && <Button key="resumen" label={textos.botonResumen} onPress={() => pideResumen($, ajustes)} />}
+      {funciones.boton && funciones.lineaEstado && <Button key="minimizar" label={m.linea.minimizar} onPress={() => ponLinea($, 'mini')} />}
+      {funciones.boton && funciones.lineaEstado && <Button key="quitar" label={m.linea.quitar} onPress={quita} />}
     </Box>
   )
-  if (!ultracode && !justa) return fila
-  const m = IDIOMAS[ajustes.lengua]
+  const encargo = ultracode && !mini
+  if (!encargo && !justa) return fila
   return (
     <Box flexDirection="column">
       {fila}
-      {ultracode && <Text color="warning">{textos.avisoUltracode}</Text>}
+      {encargo && <Text color="warning">{textos.avisoUltracode}</Text>}
       {justa && <Text color="warning">{avisoLimite(justa, ajustes)}</Text>}
       {justa && (
         <Box gap={1}>
