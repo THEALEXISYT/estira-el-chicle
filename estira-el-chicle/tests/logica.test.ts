@@ -228,6 +228,16 @@ describe('grado de cada mensaje', () => {
   test('las continuaciones mantienen el grado en los dos idiomas', () => {
     expect(conversa(['audit the whole codebase', 'yes', 'go on', 'dale', 'sigue', 'hazlo', 'ok do it'])).toEqual(Array(7).fill('muyDificil'))
   })
+  test('la escala entera: medio, alto, extra y máximo según lo que pida', () => {
+    const ajustes = con({ max: true }).ajustes
+    let marcha: ReturnType<typeof decideGrado>['marcha'] | undefined
+    const pasos = ['cambia el título', 'no funciona', 'sigue sin funcionar', 'todavía no funciona'].map(t => {
+      marcha = decideGrado(t, marcha, ajustes).marcha
+      return esfuerzoPara(marcha, 'sonnet', ajustes)
+    })
+    expect(pasos).toEqual(['medium', 'high', 'xhigh', 'max'])
+  })
+
   test('«max» solo si la persona lo quiere', () => {
     const esfuerzo = (t: string, a = POR_DEFECTO) => esfuerzoPara(decideGrado(t, undefined, a).marcha, 'opus', a)
     expect(TABLA.map(([t]) => esfuerzo(t))).not.toContain('max')

@@ -21,7 +21,7 @@ Para que no vaya saltando:
 - No cuenta lo que va en bloques de código, las líneas de un registro ni los textos largos pegados.
 - El esfuerzo que tú habías elegido en bajo se respeta, igual que lo que cambies a mano o con `forzar`.
 
-**`max`** gasta mucho y nunca sale solo. Para pedirlo en un encargo, escribe `esfuerzo máximo` en una línea aparte o seguido de puntuación. Para usarlo en todo lo muy difícil, `/chicle max on`.
+**`max`** gasta mucho y de serie no sale solo. Para pedirlo en un encargo, escribe `esfuerzo máximo` en una línea aparte o seguido de puntuación. Con `/chicle max on` sale solo en lo más difícil: tres o más señales a la vez, un encargo grande que además es difícil, o algo que sigue fallando cuando ya iba en muy alto. Así la escala queda: medio, alto, muy alto y máximo.
 
 **Ultracode.** Si el encargo es muy grande (auditar o migrar un proyecto entero, muchas cosas a la vez), sale un aviso bajo la línea. También recuerda que puedes pedir `esfuerzo máximo`. El plugin no activa ninguno de los dos: si quieres ultracode y tu cuenta lo tiene, escribe `/effort ultracode`. Gasta mucho más. El aviso se apaga con `/chicle funcion avisoUltracode off`.
 

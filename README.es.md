@@ -37,7 +37,7 @@ Un solo paso, en una conversación de Claude Code (2.1.275 o posterior):
 | Función | En pocas palabras |
 |:-:|---|
 | <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Modelo según la tarea** | Las conversaciones con un modelo caro pasan a Sonnet. Haiku, si lo habías elegido, se respeta. |
-| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Esfuerzo a medida** | Cuatro niveles según cada mensaje: bajo, medio, alto y muy alto. `max` solo si tú lo pides. |
+| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Esfuerzo a medida** | Cuatro niveles según cada mensaje: bajo, medio, alto y muy alto. `max` si tú lo pides, o en lo más difícil con `/chicle max on`. |
 | <img src="assets/icono-linea.svg" width="40" alt=""><br>**Línea y botón** | Encima del cuadro de texto ves si está activado y qué modelo ha contestado de verdad. Un botón lo pausa. |
 | <img src="assets/icono-ayudantes.svg" width="40" alt=""><br>**Ayudantes** | `scout` busca, `builder` implementa y `arquitecto` decide lo difícil. |
 | <img src="assets/icono-resumen.svg" width="40" alt=""><br>**Resumen para seguir en otra** | En conversaciones largas, un botón guarda el estado y te da el texto para continuar. |

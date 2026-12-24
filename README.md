@@ -37,7 +37,7 @@ Had an earlier version installed under another name? Uninstall it first so both 
 | Feature | In short |
 |:-:|---|
 | <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Model matched to the task** | Conversations on an expensive model move to Sonnet. Haiku, if you had picked it, stays. |
-| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Effort to measure** | Four levels, per message: low, medium, high and extra high. `max` only if you ask for it. |
+| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Effort to measure** | Four levels, per message: low, medium, high and extra high. `max` if you ask for it, or on the hardest tasks with `/chicle max on`. |
 | <img src="assets/icono-linea.svg" width="40" alt=""><br>**Status line and button** | Above the text box you see whether it is on and which model really answered. A button pauses it. |
 | <img src="assets/icono-ayudantes.svg" width="40" alt=""><br>**Helpers** | `scout` searches, `builder` implements and `arquitecto` decides what is hard. |
 | <img src="assets/icono-resumen.svg" width="40" alt=""><br>**Summary to continue elsewhere** | In long conversations, a button saves the state and gives you the text to carry on. |
