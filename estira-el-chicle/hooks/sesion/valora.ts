@@ -1,7 +1,6 @@
 // Consulta a Haiku la dificultad del encargo. Si no contesta, deciden las palabras de siempre.
 import type { EngineInterface } from 'claude-code'
-import type { Grado } from '../ajustes/tipos'
-import { INSTRUCCIONES, leeJuicio, pregunta, type Proyecto } from '../logica/valora'
+import { INSTRUCCIONES, leeJuicio, pregunta, type Juicio, type Proyecto } from '../logica/valora'
 
 async function proyecto($: EngineInterface): Promise<Proyecto> {
   const raiz = await $.session.root()
@@ -12,9 +11,17 @@ async function proyecto($: EngineInterface): Promise<Proyecto> {
   return { nombre: raiz.split(/[\\/]/).pop() ?? '', archivos, leeme }
 }
 
-export async function valora($: EngineInterface, texto: string, previo: Grado | undefined): Promise<Grado | undefined> {
+/** Lo último que dijo Claude: sin ello, un «sí» no se puede valorar. */
+async function anterior($: EngineInterface): Promise<string> {
+  const filas = await $.session.messages({ last: 8 })
+  if ('deny' in filas) return ''
+  return filas.filter(f => f.role === 'assistant' && f.text.trim()).at(-1)?.text ?? ''
+}
+
+export async function valora($: EngineInterface, texto: string, delicado: boolean): Promise<Juicio | undefined> {
   try {
-    const r = await $.model.complete({ model: 'haiku', system: INSTRUCCIONES, prompt: pregunta(texto, await proyecto($), previo), maxTokens: 10, timeoutMs: 6000 })
+    const prompt = pregunta(texto, await proyecto($), await anterior($).catch(() => ''), delicado)
+    const r = await $.model.complete({ model: 'haiku', system: INSTRUCCIONES, prompt, maxTokens: 12, timeoutMs: 6000 })
     return r.isAnswered ? leeJuicio(r.text) : undefined
   } catch {
     return undefined

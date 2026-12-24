@@ -59,6 +59,8 @@ export type Funciones = {
   reglas: boolean
   /** Que Haiku juzgue la dificultad mirando el proyecto, en vez de solo las palabras. */
   valorarConModelo: boolean
+  /** Cuando un mensaje lleva muchos pasos, recuerda a Claude que pase lo que falta a un ayudante. */
+  avisoPasos: boolean
 }
 
 export type Textos = {
@@ -92,7 +94,7 @@ export type Ajustes = {
   esfuerzo: Record<Familia, Esfuerzos>
   /** Modelos con esfuerzo fijo. El que no está va en automático, según el mensaje. */
   fijo: Partial<Record<Familia, NivelEsfuerzo>>
-  /** Usar «max» en lo muy difícil. Gasta mucho. */
+  /** Permitir «max» cuando algo sigue fallando en muy alto. Gasta mucho. */
   max: boolean
   /** Modelos que se cambian por el de la conversación (vale una parte del nombre). */
   modelosCaros: string[]

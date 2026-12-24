@@ -66,21 +66,42 @@ async function escribe($: Engine, text: string) {
 
 const chicle = async ($: Engine, args: string) => (await $.command.run({ command: 'chicle', args } as never)).text
 
-async function paso($: Engine) {
-  for await (const _ of $.turn.step({ turnId: 't', index: 0, model: 'claude-opus-5-6', effort: 'xhigh', messageCount: 1 } as never)) void _
+async function paso($: Engine, index = 0) {
+  for await (const _ of $.turn.step({ turnId: 't', index, model: 'claude-opus-5-6', effort: 'xhigh', messageCount: 1 } as never)) void _
 }
+
+const lanza = ($: Engine, subagentType: string) => $.agent.spawn({ subagentType, parentModel: 'claude-sonnet-5-6', prompt: 'x', description: 'x' } as never)
+
+/** Haiku contesta esto, por orden, a cada mensaje que se le consulta. */
+function juzga(on: On, ...respuestas: string[]) {
+  const preguntas: string[] = []
+  on('fs.list', () => ({ value: [{ name: 'servidores', kind: 'dir' }] as never }))
+  on('session.messages', () => ({ value: [{ role: 'assistant', text: 'Lo dejo listo. ¿Lo publico?', toolUses: [] }] as never }))
+  on('model.complete', (_, e) => {
+    preguntas.push(`${e.model} ${e.prompt}`)
+    return { value: { isAnswered: true, text: respuestas.shift() ?? '', usage: {} } } as never
+  })
+  return preguntas
+}
+
+const edita = ($: Engine, agentId?: string) => $.tool.call({ tool: 'Edit', file_path: '/p/a.ts', old_string: 'a', new_string: 'b', ...(agentId && { agentId }) } as never)
+
+const tanda = ($: Engine, agent_id?: string) => $.classic.PostToolBatch({ hook_event_name: 'PostToolBatch', tool_calls: [], ...(agent_id && { agent_id }) } as never)
 
 const arranca = ($: Engine) => $.session.start({ cwd: '/p', surface: 'terminal', isInteractive: true })
 
-test('en lo muy difícil se pide a Opus que delimite, una vez por encargo', async ($, on) => {
+test('en lo muy difícil se pide a Opus que delimite, hasta que se le consulta', async ($, on) => {
   const s = sesion(on)
   await arranca($)
   await escribe($, 'change the title')
   expect(s.contextos).toEqual([])
   await escribe($, 'audit the whole project')
   await escribe($, 'go on')
+  expect(s.contextos).toHaveLength(2)
+  await lanza($, 'estira-el-chicle:arquitecto')
+  await escribe($, 'go on')
   await escribe($, 'refactor the login too')
-  expect(s.contextos).toHaveLength(1)
+  expect(s.contextos).toHaveLength(2)
   expect(s.contextos[0]).toContain('estira-el-chicle:arquitecto')
   expect(s.enviados.join(' ')).not.toContain('arquitecto')
 })
@@ -380,22 +401,74 @@ test('la línea se minimiza, se quita y vuelve', async ($, on) => {
 
 test('la complejidad la juzga Haiku mirando el proyecto, sin contar mensajes', async ($, on) => {
   const s = sesion(on)
-  const preguntas: string[] = []
-  const respuestas = ['muyDificil', 'normal']
-  on('fs.list', () => ({ value: [{ name: 'servidores', kind: 'dir' }] as never }))
-  on('model.complete', (_, e) => {
-    preguntas.push(`${e.model} ${e.prompt}`)
-    return { value: { isAnswered: true, text: respuestas.shift() ?? '', usage: {} } } as never
-  })
+  const preguntas = juzga(on, 'muyDificil new', 'normal same')
   await arranca($)
   await escribe($, 'mírate esto')
   await paso($)
   await escribe($, 'cambia el color del título')
   await paso($)
   await escribe($, 'gracias')
+  await paso($)
   expect(preguntas.length).toBe(2)
   expect(preguntas[0]).toContain('haiku')
   expect(preguntas[0]).toContain('servidores/')
-  expect(s.pasos.map(p => p.effort)).toEqual(['xhigh', 'medium'])
+  expect(preguntas[1]).toContain('¿Lo publico?')
+  expect(s.pasos.map(p => p.effort)).toEqual(['xhigh', 'medium', 'low'])
   expect(s.contextos.length).toBe(1)
+})
+
+test('un «sí» vale lo que se acepta, no lo que costó lo anterior', async ($, on) => {
+  const s = sesion(on)
+  const preguntas = juzga(on, 'muyDificil new', 'normal same', 'dificil same')
+  await arranca($)
+  for (const texto of ['audita todo el proyecto', 'sí', 'dale']) {
+    await escribe($, texto)
+    await paso($)
+  }
+  expect(preguntas.length).toBe(3)
+  expect(s.pasos.map(p => p.effort)).toEqual(['xhigh', 'medium', 'high'])
+})
+
+test('si Haiku no contesta, deciden las palabras', async ($, on) => {
+  const s = sesion(on)
+  juzga(on)
+  await arranca($)
+  await escribe($, 'change the title')
+  await paso($)
+  expect(s.pasos.map(p => p.effort)).toEqual(['medium'])
+})
+
+test('sin consultar a Opus, el primer cambio de lo muy difícil se para una sola vez', async ($, on) => {
+  sesion(on)
+  juzga(on, 'muyDificil new')
+  on('tool.call', () => ({ result: 'hecho' }) as never)
+  await arranca($)
+  await escribe($, 'migra toda la base de datos')
+  expect((await edita($, 'ayudante-1')).deny).toBeUndefined()
+  expect((await edita($)).deny).toContain('estira-el-chicle:arquitecto')
+  expect((await edita($)).deny).toBeUndefined()
+})
+
+test('un encargo fácil después de uno muy difícil no se para', async ($, on) => {
+  sesion(on)
+  juzga(on, 'muyDificil new', 'normal new')
+  on('tool.call', () => ({ result: 'hecho' }) as never)
+  await arranca($)
+  await escribe($, 'migra toda la base de datos')
+  await escribe($, 'cambia el color del título')
+  expect((await edita($)).deny).toBeUndefined()
+})
+
+test('cuando un mensaje lleva muchos pasos, se propone pasar lo que falta a un ayudante', async ($, on) => {
+  sesion(on)
+  on('classic.PostToolBatch', () => ({}) as never)
+  await arranca($)
+  await escribe($, 'change the title')
+  await paso($, 10)
+  expect((await tanda($)).additionalContext).toBeUndefined()
+  await paso($, 11)
+  expect(String((await tanda($)).additionalContext)).toContain('estira-el-chicle:builder')
+  expect((await tanda($, 'ayudante-1')).additionalContext).toBeUndefined()
+  await escribe($, 'forzar')
+  expect((await tanda($)).additionalContext).toBeUndefined()
 })

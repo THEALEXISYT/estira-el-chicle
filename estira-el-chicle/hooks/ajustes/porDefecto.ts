@@ -37,13 +37,14 @@ export function porDefecto(lengua: Lengua, ahorro: Modo = 'normal'): Ajustes {
       ayudantesDeSerie: true,
       avisoLimite: true,
       valorarConModelo: true,
+      avisoPasos: true,
       reglas: true,
     },
     ordenes,
     palabras: { usarLasDeSerie: true, delicado: [], dificil: [] },
     textos,
     // Al pasar de «avisarDesde» tokens sale el botón de resumen; al llegar a «resumirAl» la conversación se resume sola.
-    resumenes: { avisarDesde: 120_000, resumirAl: 200_000, carpeta: '~/resumenes-claude' },
+    resumenes: { avisarDesde: 120_000, resumirAl: 250_000, carpeta: '~/resumenes-claude' },
     ayudantes: {
       scout: { ...AYUDANTES.scout, ...ayudantes.scout },
       builder: { ...AYUDANTES.builder, ...ayudantes.builder },

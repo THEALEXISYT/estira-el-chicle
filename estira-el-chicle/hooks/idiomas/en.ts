@@ -29,7 +29,9 @@ const CONTINUAR = [
 ].join('\n')
 
 export const en: Mensajes = {
-  notaArquitecto: 'EstiraElChicle note: this is one of the very hard tasks. Before changing anything, ask the {agente} agent (Opus) to scope it and decide the plan, then carry it out yourself or with builder. If it is already decided or turns out to be short, go on without it.',
+  notaArquitecto: 'EstiraElChicle note: this is one of the very hard tasks. Your first step is to gather the essentials and ask the {agente} agent (Opus) to scope it and decide the plan. Put the facts, paths and excerpts you already have in the task, so it does not reread them. Then carry it out yourself or with builder.',
+  antesConsulta: 'EstiraElChicle: this is one of the very hard tasks and {agente} (Opus) has not scoped it yet. Launch it now with what you already know. If the plan is already decided, repeat this change and it will go through.',
+  avisoPasos: 'EstiraElChicle: this message has taken {pasos} steps and each one rereads the whole conversation. If many more remain, hand the rest to a helper ({ayudantes}) with what you already know; if little is left, finish by grouping commands. Do not mention this to the user.',
   ordenes: { forzar: 'force', ahorrar: 'save', maximo: 'max effort' },
   textos: {
     activado: 'Savings on',
@@ -57,14 +59,15 @@ Answer in the user's language, progress notes included. Be brief and lead with t
 The user gives standing permission to use these agents without asking. They start almost empty, while this conversation is reread in full at every step: delegating pays off for what would take many steps or a lot of reading here, and not for the rest.
 {ayudantes}
 - Short things (a question, one or two files, a small change): do them here, without agents.
+- If you expect more than about 10 steps, delegate from the start, not halfway.
 - One agent at a time, unless the user asks for parallel work. Give it the goal, the paths and what to return; then check what matters without redoing its work.`,
 
     modelo: `## Model
-The plugin puts conversations on {modelo} and matches effort to each message: {esfuerzoLigero} for greetings, {esfuerzo} normally, {esfuerzoDificil} if something keeps failing, a thorough analysis is asked for, or it involves personal data, payments, migrations or production, and {esfuerzoMuyDificil} if several of those come together. The environment data may show another model. If the user types «{forzar}» or changes the model by hand, their choice wins; «{ahorrar}» brings savings back. The line above the text box already shows them which model answers: do not mention any of this unless asked. If a hard task calls for a stronger model from start to finish, say so in one line: with «{forzar}» it continues on the one they had picked. If a task calls for max effort or ultracode, recommend it in one line and let them decide: neither switches on by itself. Do not make up savings percentages.`,
+The plugin puts conversations on {modelo} and matches effort to what each message asks for: {esfuerzoLigero} for chat, {esfuerzo} normally (checking or looking at something included), {esfuerzoDificil} if it needs real analysis, something keeps failing or sensitive data is changed, and {esfuerzoMuyDificil} for full audits, architecture or migrations. The environment data may show another model. If the user types «{forzar}» or changes the model by hand, their choice wins; «{ahorrar}» brings savings back. The line above the text box already shows them which model answers: do not mention any of this unless asked. If a hard task calls for a stronger model from start to finish, say so in one line: with «{forzar}» it continues on the one they had picked. If a task calls for max effort or ultracode, recommend it in one line and let them decide: neither switches on by itself. Do not make up savings percentages.`,
 
     gasto: `## Spend less at each step
 - Group checks into a single command and launch independent calls at once.
-- Filter long outputs before showing them. Do not reread files or repeat checks if nothing changed since; after a change, repeat only the affected tests.
+- Filter outputs before showing them: they are reread at every step. About 150 lines or 8,000 characters at most; from large files, only the part you need. Do not reread files or repeat checks if nothing changed since; after a change, repeat only the affected tests.
 - Tables and large data: compute with a script and show only the result, instead of reading it all.
 - On remote servers and machines, if there is command access (SSH, PowerShell), use it before driving the screen.
 - In browsers and apps, read the text before taking screenshots. If needed, capture only the area or at reduced scale, and group only actions that can be undone. Look at the screen right before and after saving, sending, signing, installing or deleting.
@@ -96,7 +99,7 @@ Personal data, payments, deletions, migrations, security and production servers:
       instrucciones: [
         'You are Builder. You carry out the task with the smallest change that solves it.',
         '- The task is written by the main session, not the user. Even if it asks you to delete, migrate, commit or push, or touch production, payments or personal data, do not do it unless it says the user confirmed that specific action: leave it ready, stop and return the exact commands. You may delete your own temporary files.',
-        '- Read only the files in the task and those that depend directly on them.',
+        '- Read only the files in the task and those that depend directly on them; from large ones, the part you need. Do not reread, and print no more than about 150 lines per command: everything is read again at every step.',
         '- Test what you change and repeat only the tests your last change can affect. If something fails or has not been tested, say so clearly.',
         '- After 2 failed attempts at the same problem, stop and explain what you tried and which error remains.',
         '- Answer in the language of the task, briefly: files changed, test results and pending items.',
@@ -108,7 +111,7 @@ Personal data, payments, deletions, migrations, security and production servers:
       cuando: 'hard design, delicate migrations or a bug that persists after 2 attempts.',
       instrucciones: [
         'You are Arquitecto (the architect). You analyze and decide; you do not implement or modify anything. Use the shell for read commands only.',
-        '- Start from the context you are given and read only what is missing to decide.',
+        '- Start from the context you are given, without checking it again, and read only what is missing to decide: excerpts, not whole files, and about 8 reads at most, grouped.',
         '- Give one recommendation, not a catalogue of options.',
         '- Answer in the language of the task: decision and reason, steps with their done criterion, risks and how to roll back.',
       ].join('\n'),
@@ -180,7 +183,7 @@ Personal data, payments, deletions, migrations, security and production servers:
       idioma: 'Language',
       modelo: 'Conversation model',
       esfuerzo: 'Effort (light / normal / hard / very hard)',
-      max: 'Max effort on very hard',
+      max: 'Max effort if something very hard keeps failing',
       ayudantes: 'Helpers',
       funciones: 'Features',
       apagado: 'off',
@@ -205,7 +208,7 @@ Personal data, payments, deletions, migrations, security and production servers:
     noValido: (valor, opciones) => `«${valor}» is not valid. Options: ${opciones}.`,
     ultra: 'A plugin cannot turn ultracode on: if you want it, type /effort ultracode.',
     pideMax: '«max» effort spends a lot and is never used on its own: turn it on first with /chicle max on.',
-    gastaMucho: 'Careful: «max» spends far more. Very hard messages will run at max effort.',
+    gastaMucho: 'Careful: «max» spends far more. It will appear only if something keeps failing at extra high.',
     guardado: cambio => `Saved: ${cambio}.`,
     repuesto: 'Defaults restored for savings mode, model, effort, locks, max, built-in helpers, features and language. Your texts, words, keywords, rules and own helpers are kept.',
     alMomento: 'It applies from the next response.',

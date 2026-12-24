@@ -28,6 +28,9 @@ export const memoria: {
   negado: boolean
   /** Cuánto pide lo que se está haciendo. */
   marcha: Marcha
+  /** Pasos que lleva el mensaje en curso y tokens que relee cada uno. */
+  paso: number
+  contexto: number
   /** Título de la conversación, si tiene. */
   titulo?: string
   /** Nombre completo del modelo de la conversación («claude-sonnet-5-6»), que es el que pide la app. */
@@ -38,7 +41,7 @@ export const memoria: {
   deAntes?: Nivel
   /** Lo que enseña la línea. Los agentes escriben a la vez que la conversación, así que manda esta copia. */
   enPantalla: Visto
-} = { ayudantes: new Map(), niveles: new Map(), suyos: [], confirmado: 0, cambiando: false, negado: false, marcha: INICIAL, intentado: new Set(), enPantalla: { modo: 'elegido' } }
+} = { ayudantes: new Map(), niveles: new Map(), suyos: [], confirmado: 0, cambiando: false, negado: false, marcha: INICIAL, paso: 0, contexto: 0, intentado: new Set(), enPantalla: { modo: 'elegido' } }
 
 export async function eleccionActual($: EngineInterface): Promise<Eleccion | undefined> {
   return (await $.state.get({ plugin: 'estira-el-chicle', key: 'eleccion' })).value

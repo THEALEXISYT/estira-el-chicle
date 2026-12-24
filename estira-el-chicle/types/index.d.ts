@@ -20,8 +20,14 @@ export type Eleccion = Decision & {
     grado: 'ligero' | 'normal' | 'dificil' | 'muyDificil'
     calma: number
     delicado?: true
+    sinMencion?: number
     maximo?: true
+    tope?: true
     grande?: true
+    /** Veces que ha dicho que algo sigue fallando en este encargo. */
+    fallos?: number
+    /** Opus tiene que delimitar este encargo, o ya se ha hecho. */
+    consulta?: 'pendiente' | 'hecha'
   }
   avisado?: true
 }

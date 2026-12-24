@@ -8,28 +8,29 @@ Todo lo que puedes ajustar en EstiraElChicle. [Volver a la portada](README.es.md
 
 | Nivel | Cuándo | Haiku | Sonnet | Opus | Fable |
 |---|---|:-:|:-:|:-:|:-:|
-| Ligero | Saludo, gracias o una pregunta mínima | `low` | `low` | `low` | `low` |
-| Normal | Lo habitual, y siempre que haya duda | `medium` | `medium` | `medium` | `medium` |
-| Difícil | Algo no funciona, pides análisis a fondo, tarea técnica o tema delicado | `high` | `high` | `high` | `high` |
-| Muy difícil | Se juntan dos señales, o sigue fallando estando ya en difícil | `xhigh` | `xhigh` | `xhigh` | `xhigh` |
+| Ligero | Charla, gracias, un comentario o una pregunta corta | `low` | `low` | `low` | `low` |
+| Normal | Un cambio claro, o comprobar, probar o mirar algo; y siempre que haya duda | `medium` | `medium` | `medium` | `medium` |
+| Difícil | Hay que analizar de verdad, algo falla por segunda vez o se cambian datos delicados | `high` | `high` | `high` | `high` |
+| Muy difícil | Auditoría, arquitectura o migración completa, o algo falla por tercera vez | `xhigh` | `xhigh` | `xhigh` | `xhigh` |
 
-Para que no vaya saltando:
+**Cómo se valora.** Haiku lee tu mensaje, el final de la última respuesta y un resumen del proyecto (nombre, carpetas de primer nivel e inicio del README), y juzga lo que pide ese mensaje:
 
-- Sube en el acto. Baja un solo escalón y tras dos mensajes tranquilos seguidos.
-- «Sí», «vale», «sigue» o «hazlo» mantienen el nivel.
-- Los temas delicados (datos personales, pagos, nóminas, migraciones, servidores de producción, borrados y contraseñas) dejan la conversación en difícil como mínimo mientras se trabaja en ello: tras 3 encargos sin mencionarlo se suelta y vuelve a bajar. «Sí», «sigue» o «hazlo» no cuentan.
+- Vale lo que pides ahora, no lo que costó lo anterior: comprobar algo después de una auditoría va en normal.
+- Un «sí» o un «sigue» vale lo que estás aceptando.
+- Mencionar nóminas, pagos o producción no sube a difícil. Cambiar, borrar o calcular esos datos, sí.
+- Si algo sigue fallando, sube: a la segunda, difícil; a la tercera, muy difícil. Al arreglarse, baja.
 - No cuenta lo que va en bloques de código, las líneas de un registro ni los textos largos pegados.
 - El esfuerzo que tú habías elegido en bajo se respeta, igual que lo que cambies a mano o con `forzar`.
 
-**`max`** gasta mucho y de serie no sale solo. Para pedirlo en un encargo, escribe `esfuerzo máximo` en una línea aparte o seguido de puntuación. Con `/chicle max on` sale solo en lo más difícil: tres o más señales a la vez, un encargo grande que además es difícil, o algo que sigue fallando cuando ya iba en muy alto. Así la escala queda: medio, alto, muy alto y máximo.
+Es una consulta pequeña por mensaje, que también gasta; los saludos y los «gracias» no la hacen. A veces se equivocará. Con `/chicle funcion valorarConModelo off`, o si Haiku no contesta, deciden las palabras: sube en el acto, baja despacio y lo delicado se queda en difícil mientras dure.
 
-**Cómo se valora.** Haiku lee tu mensaje y un resumen del proyecto (nombre, carpetas de primer nivel e inicio del README) y juzga la complejidad. Es una consulta pequeña por encargo. Con `/chicle funcion valorarConModelo off` deciden solo las palabras.
+**`max`** gasta mucho y de serie no sale solo. Para pedirlo en un encargo, escribe `esfuerzo máximo` en una línea aparte o seguido de puntuación. Con `/chicle max on` sale solo si algo sigue fallando cuando ya iba en muy alto (si deciden las palabras, también con tres señales a la vez).
 
 **Ultracode.** Si el encargo es muy grande (auditar o migrar un proyecto entero, muchas cosas a la vez), sale un aviso bajo la línea. También recuerda que puedes pedir `esfuerzo máximo`. El plugin no activa ninguno de los dos: si quieres ultracode y tu cuenta lo tiene, escribe `/effort ultracode`. Gasta mucho más. El aviso se apaga con `/chicle funcion avisoUltracode off`.
 
-La detección es por palabras, sencilla y previsible: alguna vez no acertará. Sin el nivel de esfuerzo fijado por mensaje, cambiar de nivel obliga a reescribir la caché, y por eso se baja despacio.
+**Opus delimita, Sonnet ejecuta.** En lo muy difícil, el plugin pide que `arquitecto` (Opus) decida el plan antes de tocar nada. Si Claude se lo salta, el primer cambio de un archivo se para una vez y se lo recuerda; si insiste, sigue. La conversación continúa en Sonnet. Consultar a Opus gasta más; en ahorro `maximo` no se pide.
 
-**Opus delimita, Sonnet ejecuta.** Al empezar un encargo muy difícil o grande, el plugin pide que `arquitecto` (Opus) decida el plan antes de tocar nada. La conversación sigue en Sonnet. Consultar a Opus gasta más; en ahorro `maximo` no se pide.
+**Muchos pasos.** Cada paso relee toda la conversación. Cada 12 pasos con el mismo mensaje, el plugin recuerda a Claude que puede pasar lo que falta a un ayudante, que arranca casi vacío. Se apaga con `/chicle funcion avisoPasos off`.
 
 ## Automático o fijo
 
@@ -108,6 +109,8 @@ Usa `/chicle` o crea el archivo `~/.claude/estira-el-chicle.json` (en Windows, `
     "boton": true,
     "botonResumen": true,
     "avisoUltracode": true,
+    "avisoPasos": true,
+    "valorarConModelo": true,
     "avisoLimite": true,
     "limiteContexto": true,
     "ayudantes": true,
