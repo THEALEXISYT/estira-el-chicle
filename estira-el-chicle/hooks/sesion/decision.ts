@@ -1,10 +1,12 @@
 // Si la conversación va ajustada o con lo elegido por la persona.
 import type { EngineInterface } from 'claude-code'
 import type { Decision, Eleccion, Nivel } from '../../types'
+import type { Ajustes } from '../ajustes/tipos'
 import { IDIOMAS } from '../idiomas'
-import { decideGrado, INICIAL } from '../logica/grado'
+import { decideGrado } from '../logica/grado'
 import { leeMensaje } from '../logica/mensaje'
 import { paraMarcha } from '../logica/niveles'
+import type { Juicio } from '../logica/valora'
 import { ajustesActuales } from './ajustes'
 import { eleccionActual, memoria, recuerda } from './memoria'
 import { valora } from './valora'
@@ -26,6 +28,29 @@ export async function guarda($: EngineInterface, antes: Eleccion | undefined, d:
   return original
 }
 
+/** Un saludo o un «gracias» no hay que consultarlos; un «sí», también, porque depende de a qué se contesta. */
+async function juzga($: EngineInterface, texto: string, ajustes: Ajustes): Promise<Juicio | undefined> {
+  const { tipo, delicado } = leeMensaje(texto, ajustes)
+  return tipo === 'ligero' ? { grado: 'ligero', nuevo: false } : valora($, texto, delicado)
+}
+
+/** Opus ya ha delimitado el encargo, o se ha avisado de que hacía falta: no se vuelve a pedir. */
+export async function daPorConsultado($: EngineInterface): Promise<void> {
+  const antes = await eleccionActual($)
+  if (antes?.marcha?.consulta !== 'pendiente') return
+  const marcha = { ...antes.marcha, consulta: 'hecha' as const }
+  memoria.marcha = marcha
+  await recuerda($, { ...antes, marcha })
+}
+
+/** El agente al que hay que consultar antes de cambiar nada, si está pendiente. */
+export async function porConsultar($: EngineInterface): Promise<string | undefined> {
+  const el = await eleccionActual($)
+  if (el?.marcha?.consulta !== 'pendiente' || (await decision($)).modo !== 'estirado') return undefined
+  const { funciones, ayudantes } = paraMarcha(await ajustesActuales($), el.marcha)
+  return funciones.ayudantes && ayudantes.arquitecto?.modelo === 'opus' ? `${$.plugin.name}:arquitecto` : undefined
+}
+
 /**
  * Decide con cada mensaje. Sin texto (avisos de agentes o de otras sesiones), todo sigue como estaba.
  * Devuelve si hay que avisar de que el encargo pediría ultracode y, si toca que Opus lo delimite, la nota para el modelo.
@@ -33,18 +58,15 @@ export async function guarda($: EngineInterface, antes: Eleccion | undefined, d:
 export async function decide($: EngineInterface, texto: string | undefined): Promise<{ ultracode: boolean; nota?: string }> {
   const antes = await eleccionActual($)
   const ajustes = await ajustesActuales($)
-  // Saludos y «sigue» no se consultan: no hay nada que valorar.
-  const consulta = texto !== undefined && ajustes.funciones.valorarConModelo && leeMensaje(texto, ajustes).tipo === 'tarea' && (await decision($)).modo === 'estirado'
-  const juicio = consulta ? await valora($, texto, antes?.marcha?.grado) : undefined
+  const consulta = texto !== undefined && ajustes.funciones.valorarConModelo && (await decision($)).modo === 'estirado'
+  const juicio = consulta ? await juzga($, texto, ajustes) : undefined
   const leido = texto === undefined ? undefined : decideGrado(texto, antes?.marcha, ajustes, juicio)
   const marcha = leido?.marcha ?? antes?.marcha
   if (marcha) memoria.marcha = marcha
   const orden = leido?.lectura.orden
   const d: Decision = orden === 'forzar' ? { modo: 'elegido', motivo: 'forzado' } : orden === 'ahorrar' ? { modo: 'estirado' } : await decision($)
   if (!antes || antes.modo !== d.modo || antes.motivo !== d.motivo || JSON.stringify(antes.marcha) !== JSON.stringify(marcha)) await guarda($, antes, d, marcha)
-  const { funciones, ayudantes, lengua } = paraMarcha(await ajustesActuales($), marcha ?? INICIAL)
-  const opus = ayudantes.arquitecto
-  const conOpus = d.modo === 'estirado' && funciones.ayudantes && opus?.modelo === 'opus'
-  const nota = leido?.pideArquitecto && conOpus ? IDIOMAS[lengua].notaArquitecto.replace('{agente}', `${$.plugin.name}:arquitecto`) : undefined
+  const agente = texto === undefined ? undefined : await porConsultar($)
+  const nota = agente && IDIOMAS[ajustes.lengua].notaArquitecto.replace('{agente}', agente)
   return { ultracode: !!leido?.avisaUltracode, ...(nota && { nota }) }
 }

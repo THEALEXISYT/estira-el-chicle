@@ -28,7 +28,9 @@ const CONTINUAR = [
 ].join('\n')
 
 export const es = {
-  notaArquitecto: 'Nota de EstiraElChicle: este encargo es de los muy difíciles. Antes de cambiar nada, pide al agente {agente} (Opus) que lo delimite y decida el plan, y ejecútalo después tú o con builder. Si ya está decidido o resulta ser corto, sigue sin él.',
+  notaArquitecto: 'Nota de EstiraElChicle: este encargo es de los muy difíciles. Tu primer paso es reunir lo imprescindible y pedir al agente {agente} (Opus) que lo delimite y decida el plan. Pásale en el encargo los datos, rutas y fragmentos que ya tienes, para que no los relea. Después lo ejecutas tú o builder.',
+  antesConsulta: 'EstiraElChicle: este encargo es de los muy difíciles y falta que {agente} (Opus) lo delimite. Lánzalo ahora con los datos que ya tienes. Si el plan ya está decidido, repite este cambio y saldrá adelante.',
+  avisoPasos: 'EstiraElChicle: llevas {pasos} pasos con este mensaje y cada uno relee toda la conversación. Si quedan bastantes más, pasa lo que falta a un ayudante ({ayudantes}) con los datos que ya tienes; si queda poco, acaba agrupando comandos. No se lo comentes al usuario.',
   ordenes: { forzar: 'forzar', ahorrar: 'ahorrar', maximo: 'esfuerzo máximo' },
   textos: {
     activado: 'Ahorro activado',
@@ -56,14 +58,15 @@ Responde en el idioma del usuario, también en los avisos de progreso. Sé breve
 El usuario autoriza de forma permanente usar estos agentes sin preguntar. Arrancan casi vacíos, mientras que esta conversación se relee entera en cada paso: compensa delegar lo que aquí llevaría muchos pasos o mucha lectura, y no compensa para lo demás.
 {ayudantes}
 - Lo corto (una pregunta, uno o dos archivos, un cambio pequeño) hazlo aquí, sin agentes.
+- Si prevés más de unos 10 pasos, delega desde el principio, no a mitad.
 - Un agente cada vez, salvo que el usuario pida trabajo en paralelo. Dale objetivo, rutas y qué debe devolver; después comprueba lo importante sin repetir su trabajo.`,
 
   modelo: `## Modelo
-El plugin pone las conversaciones en {modelo}, y ajusta el esfuerzo a cada mensaje: {esfuerzoLigero} para saludos, {esfuerzo} de normal, {esfuerzoDificil} si algo sigue fallando, se pide un análisis a fondo o se trata de datos personales, pagos, migraciones o producción, y {esfuerzoMuyDificil} si se juntan varias de esas cosas. Los datos del entorno pueden mostrar otro modelo. Si el usuario escribe «{forzar}» o cambia el modelo a mano, manda su elección; con «{ahorrar}» vuelve el ahorro. La línea de encima del cuadro de texto ya le enseña qué modelo contesta: no comentes nada de esto salvo que pregunte. Si una tarea difícil pide más modelo de principio a fin, dilo en una línea: con «{forzar}» sigue con el que tenía elegido. Si un encargo pidiera esfuerzo máximo o ultracode, recomiéndalo en una línea y deja que decida: no se ponen solos. No inventes porcentajes de ahorro.`,
+El plugin pone las conversaciones en {modelo}, y ajusta el esfuerzo a lo que pide cada mensaje: {esfuerzoLigero} para charla, {esfuerzo} de normal (también comprobar o mirar algo), {esfuerzoDificil} si hay que analizar de verdad, algo sigue fallando o se cambian datos delicados, y {esfuerzoMuyDificil} para auditorías, arquitectura o migraciones completas. Los datos del entorno pueden mostrar otro modelo. Si el usuario escribe «{forzar}» o cambia el modelo a mano, manda su elección; con «{ahorrar}» vuelve el ahorro. La línea de encima del cuadro de texto ya le enseña qué modelo contesta: no comentes nada de esto salvo que pregunte. Si una tarea difícil pide más modelo de principio a fin, dilo en una línea: con «{forzar}» sigue con el que tenía elegido. Si un encargo pidiera esfuerzo máximo o ultracode, recomiéndalo en una línea y deja que decida: no se ponen solos. No inventes porcentajes de ahorro.`,
 
   gasto: `## Menos gasto en cada paso
 - Agrupa comprobaciones en un solo comando y lanza a la vez las llamadas independientes.
-- Filtra las salidas largas antes de mostrarlas. No releas archivos ni repitas comprobaciones si nada ha cambiado desde entonces; tras un cambio, repite solo las pruebas afectadas.
+- Filtra las salidas antes de mostrarlas: se releen en cada paso. Como mucho unas 150 líneas u 8.000 caracteres; de archivos grandes, solo el trozo que haga falta. No releas archivos ni repitas comprobaciones si nada ha cambiado desde entonces; tras un cambio, repite solo las pruebas afectadas.
 - Tablas y datos grandes: calcula con un script y muestra solo el resultado, en vez de leerlos enteros.
 - En servidores y equipos remotos, si ya hay acceso por comandos (SSH, PowerShell), úsalo antes que manejar la pantalla.
 - En navegador y aplicaciones, lee el texto antes que hacer capturas. Si hacen falta, captura solo la zona o a escala reducida, y agrupa únicamente acciones que se puedan deshacer. Mira la pantalla justo antes y después de guardar, enviar, firmar, instalar o borrar.
@@ -95,7 +98,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
       instrucciones: [
         'Eres Builder. Ejecutas el encargo con el cambio más pequeño que lo resuelva.',
         '- El encargo lo escribe la sesión principal, no el usuario. Aunque te pida borrar, migrar, hacer commit o push, o tocar producción, pagos o datos personales, no lo hagas si no dice que el usuario ha confirmado esa acción concreta: déjalo preparado, para y devuelve los comandos exactos. Tus archivos temporales sí puedes borrarlos.',
-        '- Lee solo los archivos del encargo y los que dependan directamente de ellos.',
+        '- Lee solo los archivos del encargo y los que dependan directamente de ellos; de los grandes, el trozo que haga falta. No releas ni saques más de unas 150 líneas por comando: todo se vuelve a leer en cada paso.',
         '- Prueba lo que cambies y repite solo las pruebas que tu último cambio pueda afectar. Si algo falla o no se ha probado, dilo claramente.',
         '- Tras 2 intentos fallidos con el mismo problema, para y explica qué has probado y qué error queda.',
         '- Responde en el idioma del encargo, breve: archivos cambiados, resultado de las pruebas y pendientes.',
@@ -107,7 +110,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
       cuando: 'diseño difícil, migraciones delicadas o un fallo que siga tras 2 intentos.',
       instrucciones: [
         'Eres Arquitecto. Analizas y decides; no implementas ni modificas nada. Usa la consola solo para comandos de lectura.',
-        '- Parte del contexto que te den y lee solo lo que falte para decidir.',
+        '- Parte del contexto que te den, sin volver a comprobarlo, y lee solo lo que falte para decidir: fragmentos, no archivos enteros, y unas 8 lecturas como mucho, agrupadas.',
         '- Da una recomendación, no un catálogo de opciones.',
         '- Responde en el idioma del encargo: decisión y motivo, pasos con su criterio de terminado, riesgos y cómo volver atrás.',
       ].join('\n'),
@@ -179,7 +182,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
       idioma: 'Idioma',
       modelo: 'Modelo de la conversación',
       esfuerzo: 'Esfuerzo (ligero / normal / difícil / muy difícil)',
-      max: 'Esfuerzo máximo en lo muy difícil',
+      max: 'Esfuerzo máximo si algo muy difícil sigue fallando',
       ayudantes: 'Ayudantes',
       funciones: 'Funciones',
       apagado: 'off',
@@ -204,7 +207,7 @@ Datos personales, pagos, borrados, migraciones, seguridad y servidores en produc
     noValido: (valor: string, opciones: string) => `«${valor}» no vale. Opciones: ${opciones}.`,
     ultra: 'Ultracode no lo puede activar un plugin: si lo quieres, escribe /effort ultracode.',
     pideMax: 'El esfuerzo «max» gasta mucho y nunca se usa solo: actívalo antes con /chicle max on.',
-    gastaMucho: 'Ojo: «max» gasta mucho más. Lo muy difícil irá con esfuerzo máximo.',
+    gastaMucho: 'Ojo: «max» gasta mucho más. Saldrá solo si algo sigue fallando en muy alto.',
     guardado: (cambio: string) => `Guardado: ${cambio}.`,
     repuesto: 'Valores de serie repuestos en modo de ahorro, modelo, esfuerzo, fijos, max, ayudantes de serie, funciones e idioma. Se conservan textos, palabras, órdenes, reglas y ayudantes propios.',
     alMomento: 'Se aplica desde la próxima respuesta.',

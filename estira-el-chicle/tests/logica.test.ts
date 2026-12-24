@@ -9,6 +9,7 @@ import { contesta, modoTemporal, porPreguntar, sinModos, ventanas } from '../hoo
 import { abarata, cabe, esfuerzoAyudante } from '../hooks/logica/niveles'
 import { avisoLimite, instrucciones, linea, nombreModelo, textoPausar } from '../hooks/logica/presentacion'
 import { encargoResumen } from '../hooks/logica/resumen'
+import { leeJuicio, type Juicio } from '../hooks/logica/valora'
 
 const POR_DEFECTO = porDefecto('es')
 const marcha = (grado: Marcha['grado']): Marcha => ({ grado, calma: 0 })
@@ -493,5 +494,53 @@ describe('ayudantes según la tarea', () => {
   test('subir el escalón no llega a max', () => {
     const a = con({ max: true, ayudantes: { builder: { escalon: 3 } } })
     expect(niveles('builder', a)).toEqual(['xhigh', 'xhigh', 'xhigh', 'xhigh'])
+  })
+})
+
+describe('con el juicio de Haiku', () => {
+  const ajustes = porDefecto('es')
+  /** Encadena mensajes con lo que Haiku dice de cada uno. */
+  const sigue = (...pasos: [string, string][]) => {
+    let marcha: Marcha | undefined
+    return pasos.map(([texto, dicho]) => (marcha = decideGrado(texto, marcha, ajustes, leeJuicio(dicho) as Juicio).marcha))
+  }
+  const grados = (...pasos: [string, string][]) => sigue(...pasos).map(m => m.grado)
+
+  test('se entiende la respuesta, y lo que no lo es se descarta', () => {
+    expect(leeJuicio('muyDificil new')).toEqual({ grado: 'muyDificil', nuevo: true })
+    expect(leeJuicio(' Normal same.\n')).toEqual({ grado: 'normal', nuevo: false })
+    expect(leeJuicio('no lo sé')).toBeUndefined()
+  })
+
+  test('una comprobación básica nunca hereda el extra de lo anterior', () => {
+    expect(grados(['audita todo el proyecto', 'muyDificil new'], ['compruébalo en producción', 'normal same'], ['gracias', 'ligero same'])).toEqual(['muyDificil', 'normal', 'ligero'])
+  })
+
+  test('mencionar las nóminas o los pagos no sube el esfuerzo por sí solo', () => {
+    expect(grados(['pon «nóminas» en el menú', 'normal same'])).toEqual(['normal'])
+    expect(grados(['vale, lo de los pagos ya está', 'ligero same'])).toEqual(['normal'])
+  })
+
+  test('si algo falla una y otra vez, sube; si se arregla, baja', () => {
+    const falla: [string, string] = ['sigue sin funcionar', 'normal same']
+    expect(grados(falla, falla, falla, ['cambia el título', 'normal same'])).toEqual(['normal', 'dificil', 'muyDificil', 'normal'])
+    expect(grados(falla, ['otra cosa', 'normal new'], falla)).toEqual(['normal', 'normal', 'normal'])
+  })
+
+  test('el máximo solo sale si lo muy difícil ha seguido fallando, y con permiso', () => {
+    const marchas = sigue(['audita todo el proyecto a fondo, módulo a módulo', 'muyDificil new'], ['sigue sin funcionar', 'muyDificil same'])
+    const esfuerzos = (max: boolean) => marchas.map(m => esfuerzoPara(m, 'claude-sonnet-5-6', { ...ajustes, max }))
+    expect(esfuerzos(true)).toEqual(['xhigh', 'max'])
+    expect(esfuerzos(false)).toEqual(['xhigh', 'xhigh'])
+  })
+
+  test('Opus se consulta una vez por encargo, y otra si sigue fallando', () => {
+    const [primera] = sigue(['migra la base de datos', 'muyDificil new'])
+    expect(primera!.consulta).toBe('pendiente')
+    const hecha: Marcha = { ...primera!, consulta: 'hecha' }
+    const tras = (texto: string, dicho: string, previo: Marcha) => decideGrado(texto, previo, ajustes, leeJuicio(dicho)).marcha
+    expect(tras('sigue', 'muyDificil same', hecha).consulta).toBe('hecha')
+    expect(tras('migra también la otra', 'muyDificil new', hecha).consulta).toBe('pendiente')
+    expect(tras('sigue sin funcionar', 'dificil same', { ...hecha, fallos: 2 }).consulta).toBe('pendiente')
   })
 })

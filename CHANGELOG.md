@@ -2,6 +2,18 @@
 
 Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
+## 2.4.6 beta
+
+Tras analizar el gasto de conversaciones reales:
+
+- Cada mensaje vale lo que pide, no lo que costó el anterior. Comprobar algo después de una auditoría va en normal, y un «sí» vale lo que se acepta. Haiku lee también el final de la última respuesta.
+- Mencionar nóminas, pagos o producción ya no sube el esfuerzo; cambiar, borrar o calcular esos datos, sí.
+- Si algo sigue fallando, sube a la segunda y a la tercera, y baja al arreglarse. `max`, si lo permites, solo sale cuando sigue fallando en muy alto.
+- En lo muy difícil, si Claude no consulta a `arquitecto`, el primer cambio de un archivo se para una vez para recordárselo.
+- Nuevo `avisoPasos`: cada 12 pasos con el mismo mensaje, recuerda a Claude que pase lo que falta a un ayudante.
+- `arquitecto` y `builder` leen menos y tienen menos espacio, y se pide recortar las salidas largas.
+- La conversación se resume a los 250.000 tokens en vez de a los 200.000: resumir antes costaba más de lo que ahorraba.
+
 ## 2.4.5 beta
 
 - La dificultad la juzga Haiku leyendo tu mensaje y un resumen del proyecto (nombre, carpetas de primer nivel e inicio del README), no el número de mensajes ni su tamaño. Cada encargo hace una consulta pequeña que también gasta; se apaga con `/chicle funcion valorarConModelo off` y entonces deciden las palabras, como antes. «Seguridad» cuenta como señal.

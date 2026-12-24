@@ -9,10 +9,11 @@ import { ajustesActuales, cargaAjustes } from './sesion/ajustes'
 import { alDia, limita, nivelAyudante, registraAyudantes } from './sesion/arranque'
 import { chicle, COMANDO, registraComando } from './sesion/chicle'
 import { aplica, reescribe } from './sesion/comandos'
-import { decide, decision } from './sesion/decision'
+import { daPorConsultado, decide, decision, porConsultar } from './sesion/decision'
 import { avisoActual } from './sesion/limite'
 import { leeLinea } from './sesion/linea'
 import { eleccionActual, ensena, memoria, recuerda, vistoActual } from './sesion/memoria'
+import { avisoPasos } from './sesion/pasos'
 import { ajustado, sincroniza, toca, via } from './sesion/selector'
 import { banda } from './vista/banda'
 
@@ -81,6 +82,7 @@ export const register: Register = on => {
       return yield* next(igual(suyo, ahora) ? e : { ...e, model: suyo.modelo, effort: suyo.esfuerzo })
     }
 
+    memoria.paso = e.index + 1
     const usa = await toca($, ajustes, guardado, ahora, e.index === 0)
     await sincroniza($, ajustes, usa)
     const d = await decision($)
@@ -94,7 +96,8 @@ export const register: Register = on => {
     if (!r.usage) return r
     // El modelo que ha contestado, según el servidor.
     const { input_tokens, cache_read_input_tokens, cache_creation_input_tokens, model } = r.usage
-    const largo = input_tokens + cache_read_input_tokens + cache_creation_input_tokens > ajustes.resumenes.avisarDesde
+    memoria.contexto = input_tokens + cache_read_input_tokens + cache_creation_input_tokens
+    const largo = memoria.contexto > ajustes.resumenes.avisarDesde
     if (model !== memoria.enPantalla.modelo || largo !== !!memoria.enPantalla.largo) {
       const { largo: _, ...resto } = memoria.enPantalla
       await ensena($, { ...resto, modelo: model, ...(largo && { largo }) })
@@ -123,7 +126,22 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // En lo muy difícil, Opus delimita antes del primer cambio. Se para una sola vez: si Claude insiste, sigue adelante.
+  on('tool.call', { tool: ['Edit', 'Write', 'NotebookEdit'] }, async ($, e, next) => {
+    const agente = e.agentId === undefined ? await porConsultar($) : undefined
+    if (!agente) return next(e)
+    await daPorConsultado($)
+    return { deny: IDIOMAS[(await ajustesActuales($)).lengua].antesConsulta.replace('{agente}', agente) }
+  })
+
+  on('classic.PostToolBatch', async ($, e, next) => {
+    const r = await next(e)
+    const aviso = e.agent_id === undefined ? await avisoPasos($) : undefined
+    return aviso ? { ...r, additionalContext: [...(r.additionalContext ?? []), aviso] } : r
+  })
+
   on('agent.spawn', async ($, e, next) => {
+    if (e.subagentType.split(':').pop() === 'arquitecto') await daPorConsultado($)
     const { funciones, modelosCaros, conversacion } = paraMarcha(await ajustesActuales($), memoria.marcha)
     const baja =
       funciones.ayudantesDeSerie &&

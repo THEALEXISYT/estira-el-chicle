@@ -37,7 +37,7 @@ Un solo paso, en una conversación de Claude Code (2.1.275 o posterior):
 | Función | En pocas palabras |
 |:-:|---|
 | <img src="assets/icono-modelo.svg" width="40" alt=""><br>**Modelo según la tarea** | Las conversaciones con un modelo caro pasan a Sonnet. Haiku, si lo habías elegido, se respeta. |
-| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Esfuerzo a medida** | Cuatro niveles según cada mensaje: bajo, medio, alto y muy alto. `max` si tú lo pides, o en lo más difícil con `/chicle max on`. |
+| <img src="assets/icono-esfuerzo.svg" width="40" alt=""><br>**Esfuerzo a medida** | Cuatro niveles según cada mensaje: bajo, medio, alto y muy alto. `max` si tú lo pides, o si algo sigue fallando, con `/chicle max on`. |
 | <img src="assets/icono-linea.svg" width="40" alt=""><br>**Línea y botón** | Encima del cuadro de texto ves si está activado y qué modelo ha contestado de verdad. Un botón lo pausa. |
 | <img src="assets/icono-ayudantes.svg" width="40" alt=""><br>**Ayudantes** | `scout` busca, `builder` implementa y `arquitecto` decide lo difícil. |
 | <img src="assets/icono-resumen.svg" width="40" alt=""><br>**Resumen para seguir en otra** | En conversaciones largas, un botón guarda el estado y te da el texto para continuar. |
@@ -60,7 +60,7 @@ Un solo paso, en una conversación de Claude Code (2.1.275 o posterior):
 | Buscar en muchos archivos | Lo hace la conversación | Lo puede hacer `scout`, con Haiku |
 | Tema delicado | Depende de que te acuerdes | Sube el esfuerzo solo |
 | Un «gracias» | Con el esfuerzo que hubiera | Esfuerzo bajo |
-| Conversación muy larga | Sigue creciendo | Se resume a los 200.000 tokens y puedes saltar a otra |
+| Conversación muy larga | Sigue creciendo | Se resume a los 250.000 tokens y puedes saltar a otra |
 
 ## El comando /chicle
 

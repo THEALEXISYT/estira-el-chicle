@@ -8,28 +8,29 @@ Everything you can tune in EstiraElChicle. [Back to the front page](README.md).
 
 | Level | When | Haiku | Sonnet | Opus | Fable |
 |---|---|:-:|:-:|:-:|:-:|
-| Light | Greeting, thanks or a minimal question | `low` | `low` | `low` | `low` |
-| Normal | The usual, and whenever in doubt | `medium` | `medium` | `medium` | `medium` |
-| Hard | Something is not working, you ask for a thorough look, a technical task or a delicate subject | `high` | `high` | `high` | `high` |
-| Very hard | Two signals together, or still failing while already on hard | `xhigh` | `xhigh` | `xhigh` | `xhigh` |
+| Light | Chat, thanks, a comment or a short question | `low` | `low` | `low` | `low` |
+| Normal | A clear change, or checking, testing or looking at something; and whenever in doubt | `medium` | `medium` | `medium` | `medium` |
+| Hard | It needs real analysis, something fails for the second time, or delicate data is changed | `high` | `high` | `high` | `high` |
+| Very hard | A full audit, architecture or migration, or something fails for the third time | `xhigh` | `xhigh` | `xhigh` | `xhigh` |
 
-So that it does not jump around:
+**How it is graded.** Haiku reads your message, the end of the last reply and a summary of the project (name, top-level folders and the start of the README), and judges what that message asks for:
 
-- It goes up at once. It goes down one step only, after two calm messages in a row.
-- "Yes", "ok", "go on" or "do it" keep the level.
-- Delicate subjects (personal data, payments, payroll, migrations, production servers, deletions and passwords) keep the conversation on hard at least while you work on them: after 3 requests without mentioning them it lets go and drops again. "Yes", "go on" or "do it" do not count.
+- What counts is what you ask now, not what the previous task took: checking something after an audit goes on normal.
+- A "yes" or a "go on" is worth what you are agreeing to.
+- Mentioning payroll, payments or production does not raise it to hard. Changing, deleting or calculating that data does.
+- If something keeps failing, it goes up: hard the second time, very hard the third. Once fixed, it comes down.
 - Code blocks, log lines and long pasted text do not count.
 - A low effort that you had picked is kept, as is anything you change by hand or with `force`.
 
-**`max`** spends a lot and by default never appears on its own. To ask for it on one task, type `max effort` on its own line or followed by punctuation. With `/chicle max on` it appears by itself on the hardest tasks: three or more signals at once, a big task that is also hard, or something still failing when it was already at extra high. The ladder is then: medium, high, extra high and max.
+It is one small request per message, which also spends; greetings and thanks skip it. It will sometimes be wrong. With `/chicle feature valorarConModelo off`, or if Haiku does not answer, keywords decide: up at once, down slowly, and delicate subjects stay on hard while they last.
 
-**How it is graded.** Haiku reads your message and a summary of the project (name, top-level folders and the start of the README) and judges complexity. It is one small request per task. With `/chicle feature valorarConModelo off` only keywords decide.
+**`max`** spends a lot and by default never appears on its own. To ask for it on one task, type `max effort` on its own line or followed by punctuation. With `/chicle max on` it appears by itself only if something keeps failing when it was already at extra high (if keywords decide, also with three signals at once).
 
 **Ultracode.** If the task is very big (auditing or migrating a whole project, many things at once), a warning shows under the status line. It also reminds you that you can ask for `max effort`. The plugin turns neither on: if you want ultracode and your account has it, type `/effort ultracode`. It spends far more. Turn the warning off with `/chicle feature avisoUltracode off`.
 
-Detection is by words, simple and predictable: it will sometimes miss. Without per-message effort, changing level rewrites the cache, which is why it goes down slowly.
+**Opus scopes, Sonnet carries out.** On very hard tasks, the plugin asks for `arquitecto` (Opus) to decide the plan before anything changes. If Claude skips it, the first file change is stopped once with a reminder; if it insists, it goes ahead. The conversation stays on Sonnet. Asking Opus spends more; in `maximo` savings it is not asked.
 
-**Opus scopes, Sonnet carries out.** When a very hard or large task starts, the plugin asks for `arquitecto` (Opus) to decide the plan before anything changes. The conversation stays on Sonnet. Asking Opus spends more; in `maximo` savings it is not asked.
+**Many steps.** Every step rereads the whole conversation. Every 12 steps on the same message, the plugin reminds Claude that it can hand the rest to a helper, which starts almost empty. Turn it off with `/chicle feature avisoPasos off`.
 
 ## Automatic or locked
 
@@ -105,7 +106,7 @@ Valid effort values: `low`, `medium`, `high`, `xhigh` and `max`. The 2.0 keys `c
 }
 ```
 
-Features (`funciones`), all on by default: `cambiarModelo` (switch model), `ajustarEsfuerzo` (adjust effort), `cambiarSelector` (move the selector), `lineaEstado` (status line), `boton` (button), `botonResumen` (summary button), `avisoUltracode`, `valorarConModelo`, `avisoLimite` (limit warning), `limiteContexto` (auto-summary cap), `ayudantes` (helpers), `ayudantesDeSerie` (built-in agents use the conversation model when yours is expensive), `reglas` (rules).
+Features (`funciones`), all on by default: `cambiarModelo` (switch model), `ajustarEsfuerzo` (adjust effort), `cambiarSelector` (move the selector), `lineaEstado` (status line), `boton` (button), `botonResumen` (summary button), `avisoUltracode`, `valorarConModelo`, `avisoPasos` (many-steps reminder), `avisoLimite` (limit warning), `limiteContexto` (auto-summary cap), `ayudantes` (helpers), `ayudantesDeSerie` (built-in agents use the conversation model when yours is expensive), `reglas` (rules).
 
 | What | Where to look |
 |---|---|
