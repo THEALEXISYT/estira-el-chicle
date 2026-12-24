@@ -23,6 +23,8 @@ So that it does not jump around:
 
 **`max`** spends a lot and by default never appears on its own. To ask for it on one task, type `max effort` on its own line or followed by punctuation. With `/chicle max on` it appears by itself on the hardest tasks: three or more signals at once, a big task that is also hard, or something still failing when it was already at extra high. The ladder is then: medium, high, extra high and max.
 
+**How it is graded.** Haiku reads your message and a summary of the project (name, top-level folders and the start of the README) and judges complexity. It is one small request per task. With `/chicle feature valorarConModelo off` only keywords decide.
+
 **Ultracode.** If the task is very big (auditing or migrating a whole project, many things at once), a warning shows under the status line. It also reminds you that you can ask for `max effort`. The plugin turns neither on: if you want ultracode and your account has it, type `/effort ultracode`. It spends far more. Turn the warning off with `/chicle feature avisoUltracode off`.
 
 Detection is by words, simple and predictable: it will sometimes miss. Without per-message effort, changing level rewrites the cache, which is why it goes down slowly.
@@ -103,7 +105,7 @@ Valid effort values: `low`, `medium`, `high`, `xhigh` and `max`. The 2.0 keys `c
 }
 ```
 
-Features (`funciones`), all on by default: `cambiarModelo` (switch model), `ajustarEsfuerzo` (adjust effort), `cambiarSelector` (move the selector), `lineaEstado` (status line), `boton` (button), `botonResumen` (summary button), `avisoUltracode`, `avisoLimite` (limit warning), `limiteContexto` (auto-summary cap), `ayudantes` (helpers), `ayudantesDeSerie` (built-in agents use the conversation model when yours is expensive), `reglas` (rules).
+Features (`funciones`), all on by default: `cambiarModelo` (switch model), `ajustarEsfuerzo` (adjust effort), `cambiarSelector` (move the selector), `lineaEstado` (status line), `boton` (button), `botonResumen` (summary button), `avisoUltracode`, `valorarConModelo`, `avisoLimite` (limit warning), `limiteContexto` (auto-summary cap), `ayudantes` (helpers), `ayudantesDeSerie` (built-in agents use the conversation model when yours is expensive), `reglas` (rules).
 
 | What | Where to look |
 |---|---|

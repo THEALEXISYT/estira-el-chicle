@@ -377,3 +377,25 @@ test('la línea se minimiza, se quita y vuelve', async ($, on) => {
   await chicle($, 'line full')
   expect(await pinta()).toContain('Minimizar')
 })
+
+test('la complejidad la juzga Haiku mirando el proyecto, sin contar mensajes', async ($, on) => {
+  const s = sesion(on)
+  const preguntas: string[] = []
+  const respuestas = ['muyDificil', 'normal']
+  on('fs.list', () => ({ value: [{ name: 'servidores', kind: 'dir' }] as never }))
+  on('model.complete', (_, e) => {
+    preguntas.push(`${e.model} ${e.prompt}`)
+    return { value: { isAnswered: true, text: respuestas.shift() ?? '', usage: {} } } as never
+  })
+  await arranca($)
+  await escribe($, 'mírate esto')
+  await paso($)
+  await escribe($, 'cambia el color del título')
+  await paso($)
+  await escribe($, 'gracias')
+  expect(preguntas.length).toBe(2)
+  expect(preguntas[0]).toContain('haiku')
+  expect(preguntas[0]).toContain('servidores/')
+  expect(s.pasos.map(p => p.effort)).toEqual(['xhigh', 'medium'])
+  expect(s.contextos.length).toBe(1)
+})

@@ -34,7 +34,7 @@ const A_FONDO = une(
   '\\b(a fondo|en profundidad|exhaustiv[oa]s?|(piensa|analiza|revisa)(lo|la)? (muy )?bien)\\b',
   '\\b(thorough(ly)?|in[- ]depth|think (hard|carefully)|(review|analy[sz]e|check) (it |this )?carefully)\\b',
 )
-const TECNICA = /\b(arquitectura|architecture|refactor\w*|audit\w*|vulnerabilidad(es)?|vulnerabilit(y|ies)|optimi[sz]\w*|depura\w*|debug\w*|rendimiento|performance)\b/
+const TECNICA = /\b(arquitectura|architecture|refactor\w*|audit\w*|seguridad|security|vulnerabilidad(es)?|vulnerabilit(y|ies)|optimi[sz]\w*|depura\w*|debug\w*|rendimiento|performance)\b/
 
 // Un encargo grande: actuar sobre un proyecto entero, o muchos frentes a la vez.
 const TODO = une(

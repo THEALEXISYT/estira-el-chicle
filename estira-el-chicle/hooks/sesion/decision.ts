@@ -3,9 +3,11 @@ import type { EngineInterface } from 'claude-code'
 import type { Decision, Eleccion, Nivel } from '../../types'
 import { IDIOMAS } from '../idiomas'
 import { decideGrado, INICIAL } from '../logica/grado'
+import { leeMensaje } from '../logica/mensaje'
 import { paraMarcha } from '../logica/niveles'
 import { ajustesActuales } from './ajustes'
 import { eleccionActual, memoria, recuerda } from './memoria'
+import { valora } from './valora'
 
 /** Lo decidido o, antes del primer mensaje, lo que se decidirá. Solo se respeta lo que ha pedido la persona. */
 export async function decision($: EngineInterface): Promise<Decision> {
@@ -30,7 +32,11 @@ export async function guarda($: EngineInterface, antes: Eleccion | undefined, d:
  */
 export async function decide($: EngineInterface, texto: string | undefined): Promise<{ ultracode: boolean; nota?: string }> {
   const antes = await eleccionActual($)
-  const leido = texto === undefined ? undefined : decideGrado(texto, antes?.marcha, await ajustesActuales($))
+  const ajustes = await ajustesActuales($)
+  // Saludos y «sigue» no se consultan: no hay nada que valorar.
+  const consulta = texto !== undefined && ajustes.funciones.valorarConModelo && leeMensaje(texto, ajustes).tipo === 'tarea' && (await decision($)).modo === 'estirado'
+  const juicio = consulta ? await valora($, texto, antes?.marcha?.grado) : undefined
+  const leido = texto === undefined ? undefined : decideGrado(texto, antes?.marcha, ajustes, juicio)
   const marcha = leido?.marcha ?? antes?.marcha
   if (marcha) memoria.marcha = marcha
   const orden = leido?.lectura.orden
