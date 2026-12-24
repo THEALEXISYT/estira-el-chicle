@@ -28,6 +28,7 @@ const CONTINUAR = [
 ].join('\n')
 
 export const es = {
+  notaArquitecto: 'Nota de EstiraElChicle: este encargo es de los muy difíciles. Antes de cambiar nada, pide al agente {agente} (Opus) que lo delimite y decida el plan, y ejecútalo después tú o con builder. Si ya está decidido o resulta ser corto, sigue sin él.',
   ordenes: { forzar: 'forzar', ahorrar: 'ahorrar', maximo: 'esfuerzo máximo' },
   textos: {
     activado: 'Ahorro activado',

@@ -1,7 +1,7 @@
 {
   "name": "estira-el-chicle",
   "displayName": "EstiraElChicle for Claude",
-  "version": "2.4.3",
+  "version": "2.4.4",
   "description": "Stretch your Claude Code usage limits: picks the model and effort for each task to save tokens. English & Español.",
   "types": "./types/index.d.ts",
   "author": {

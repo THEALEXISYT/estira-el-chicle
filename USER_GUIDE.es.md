@@ -27,6 +27,8 @@ Para que no vaya saltando:
 
 La detección es por palabras, sencilla y previsible: alguna vez no acertará. Sin el nivel de esfuerzo fijado por mensaje, cambiar de nivel obliga a reescribir la caché, y por eso se baja despacio.
 
+**Opus delimita, Sonnet ejecuta.** Al empezar un encargo muy difícil o grande, el plugin pide que `arquitecto` (Opus) decida el plan antes de tocar nada. La conversación sigue en Sonnet. Consultar a Opus gasta más; en ahorro `maximo` no se pide.
+
 ## Automático o fijo
 
 De serie va en **automático**: el esfuerzo sale de la tabla de arriba según lo que pidas. Si lo prefieres, fija el de cada modelo y combínalos como quieras:

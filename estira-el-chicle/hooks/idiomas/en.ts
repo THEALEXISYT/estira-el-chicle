@@ -29,6 +29,7 @@ const CONTINUAR = [
 ].join('\n')
 
 export const en: Mensajes = {
+  notaArquitecto: 'EstiraElChicle note: this is one of the very hard tasks. Before changing anything, ask the {agente} agent (Opus) to scope it and decide the plan, then carry it out yourself or with builder. If it is already decided or turns out to be short, go on without it.',
   ordenes: { forzar: 'force', ahorrar: 'save', maximo: 'max effort' },
   textos: {
     activado: 'Savings on',
