@@ -2,6 +2,10 @@
 
 Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
+## 2.4.5 beta
+
+- La dificultad la juzga Haiku leyendo tu mensaje y un resumen del proyecto (nombre, carpetas de primer nivel e inicio del README), no el número de mensajes ni su tamaño. Cada encargo hace una consulta pequeña que también gasta; se apaga con `/chicle funcion valorarConModelo off` y entonces deciden las palabras, como antes. «Seguridad» cuenta como señal.
+
 ## 2.4.4 beta
 
 - En los encargos muy difíciles o grandes, el plugin pide a la conversación que consulte primero a `arquitecto` (Opus) para delimitar y decidir, y después ejecuta con Sonnet. La nota va con tu mensaje, no la ves y solo sale al empezar el tramo difícil. Es una petición al modelo, no una obligación, y gasta más que no consultarlo.

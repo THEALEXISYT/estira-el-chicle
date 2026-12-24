@@ -37,8 +37,11 @@ function pedido(l: Lectura, previo: Marcha | undefined, delicado: boolean): Grad
 /** Muchas señales a la vez, un encargo grande y además difícil, o sigue fallando cuando ya iba en lo muy difícil. */
 const alTope = (l: Lectura, previo: Marcha | undefined) => l.senales >= 3 || (l.grande && l.senales >= 2) || (l.falla && previo?.grado === 'muyDificil')
 
-/** La marcha tras un mensaje. `previo` es `undefined` en el primero. */
-export function avanza(l: Lectura, previo: Marcha | undefined): Marcha {
+/**
+ * La marcha tras un mensaje. `previo` es `undefined` en el primero.
+ * Con `juicio` (la dificultad valorada por un modelo) se aplica en el acto, sin contar mensajes.
+ */
+export function avanza(l: Lectura, previo: Marcha | undefined, juicio?: Grado): Marcha {
   // Lo delicado pone un suelo mientras se trabaja en ello: se suelta tras varios encargos sin mencionarlo.
   const sinMencion = l.delicado || !previo?.delicado ? 0 : (previo.sinMencion ?? 0) + 1
   const delicado = l.delicado || (!!previo?.delicado && sinMencion < DELICADO_DURA)
@@ -47,6 +50,12 @@ export function avanza(l: Lectura, previo: Marcha | undefined): Marcha {
 
   // «Sí», «sigue», «hazlo»: el mismo encargo.
   if (l.tipo === 'continua' && !l.maximo) return previo ? { ...previo } : { ...INICIAL, ...marcas }
+
+  if (juicio) {
+    const minimo: Grado = l.delicado ? 'dificil' : 'ligero'
+    const grado = l.falla && previo && posicion(previo.grado) >= posicion('dificil') ? 'muyDificil' : posicion(juicio) < posicion(minimo) ? minimo : juicio
+    return { grado, calma: 0, ...marcas }
+  }
 
   const meta = suelo(pedido(l, previo, delicado))
   if (!previo) return { grado: meta, calma: 0, ...marcas }
@@ -73,11 +82,12 @@ export function esfuerzoPara(marcha: Marcha, modelo: string, ajustes: Ajustes): 
 
 /** Lee un mensaje y devuelve la marcha nueva; `avisaUltracode` solo la primera vez de cada encargo grande.
  * `pideArquitecto`, al empezar un encargo muy difícil o grande, y otra vez si llega al tope. */
-export function decideGrado(texto: string, previo: Marcha | undefined, ajustes: Ajustes) {
+export function decideGrado(texto: string, previo: Marcha | undefined, ajustes: Ajustes, juicio?: Grado) {
   const lectura = leeMensaje(texto, ajustes)
-  const marcha = avanza(lectura, previo)
+  const marcha = avanza(lectura, previo, juicio)
   const avisaUltracode = ajustes.funciones.avisoUltracode && !!marcha.grande && !previo?.grande && !/\bultracode\b/i.test(texto)
-  const duro = (m: Marcha) => m.grado === 'muyDificil' || !!m.grande
+  // El tamaño solo cuenta cuando no hay quien valore la complejidad.
+  const duro = (m: Marcha) => m.grado === 'muyDificil' || (!juicio && !!m.grande)
   const pideArquitecto = lectura.tipo === 'tarea' && duro(marcha) && (!previo || !duro(previo) || (!!marcha.tope && !previo.tope))
   return { lectura, marcha, avisaUltracode, pideArquitecto }
 }

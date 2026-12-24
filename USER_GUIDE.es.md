@@ -23,6 +23,8 @@ Para que no vaya saltando:
 
 **`max`** gasta mucho y de serie no sale solo. Para pedirlo en un encargo, escribe `esfuerzo máximo` en una línea aparte o seguido de puntuación. Con `/chicle max on` sale solo en lo más difícil: tres o más señales a la vez, un encargo grande que además es difícil, o algo que sigue fallando cuando ya iba en muy alto. Así la escala queda: medio, alto, muy alto y máximo.
 
+**Cómo se valora.** Haiku lee tu mensaje y un resumen del proyecto (nombre, carpetas de primer nivel e inicio del README) y juzga la complejidad. Es una consulta pequeña por encargo. Con `/chicle funcion valorarConModelo off` deciden solo las palabras.
+
 **Ultracode.** Si el encargo es muy grande (auditar o migrar un proyecto entero, muchas cosas a la vez), sale un aviso bajo la línea. También recuerda que puedes pedir `esfuerzo máximo`. El plugin no activa ninguno de los dos: si quieres ultracode y tu cuenta lo tiene, escribe `/effort ultracode`. Gasta mucho más. El aviso se apaga con `/chicle funcion avisoUltracode off`.
 
 La detección es por palabras, sencilla y previsible: alguna vez no acertará. Sin el nivel de esfuerzo fijado por mensaje, cambiar de nivel obliga a reescribir la caché, y por eso se baja despacio.

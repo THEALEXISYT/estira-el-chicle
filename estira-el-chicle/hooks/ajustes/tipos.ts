@@ -57,6 +57,8 @@ export type Funciones = {
   ayudantesDeSerie: boolean
   avisoLimite: boolean
   reglas: boolean
+  /** Que Haiku juzgue la dificultad mirando el proyecto, en vez de solo las palabras. */
+  valorarConModelo: boolean
 }
 
 export type Textos = {
