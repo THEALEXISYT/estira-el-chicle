@@ -10,6 +10,8 @@ export type Marcha = {
   /** Mensajes tranquilos seguidos. */
   calma: number
   delicado?: true
+  /** Encargos seguidos sin volver a mencionar lo delicado. */
+  sinMencion?: number
   maximo?: true
   grande?: true
 }
@@ -17,6 +19,8 @@ export type Marcha = {
 export const INICIAL: Marcha = { grado: 'normal', calma: 0 }
 /** Mensajes tranquilos seguidos para bajar un escalón. */
 const CALMA_PARA_BAJAR = 2
+/** Encargos seguidos sin mencionar lo delicado para soltarlo. */
+const DELICADO_DURA = 3
 
 const posicion = (g: Grado) => GRADOS.indexOf(g)
 
@@ -30,10 +34,11 @@ function pedido(l: Lectura, previo: Marcha | undefined, delicado: boolean): Grad
 
 /** La marcha tras un mensaje. `previo` es `undefined` en el primero. */
 export function avanza(l: Lectura, previo: Marcha | undefined): Marcha {
-  // Lo delicado vale para el resto de la conversación y pone un suelo.
-  const delicado = previo?.delicado || l.delicado
+  // Lo delicado pone un suelo mientras se trabaja en ello: se suelta tras varios encargos sin mencionarlo.
+  const sinMencion = l.delicado || !previo?.delicado ? 0 : (previo.sinMencion ?? 0) + 1
+  const delicado = l.delicado || (!!previo?.delicado && sinMencion < DELICADO_DURA)
   const suelo = (g: Grado): Grado => (delicado && posicion(g) < posicion('dificil') ? 'dificil' : g)
-  const marcas = { ...(delicado && { delicado: true as const }), ...(l.maximo && { maximo: true as const }), ...(l.grande && { grande: true as const }) }
+  const marcas = { ...(delicado && { delicado: true as const }), ...(delicado && sinMencion && { sinMencion }), ...(l.maximo && { maximo: true as const }), ...(l.grande && { grande: true as const }) }
 
   // «Sí», «sigue», «hazlo»: el mismo encargo.
   if (l.tipo === 'continua' && !l.maximo) return previo ? { ...previo } : { ...INICIAL, ...marcas }

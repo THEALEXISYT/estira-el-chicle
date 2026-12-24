@@ -17,7 +17,7 @@ Para que no vaya saltando:
 
 - Sube en el acto. Baja un solo escalón y tras dos mensajes tranquilos seguidos.
 - «Sí», «vale», «sigue» o «hazlo» mantienen el nivel.
-- Lo delicado (datos personales, pagos, nóminas, migraciones, servidores de producción, borrados y contraseñas) deja la conversación en difícil como mínimo.
+- Los temas delicados (datos personales, pagos, nóminas, migraciones, servidores de producción, borrados y contraseñas) dejan la conversación en difícil como mínimo mientras se trabaja en ello: tras 3 encargos sin mencionarlo se suelta y vuelve a bajar. «Sí», «sigue» o «hazlo» no cuentan.
 - No cuenta lo que va en bloques de código, las líneas de un registro ni los textos largos pegados.
 - El esfuerzo que tú habías elegido en bajo se respeta, igual que lo que cambies a mano o con `forzar`.
 
