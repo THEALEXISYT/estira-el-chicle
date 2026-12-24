@@ -2,6 +2,10 @@
 
 Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
+## 2.4.3 beta
+
+- Con `/chicle max on`, `max` se reserva para lo más difícil; lo muy difícil se queda en muy alto. Antes, con `max` permitido, el nivel muy alto no salía nunca.
+
 ## 2.4.2 beta
 
 Corregido: con una sola mención a algo delicado, el esfuerzo se quedaba en alto toda la conversación. Ahora se suelta tras 3 encargos sin mencionarlo.

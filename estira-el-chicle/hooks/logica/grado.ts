@@ -13,6 +13,8 @@ export type Marcha = {
   /** Encargos seguidos sin volver a mencionar lo delicado. */
   sinMencion?: number
   maximo?: true
+  /** Lo más difícil: con «max» permitido, este encargo va al máximo. */
+  tope?: true
   grande?: true
 }
 
@@ -32,13 +34,16 @@ function pedido(l: Lectura, previo: Marcha | undefined, delicado: boolean): Grad
   return l.senales === 1 ? 'dificil' : 'normal'
 }
 
+/** Muchas señales a la vez, un encargo grande y además difícil, o sigue fallando cuando ya iba en lo muy difícil. */
+const alTope = (l: Lectura, previo: Marcha | undefined) => l.senales >= 3 || (l.grande && l.senales >= 2) || (l.falla && previo?.grado === 'muyDificil')
+
 /** La marcha tras un mensaje. `previo` es `undefined` en el primero. */
 export function avanza(l: Lectura, previo: Marcha | undefined): Marcha {
   // Lo delicado pone un suelo mientras se trabaja en ello: se suelta tras varios encargos sin mencionarlo.
   const sinMencion = l.delicado || !previo?.delicado ? 0 : (previo.sinMencion ?? 0) + 1
   const delicado = l.delicado || (!!previo?.delicado && sinMencion < DELICADO_DURA)
   const suelo = (g: Grado): Grado => (delicado && posicion(g) < posicion('dificil') ? 'dificil' : g)
-  const marcas = { ...(delicado && { delicado: true as const }), ...(delicado && sinMencion && { sinMencion }), ...(l.maximo && { maximo: true as const }), ...(l.grande && { grande: true as const }) }
+  const marcas = { ...(delicado && { delicado: true as const }), ...(delicado && sinMencion && { sinMencion }), ...(l.maximo && { maximo: true as const }), ...(alTope(l, previo) && { tope: true as const }), ...(l.grande && { grande: true as const }) }
 
   // «Sí», «sigue», «hazlo»: el mismo encargo.
   if (l.tipo === 'continua' && !l.maximo) return previo ? { ...previo } : { ...INICIAL, ...marcas }
@@ -60,7 +65,7 @@ export function avanza(l: Lectura, previo: Marcha | undefined): Marcha {
 export function esfuerzoPara(marcha: Marcha, modelo: string, ajustes: Ajustes): NivelEsfuerzo {
   if (marcha.maximo) return 'max'
   const fijo = fijoDe(ajustes, modelo)
-  const auto = ajustes.max && marcha.grado === 'muyDificil' ? 'max' : esfuerzoDe(ajustes, modelo)[marcha.grado]
+  const auto = ajustes.max && marcha.tope ? 'max' : esfuerzoDe(ajustes, modelo)[marcha.grado]
   const rebaja = fijo !== undefined && marcha.delicado && ESFUERZOS.indexOf(fijo) < ESFUERZOS.indexOf(auto)
   const elegido = fijo === undefined || rebaja ? auto : fijo
   return elegido === 'max' && !ajustes.max ? 'xhigh' : elegido

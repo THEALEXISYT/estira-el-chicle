@@ -21,7 +21,7 @@ So that it does not jump around:
 - Code blocks, log lines and long pasted text do not count.
 - A low effort that you had picked is kept, as is anything you change by hand or with `force`.
 
-**`max`** spends a lot and never appears on its own. To ask for it on one task, type `max effort` on its own line or followed by punctuation. To use it for everything very hard, `/chicle max on`.
+**`max`** spends a lot and by default never appears on its own. To ask for it on one task, type `max effort` on its own line or followed by punctuation. With `/chicle max on` it appears by itself on the hardest tasks: three or more signals at once, a big task that is also hard, or something still failing when it was already at extra high. The ladder is then: medium, high, extra high and max.
 
 **Ultracode.** If the task is very big (auditing or migrating a whole project, many things at once), a warning shows under the status line. It also reminds you that you can ask for `max effort`. The plugin turns neither on: if you want ultracode and your account has it, type `/effort ultracode`. It spends far more. Turn the warning off with `/chicle feature avisoUltracode off`.
 
