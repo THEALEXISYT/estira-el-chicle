@@ -12,7 +12,7 @@ const BANDA = {
 } as const
 
 function sesion(on: On, { archivo, entorno = {}, superficie }: Opciones = {}) {
-  const visto = { ayudantes: [] as { name: string; model?: string }[], avisos: [] as string[], pasos: [] as { model: string; effort?: unknown }[], enviados: [] as string[], escrito: [] as string[], comandos: [] as string[], lanzados: [] as (string | undefined)[] }
+  const visto = { ayudantes: [] as { name: string; model?: string }[], avisos: [] as string[], pasos: [] as { model: string; effort?: unknown }[], contextos: [] as string[], enviados: [] as string[], escrito: [] as string[], comandos: [] as string[], lanzados: [] as (string | undefined)[] }
   const reloj = mock.clock(on)
   const variables: Record<string, string> = { HOME: '/casa', ...entorno }
   on('env.get', (_, e) => ({ value: variables[e.name] }))
@@ -50,6 +50,7 @@ function sesion(on: On, { archivo, entorno = {}, superficie }: Opciones = {}) {
   on('ui.log', () => ({ value: undefined }))
   on('prompt.submit', (_, e) => {
     visto.enviados.push(e.text)
+    visto.contextos.push(...(e.context ?? []))
     return { text: e.text }
   })
   on('turn.step', async function* (_, e) {
@@ -70,6 +71,19 @@ async function paso($: Engine) {
 }
 
 const arranca = ($: Engine) => $.session.start({ cwd: '/p', surface: 'terminal', isInteractive: true })
+
+test('en lo muy difícil se pide a Opus que delimite, una vez por encargo', async ($, on) => {
+  const s = sesion(on)
+  await arranca($)
+  await escribe($, 'change the title')
+  expect(s.contextos).toEqual([])
+  await escribe($, 'audit the whole project')
+  await escribe($, 'go on')
+  await escribe($, 'refactor the login too')
+  expect(s.contextos).toHaveLength(1)
+  expect(s.contextos[0]).toContain('estira-el-chicle:arquitecto')
+  expect(s.enviados.join(' ')).not.toContain('arquitecto')
+})
 
 test('arranca creando los ayudantes, sin avisos', async ($, on) => {
   const s = sesion(on)

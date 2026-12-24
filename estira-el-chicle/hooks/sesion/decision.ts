@@ -1,7 +1,9 @@
 // Si la conversación va ajustada o con lo elegido por la persona.
 import type { EngineInterface } from 'claude-code'
 import type { Decision, Eleccion, Nivel } from '../../types'
-import { decideGrado } from '../logica/grado'
+import { IDIOMAS } from '../idiomas'
+import { decideGrado, INICIAL } from '../logica/grado'
+import { paraMarcha } from '../logica/niveles'
 import { ajustesActuales } from './ajustes'
 import { eleccionActual, memoria, recuerda } from './memoria'
 
@@ -24,9 +26,9 @@ export async function guarda($: EngineInterface, antes: Eleccion | undefined, d:
 
 /**
  * Decide con cada mensaje. Sin texto (avisos de agentes o de otras sesiones), todo sigue como estaba.
- * Devuelve si hay que avisar de que el encargo pediría ultracode.
+ * Devuelve si hay que avisar de que el encargo pediría ultracode y, si toca que Opus lo delimite, la nota para el modelo.
  */
-export async function decide($: EngineInterface, texto: string | undefined): Promise<boolean> {
+export async function decide($: EngineInterface, texto: string | undefined): Promise<{ ultracode: boolean; nota?: string }> {
   const antes = await eleccionActual($)
   const leido = texto === undefined ? undefined : decideGrado(texto, antes?.marcha, await ajustesActuales($))
   const marcha = leido?.marcha ?? antes?.marcha
@@ -34,5 +36,9 @@ export async function decide($: EngineInterface, texto: string | undefined): Pro
   const orden = leido?.lectura.orden
   const d: Decision = orden === 'forzar' ? { modo: 'elegido', motivo: 'forzado' } : orden === 'ahorrar' ? { modo: 'estirado' } : await decision($)
   if (!antes || antes.modo !== d.modo || antes.motivo !== d.motivo || JSON.stringify(antes.marcha) !== JSON.stringify(marcha)) await guarda($, antes, d, marcha)
-  return !!leido?.avisaUltracode
+  const { funciones, ayudantes, lengua } = paraMarcha(await ajustesActuales($), marcha ?? INICIAL)
+  const opus = ayudantes.arquitecto
+  const conOpus = d.modo === 'estirado' && funciones.ayudantes && opus?.modelo === 'opus'
+  const nota = leido?.pideArquitecto && conOpus ? IDIOMAS[lengua].notaArquitecto.replace('{agente}', `${$.plugin.name}:arquitecto`) : undefined
+  return { ultracode: !!leido?.avisaUltracode, ...(nota && { nota }) }
 }

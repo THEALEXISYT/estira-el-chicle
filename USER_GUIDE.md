@@ -27,6 +27,8 @@ So that it does not jump around:
 
 Detection is by words, simple and predictable: it will sometimes miss. Without per-message effort, changing level rewrites the cache, which is why it goes down slowly.
 
+**Opus scopes, Sonnet carries out.** When a very hard or large task starts, the plugin asks for `arquitecto` (Opus) to decide the plan before anything changes. The conversation stays on Sonnet. Asking Opus spends more; in `maximo` savings it is not asked.
+
 ## Automatic or locked
 
 Out of the box it is **automatic**: effort comes from the table above, based on what you ask. If you prefer, lock the effort of each model and combine them as you like:

@@ -55,11 +55,11 @@ export const register: Register = on => {
     if (e.isMeta) return next(e)
     await alDia($, await ajustesActuales($))
     const suyo = DE_LA_PERSONA.includes(e.origin.kind)
-    const ultracode = await decide($, suyo ? e.text : undefined)
+    const { ultracode, nota } = await decide($, suyo ? e.text : undefined)
     const { modelo, esfuerzo, original, largo, agentes } = memoria.enPantalla
     const d = await decision($)
     await ensena($, { ...d, ...(modelo && { modelo, esfuerzo }), ...(d.modo === 'estirado' && original && { original }), ...(largo && { largo }), ...(!suyo && agentes && { agentes }), ...((ultracode || (!suyo && memoria.enPantalla.ultracode)) && { ultracode: true }) })
-    return next(e)
+    return next(nota ? { ...e, context: [...(e.context ?? []), nota] } : e)
   })
 
   on('turn.step', async function* ($, e, next) {

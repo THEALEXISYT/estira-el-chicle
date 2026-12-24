@@ -71,10 +71,13 @@ export function esfuerzoPara(marcha: Marcha, modelo: string, ajustes: Ajustes): 
   return elegido === 'max' && !ajustes.max ? 'xhigh' : elegido
 }
 
-/** Lee un mensaje y devuelve la marcha nueva; `avisaUltracode` solo la primera vez de cada encargo grande. */
+/** Lee un mensaje y devuelve la marcha nueva; `avisaUltracode` solo la primera vez de cada encargo grande.
+ * `pideArquitecto`, al empezar un encargo muy difícil o grande, y otra vez si llega al tope. */
 export function decideGrado(texto: string, previo: Marcha | undefined, ajustes: Ajustes) {
   const lectura = leeMensaje(texto, ajustes)
   const marcha = avanza(lectura, previo)
   const avisaUltracode = ajustes.funciones.avisoUltracode && !!marcha.grande && !previo?.grande && !/\bultracode\b/i.test(texto)
-  return { lectura, marcha, avisaUltracode }
+  const duro = (m: Marcha) => m.grado === 'muyDificil' || !!m.grande
+  const pideArquitecto = lectura.tipo === 'tarea' && duro(marcha) && (!previo || !duro(previo) || (!!marcha.tope && !previo.tope))
+  return { lectura, marcha, avisaUltracode, pideArquitecto }
 }
