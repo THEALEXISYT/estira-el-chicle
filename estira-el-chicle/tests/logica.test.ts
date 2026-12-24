@@ -218,8 +218,12 @@ describe('grado de cada mensaje', () => {
     expect(conversa(['no funciona', 'gracias', 'sigue fallando', 'gracias', 'revísalo a fondo', 'ok'])).toEqual(['dificil', 'dificil', 'muyDificil', 'muyDificil', 'dificil', 'dificil'])
     expect(conversa(['cambia a', 'hola', 'cambia b', 'hola', 'cambia c'])).toEqual(['normal', 'normal', 'normal', 'normal', 'normal'])
   })
-  test('lo delicado deja un suelo en toda la conversación', () => {
-    expect(conversa(['los pagos', 'gracias', 'gracias', 'hola', 'adiós'])).toEqual(['dificil', 'dificil', 'dificil', 'dificil', 'dificil'])
+  test('lo delicado deja un suelo mientras se trabaja en ello', () => {
+    expect(conversa(['los pagos', 'gracias', 'sigue', 'gracias'])).toEqual(['dificil', 'dificil', 'dificil', 'dificil'])
+  })
+  test('y se suelta tras tres encargos sin mencionarlo', () => {
+    expect(conversa(['los pagos', 'cambia el título', 'cambia el color', 'cambia el pie', 'cambia el logo'])).toEqual(['dificil', 'dificil', 'dificil', 'dificil', 'normal'])
+    expect(conversa(['los pagos', 'cambia el título', 'cambia el color', 'revisa los pagos', 'cambia el pie', 'cambia el logo'])).toEqual(Array(6).fill('dificil'))
   })
   test('las continuaciones mantienen el grado en los dos idiomas', () => {
     expect(conversa(['audit the whole codebase', 'yes', 'go on', 'dale', 'sigue', 'hazlo', 'ok do it'])).toEqual(Array(7).fill('muyDificil'))

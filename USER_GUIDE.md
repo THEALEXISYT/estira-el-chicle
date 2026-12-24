@@ -17,7 +17,7 @@ So that it does not jump around:
 
 - It goes up at once. It goes down one step only, after two calm messages in a row.
 - "Yes", "ok", "go on" or "do it" keep the level.
-- Delicate subjects (personal data, payments, payroll, migrations, production servers, deletions and passwords) keep the conversation on hard at least.
+- Delicate subjects (personal data, payments, payroll, migrations, production servers, deletions and passwords) keep the conversation on hard at least while you work on them: after 3 requests without mentioning them it lets go and drops again. "Yes", "go on" or "do it" do not count.
 - Code blocks, log lines and long pasted text do not count.
 - A low effort that you had picked is kept, as is anything you change by hand or with `force`.
 

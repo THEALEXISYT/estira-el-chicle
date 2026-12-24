@@ -2,6 +2,10 @@
 
 Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
+## 2.4.2 beta
+
+Corregido: con una sola mención a algo delicado, el esfuerzo se quedaba en alto toda la conversación. Ahora se suelta tras 3 encargos sin mencionarlo.
+
 ## 2.4.1 beta
 
 La línea tiene botones para minimizarla o quitarla (`/chicle linea entera` la devuelve). Si te sale repetida, desactiva el plugin antiguo `ahorro`.
