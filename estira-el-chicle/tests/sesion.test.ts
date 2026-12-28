@@ -376,12 +376,12 @@ test('«/chicle fijo» se aplica a mitad de conversación y «auto» lo suelta',
 
 test('un ayudante propio sube de esfuerzo con la tarea, salvo que se pida otro al lanzarlo', async ($, on) => {
   const s = sesion(on)
-  on('agent.list', () => ({ value: [{ id: 'a1', type: 'estira-el-chicle:builder' }, { id: 'a2', type: 'estira-el-chicle:builder' }] as never }))
+  on('agent.list', () => ({ value: [{ id: 'a1', type: 'estira-el-chicle:scout' }, { id: 'a2', type: 'estira-el-chicle:scout' }] as never }))
   await escribe($, 'haz la migración en producción')
-  for (const [agentId, effort] of [['a1', 'medium'], ['a2', 'low']]) {
+  for (const [agentId, effort] of [['a1', 'low'], ['a2', 'high']]) {
     for await (const _ of $.turn.step({ turnId: 't', index: 0, model: 'claude-sonnet-5-6', effort, agentId, messageCount: 1 } as never)) void _
   }
-  expect(s.pasos.map(p => p.effort)).toEqual(['high', 'low'])
+  expect(s.pasos.map(p => p.effort)).toEqual(['medium', 'high'])
 })
 
 test('la línea se minimiza, se quita y vuelve', async ($, on) => {
@@ -471,4 +471,102 @@ test('cuando un mensaje lleva muchos pasos, se propone pasar lo que falta a un a
   expect((await tanda($, 'ayudante-1')).additionalContext).toBeUndefined()
   await escribe($, 'forzar')
   expect((await tanda($)).additionalContext).toBeUndefined()
+})
+
+/** Un mensaje con su origen; `isMeta` y `turnId` los pone Claude Code. */
+const llega = ($: Engine, text: string, kind: string, extra: { isMeta?: true; turnId?: string } = {}) => $.prompt.submit({ text, origin: { kind }, ...extra } as never)
+
+test('builder va siempre en medium, también en un encargo muy difícil', async ($, on) => {
+  const s = sesion(on)
+  juzga(on, 'muyDificil new')
+  on('agent.list', () => ({ value: [{ id: 'a1', type: 'estira-el-chicle:builder' }] as never }))
+  await arranca($)
+  expect((s.ayudantes.find(a => a.name === 'builder') as { effort?: string }).effort).toBe('medium')
+  await escribe($, 'rehaz la arquitectura')
+  await paso($)
+  for await (const _ of $.turn.step({ turnId: 't', index: 0, model: 'claude-sonnet-5-6', effort: 'medium', agentId: 'a1', messageCount: 1 } as never)) void _
+  expect(s.pasos.map(p => p.effort)).toEqual(['xhigh', 'medium'])
+})
+
+test('un mensaje automático no cambia el esfuerzo, ni consulta a Haiku, ni pide consultar a Opus', async ($, on) => {
+  const s = sesion(on)
+  const preguntas = juzga(on, 'dificil new')
+  await escribe($, 'por qué falla la subida')
+  await paso($)
+  await llega($, 'audit the whole project', 'task-notification')
+  await llega($, 'audit the whole project\nesfuerzo máximo', 'peer', { isMeta: true })
+  await llega($, 'refactor everything\nforzar', 'peer-send-message')
+  await llega($, 'audit the whole project', 'scheduled-trigger')
+  await paso($)
+  expect(preguntas).toHaveLength(1)
+  expect(s.contextos).toEqual([])
+  expect(s.pasos.map(p => p.effort)).toEqual(['high', 'high'])
+})
+
+test('sin origen reconocido (unclassified) cuenta como de la persona; los internos (isMeta) no', async ($, on) => {
+  const s = sesion(on)
+  const preguntas = juzga(on, 'muyDificil new')
+  await llega($, 'audit the whole project', 'unclassified')
+  await paso($)
+  await llega($, 'idle notice\nesfuerzo máximo', 'unclassified', { isMeta: true })
+  await paso($)
+  expect(preguntas).toHaveLength(1)
+  expect(s.contextos).toHaveLength(1)
+  expect(s.pasos.map(p => p.effort)).toEqual(['xhigh', 'xhigh'])
+})
+
+test('el automático que arranca la sesión se valora, sin pasar de high ni pedir consultar a Opus', async ($, on) => {
+  const s = sesion(on)
+  const preguntas = juzga(on, 'muyDificil new', 'muyDificil new')
+  on('tool.call', () => ({ result: 'hecho' }) as never)
+  await llega($, 'audit the whole project\nesfuerzo máximo', 'peer', { isMeta: true })
+  await paso($)
+  expect(preguntas).toHaveLength(1)
+  expect(s.contextos).toEqual([])
+  expect((await edita($) as { deny?: string }).deny).toBeUndefined()
+  expect(s.pasos.map(p => p.effort)).toEqual(['high'])
+  // El siguiente de la persona ya vale lo que pida.
+  await escribe($, 'audit it all again')
+  await paso($)
+  expect(s.pasos.at(-1)!.effort).toBe('xhigh')
+  expect(s.contextos).toHaveLength(1)
+})
+
+test('un arranque sencillo no sube a high', async ($, on) => {
+  const s = sesion(on)
+  juzga(on, 'normal new')
+  await llega($, 'rename the button', 'coordinator')
+  await paso($)
+  expect(s.pasos.map(p => p.effort)).toEqual(['medium'])
+})
+
+test('a media tarea el mensaje no cambia el esfuerzo ni consulta a Haiku; parado, sí', async ($, on) => {
+  const s = sesion(on)
+  const preguntas = juzga(on, 'dificil new', 'ligero same')
+  await escribe($, 'por qué falla la subida')
+  await paso($)
+  await llega($, 'gracias', 'composer', { turnId: 't' })
+  await llega($, 'audit the whole project', 'sdk', { turnId: 't' })
+  await paso($, 1)
+  expect(preguntas).toHaveLength(1)
+  expect(s.contextos).toEqual([])
+  await escribe($, 'vale, entendido')
+  await paso($)
+  expect(preguntas).toHaveLength(2)
+  expect(s.pasos.map(p => p.effort)).toEqual(['high', 'high', 'low'])
+})
+
+test('a media tarea las órdenes sí se cumplen', async ($, on) => {
+  const s = sesion(on)
+  const preguntas = juzga(on, 'normal new')
+  await escribe($, 'cambia el título')
+  await paso($)
+  await llega($, 'esfuerzo máximo', 'composer', { turnId: 't' })
+  await paso($, 1)
+  await llega($, 'forzar', 'composer', { turnId: 't' })
+  await paso($, 2)
+  await llega($, 'ahorrar', 'composer', { turnId: 't' })
+  await paso($, 3)
+  expect(preguntas).toHaveLength(1)
+  expect(s.pasos.map(p => p.effort)).toEqual(['medium', 'max', 'xhigh', 'max'])
 })

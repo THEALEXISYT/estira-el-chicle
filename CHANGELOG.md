@@ -2,6 +2,13 @@
 
 Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
+## 2.4.7 beta
+
+- `builder` va siempre en medio; antes seguía a la tarea y podía acabar en muy alto.
+- Los avisos automáticos (tareas, otras sesiones, la app) no cambian el esfuerzo ni consultan a Haiku.
+- Si una sesión arranca con un mensaje automático, se valora como mucho en alto y sin pedir consultar a `arquitecto`.
+- Lo que envías mientras Claude trabaja no cambia el esfuerzo en curso, salvo `forzar`, `ahorrar` o `esfuerzo máximo`.
+
 ## 2.4.6 beta
 
 Tras analizar el gasto de conversaciones reales:
