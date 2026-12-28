@@ -19,8 +19,9 @@ import { banda } from './vista/banda'
 
 // Agentes de serie que usan el modelo de la conversación.
 const HEREDAN = ['general-purpose', 'Explore', 'Plan', 'claude']
-// Mensajes escritos o programados por la persona; los avisos de agentes y de otras sesiones no cuentan.
-const DE_LA_PERSONA = ['composer', 'bridge', 'sdk', 'scheduled-trigger', 'unclassified']
+// Lo que envía la persona. Lo demás (avisos de tareas, de otras sesiones o de la app) es automático.
+// 'unclassified' cuenta como suyo: así llega un mensaje cuyo origen el motor no puede atestiguar.
+const DE_LA_PERSONA = ['composer', 'bridge', 'sdk', 'unclassified']
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -53,13 +54,18 @@ export const register: Register = on => {
   })
 
   on('prompt.submit', async ($, e, next) => {
-    if (e.isMeta) return next(e)
-    await alDia($, await ajustesActuales($))
     const suyo = DE_LA_PERSONA.includes(e.origin.kind)
-    const { ultracode, nota } = await decide($, suyo ? e.text : undefined)
+    // Un automático no cambia nada, salvo que sea el primer mensaje de la sesión.
+    const arranque = !suyo && e.turnId === undefined && (await eleccionActual($))?.marcha === undefined
+    if (e.isMeta && !arranque) return next(e)
+    await alDia($, await ajustesActuales($))
+    // Con turnId, Claude estaba trabajando cuando se envió.
+    const aMedias = suyo && e.turnId !== undefined
+    const { ultracode, nota } = await decide($, suyo || arranque ? e.text : undefined, arranque ? 'arranque' : aMedias ? 'aMedias' : undefined)
+    const sigue = !suyo || aMedias
     const { modelo, esfuerzo, original, largo, agentes } = memoria.enPantalla
     const d = await decision($)
-    await ensena($, { ...d, ...(modelo && { modelo, esfuerzo }), ...(d.modo === 'estirado' && original && { original }), ...(largo && { largo }), ...(!suyo && agentes && { agentes }), ...((ultracode || (!suyo && memoria.enPantalla.ultracode)) && { ultracode: true }) })
+    await ensena($, { ...d, ...(modelo && { modelo, esfuerzo }), ...(d.modo === 'estirado' && original && { original }), ...(largo && { largo }), ...(sigue && agentes && { agentes }), ...((ultracode || (sigue && memoria.enPantalla.ultracode)) && { ultracode: true }) })
     return next(nota ? { ...e, context: [...(e.context ?? []), nota] } : e)
   })
 

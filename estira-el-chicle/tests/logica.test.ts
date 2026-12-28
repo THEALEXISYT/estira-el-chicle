@@ -480,7 +480,7 @@ describe('ayudantes según la tarea', () => {
 
   test('cada uno va por su escalón', () => {
     expect(niveles('scout')).toEqual(['low', 'low', 'medium', 'high'])
-    expect(niveles('builder')).toEqual(['low', 'medium', 'high', 'xhigh'])
+    expect(niveles('builder')).toEqual(['medium', 'medium', 'medium', 'medium'])
     expect(niveles('arquitecto')).toEqual(['high', 'high', 'high', 'xhigh'])
   })
   test('el fijo y el esfuerzo propio mandan sobre la tarea', () => {
@@ -488,12 +488,12 @@ describe('ayudantes según la tarea', () => {
     expect(niveles('builder', con({ ayudantes: { builder: { esfuerzo: 'low' } } }))).toEqual(['low', 'low', 'low', 'low'])
   })
   test('en lo delicado, un fijo bajo no rebaja', () => {
-    const a = con({ fijo: { sonnet: 'low' } })
-    expect(esfuerzoAyudante(a, a.ayudantes.builder!, { grado: 'dificil', calma: 0, delicado: true })).toBe('high')
+    const a = con({ fijo: { haiku: 'low' } })
+    expect(esfuerzoAyudante(a, a.ayudantes.scout!, { grado: 'muyDificil', calma: 0, delicado: true })).toBe('high')
   })
   test('subir el escalón no llega a max', () => {
-    const a = con({ max: true, ayudantes: { builder: { escalon: 3 } } })
-    expect(niveles('builder', a)).toEqual(['xhigh', 'xhigh', 'xhigh', 'xhigh'])
+    const a = con({ max: true, ayudantes: { scout: { escalon: 3 } } })
+    expect(niveles('scout', a)).toEqual(['xhigh', 'xhigh', 'xhigh', 'xhigh'])
   })
 })
 

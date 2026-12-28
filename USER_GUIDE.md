@@ -13,6 +13,8 @@ Everything you can tune in EstiraElChicle. [Back to the front page](README.md).
 | Hard | It needs real analysis, something fails for the second time, or delicate data is changed | `high` | `high` | `high` | `high` |
 | Very hard | A full audit, architecture or migration, or something fails for the third time | `xhigh` | `xhigh` | `xhigh` | `xhigh` |
 
+**Which messages count.** Those you send while Claude is idle. What you send while it works does not change the effort in progress, except `force`, `save` or `max effort`. Automatic notices (tasks, other sessions, the app) do not change it either; if one starts the session, it is graded at high at most and without asking for `arquitecto`.
+
 **How it is graded.** Haiku reads your message, the end of the last reply and a summary of the project (name, top-level folders and the start of the README), and judges what that message asks for:
 
 - What counts is what you ask now, not what the previous task took: checking something after an audit goes on normal.
@@ -55,14 +57,14 @@ In the settings file it is `"fijo": { "sonnet": "medium", "haiku": "low" }`.
 
 ### Helpers change too
 
-In automatic mode each helper follows the task in its own way (`normal` savings mode):
+In automatic mode `scout` and `arquitecto` follow the task; `builder` always runs on medium (`normal` savings mode):
 
 | Task | `scout` (Haiku) | `builder` (Sonnet) | `arquitecto` (Opus) |
 |---|---|---|---|
-| Simple | low | low | high |
+| Simple | low | medium | high |
 | Normal | low | medium | high |
-| Hard | medium | high | high |
-| Very hard | high | xhigh | xhigh |
+| Hard | medium | medium | high |
+| Very hard | high | medium | xhigh |
 
 `scout` runs one step below (`"escalon": -1`) and `arquitecto` never drops below high (`"minimo": "high"`). If you lock a model or give a helper its own `esfuerzo`, it always runs that way. An effort requested when the helper is launched is left alone.
 

@@ -28,6 +28,8 @@ export type Eleccion = Decision & {
     fallos?: number
     /** Opus tiene que delimitar este encargo, o ya se ha hecho. */
     consulta?: 'pendiente' | 'hecha'
+    /** Lo arrancó un mensaje automático: lo automático no pasa de «high». */
+    techo?: true
   }
   avisado?: true
 }

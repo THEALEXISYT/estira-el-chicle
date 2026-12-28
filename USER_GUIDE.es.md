@@ -13,6 +13,8 @@ Todo lo que puedes ajustar en EstiraElChicle. [Volver a la portada](README.es.md
 | Difícil | Hay que analizar de verdad, algo falla por segunda vez o se cambian datos delicados | `high` | `high` | `high` | `high` |
 | Muy difícil | Auditoría, arquitectura o migración completa, o algo falla por tercera vez | `xhigh` | `xhigh` | `xhigh` | `xhigh` |
 
+**Qué mensajes cuentan.** Los que envías con Claude parado. Los que envías mientras trabaja no cambian el esfuerzo en curso, salvo `forzar`, `ahorrar` o `esfuerzo máximo`. Los avisos automáticos (tareas, otras sesiones, la app) tampoco lo cambian; si uno arranca la sesión, se valora como mucho en alto y sin pedir consultar a `arquitecto`.
+
 **Cómo se valora.** Haiku lee tu mensaje, el final de la última respuesta y un resumen del proyecto (nombre, carpetas de primer nivel e inicio del README), y juzga lo que pide ese mensaje:
 
 - Vale lo que pides ahora, no lo que costó lo anterior: comprobar algo después de una auditoría va en normal.
@@ -55,14 +57,14 @@ En el archivo de ajustes es `"fijo": { "sonnet": "medium", "haiku": "low" }`.
 
 ### Los ayudantes también cambian
 
-En automático, cada ayudante sigue a la tarea a su manera (modo `normal` de ahorro):
+En automático, `scout` y `arquitecto` siguen a la tarea; `builder` va siempre en medio (modo `normal` de ahorro):
 
 | Tarea | `scout` (Haiku) | `builder` (Sonnet) | `arquitecto` (Opus) |
 |---|---|---|---|
-| Sencilla | bajo | bajo | alto |
+| Sencilla | bajo | medio | alto |
 | Normal | bajo | medio | alto |
-| Difícil | medio | alto | alto |
-| Muy difícil | alto | extra | extra |
+| Difícil | medio | medio | alto |
+| Muy difícil | alto | medio | extra |
 
 `scout` va un escalón por debajo (`"escalon": -1`) y `arquitecto` nunca baja de alto (`"minimo": "high"`). Si fijas un modelo o le pones `esfuerzo` a un ayudante, va siempre así. Un esfuerzo pedido al lanzarlo no se cambia.
 

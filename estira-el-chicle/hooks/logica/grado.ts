@@ -21,6 +21,8 @@ export type Marcha = {
   fallos?: number
   /** Opus tiene que delimitar este encargo, o ya se ha hecho. */
   consulta?: 'pendiente' | 'hecha'
+  /** Lo arrancó un mensaje automático: lo automático no pasa de «high». */
+  techo?: true
 }
 
 export const INICIAL: Marcha = { grado: 'normal', calma: 0 }
@@ -82,7 +84,11 @@ export function avanza(l: Lectura, previo: Marcha | undefined, juicio?: Juicio):
   const marcas = { ...(delicado && { delicado: true as const }), ...(delicado && sinMencion && { sinMencion }), ...(l.maximo && { maximo: true as const }), ...(alTope(l, previo) && { tope: true as const }), ...(l.grande && { grande: true as const }) }
 
   // «Sí», «sigue», «hazlo»: el mismo encargo.
-  if (l.tipo === 'continua' && !l.maximo) return previo ? { ...previo, grado: mayor(previo.grado, 'normal') } : { ...INICIAL, ...marcas }
+  if (l.tipo === 'continua' && !l.maximo) {
+    if (!previo) return { ...INICIAL, ...marcas }
+    const { techo: _, ...sigue } = previo
+    return { ...sigue, grado: mayor(previo.grado, 'normal') }
+  }
 
   const meta = suelo(pedido(l, previo, delicado))
   if (!previo) return { grado: meta, calma: 0, ...marcas }
@@ -101,10 +107,16 @@ export function avanza(l: Lectura, previo: Marcha | undefined, juicio?: Juicio):
 export function esfuerzoPara(marcha: Marcha, modelo: string, ajustes: Ajustes): NivelEsfuerzo {
   if (marcha.maximo) return 'max'
   const fijo = fijoDe(ajustes, modelo)
-  const auto = ajustes.max && marcha.tope ? 'max' : esfuerzoDe(ajustes, modelo)[marcha.grado]
+  const calculado = ajustes.max && marcha.tope ? 'max' : esfuerzoDe(ajustes, modelo)[marcha.grado]
+  const auto = marcha.techo && ESFUERZOS.indexOf(calculado) > ESFUERZOS.indexOf('high') ? 'high' : calculado
   const rebaja = fijo !== undefined && marcha.delicado && ESFUERZOS.indexOf(fijo) < ESFUERZOS.indexOf(auto)
   const elegido = fijo === undefined || rebaja ? auto : fijo
   return elegido === 'max' && !ajustes.max ? 'xhigh' : elegido
+}
+
+/** El mensaje automático que arranca una sesión se valora como otro, pero sin pedir el máximo ni consultar a Opus. */
+export function deArranque({ maximo: _, tope: __, consulta: ___, ...marcha }: Marcha): Marcha {
+  return { ...marcha, techo: true }
 }
 
 /** Lee un mensaje y devuelve la marcha nueva; `avisaUltracode` solo la primera vez de cada encargo grande. */
