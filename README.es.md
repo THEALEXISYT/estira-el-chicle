@@ -164,7 +164,7 @@ Es uso real, no una prueba controlada: no hay con qué compararlo y no mide ahor
 
 **¿Qué necesito?** Claude Code 2.1.275 o posterior. Funciona en la pestaña Code de la app de escritorio, en la terminal y en los editores. En el chat normal no actúa.
 
-**¿Funciona en Windows?** Todavía no se ha probado en Windows. Si lo usas allí, cuéntanos cómo va en las [incidencias](https://github.com/THEALEXISYT/estira-el-chicle/issues/new/choose).
+**¿Funciona en Windows?** Sí. Se ha usado en Windows con la 2.4.6 y lo que falló se corrigió en la 2.4.7; las versiones posteriores aún no se han probado allí. Si ves algo raro, cuéntalo en las [incidencias](https://github.com/THEALEXISYT/estira-el-chicle/issues/new/choose).
 
 **Lo he instalado, ¿tengo que hacer algo?** No. Abre una conversación nueva y escribe como siempre. Encima del cuadro de texto verás si está activado y qué modelo ha contestado.
 
