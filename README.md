@@ -118,16 +118,16 @@ When a conversation passes 120,000 tokens, "Save a summary to continue elsewhere
 
 ## Frequently asked
 
-**How much does it save?** It depends on the work. This is a first rough view, taken from one person's real history (23 December 2026):
+**How much does it save?** It depends on the work. This is a first rough view, taken from one person's real history (30 December 2026):
 
 | | Without the plugin | With the plugin |
 |---|---:|---:|
-| Sessions | 47 | 6 |
-| Messages | 1622 | 129 |
-| Estimated cost per message | $0.61 | $0.43 (30% less) |
-| Estimated cost per reply | $0.099 | $0.046 (54% less) |
+| Sessions | 47 | 17 |
+| Messages | 1622 | 618 |
+| Estimated cost per message | $0.61 | $0.24 (60% less) |
+| Estimated cost per reply | $0.099 | $0.041 (58% less) |
 
-This is not proof: the tasks differ, "with" covers barely a day and a half, and cost is at API prices, not your plan limit. Each helper also has its own startup cost: for small tasks it may not pay off. To see your own numbers without using your limit: `python3 medicion/uso.py` (the report is in Spanish).
+This is not proof: the tasks differ, "with" covers barely a week, much of it spent developing the plugin itself, and cost is at API prices, not your plan limit. Each helper also has its own startup cost: for small tasks it may not pay off. To see your own numbers without using your limit: `python3 medicion/uso.py` (the report is in Spanish).
 
 **What does real use look like?** Since 2.4.7 came out (28 to 30 December 2026, on 2.4.7 and 2.4.8), from one person's history:
 
@@ -141,6 +141,12 @@ This is not proof: the tasks differ, "with" covers barely a day and a half, and 
 | Messages at low / medium / high / very high effort | 28 % / 60 % / 11 % / 1 message |
 
 This is real use, not a controlled test: there is nothing to compare it with and it does not measure savings. Helper steps are not included.
+
+**Why is it almost always Sonnet?** That is by design: Sonnet does the everyday work and what changes is the effort. Opus comes in when something hard is handed to the `arquitecto` helper; in the comparison it was 2% of replies and 11% of cost.
+
+**How do I update?** When there is a new version a notice appears with an "Update" button; `/chicle update` works too. Then restart Claude Code (see [Updates](#updates)).
+
+**Can I remove the line or the buttons?** Yes: "Minimize" shrinks it and "Remove" hides it.
 
 **Does quality drop?** A lighter model can fall short on some tasks. That is what `arquitecto`, high effort on delicate subjects and the `force` keyword are for.
 
