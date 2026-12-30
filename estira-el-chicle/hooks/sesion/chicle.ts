@@ -8,6 +8,7 @@ import { limita, registraAyudantes } from './arranque'
 import { olvidaModos, temporal, ventanasActuales } from './limite'
 import { leeLinea, ponLinea } from './linea'
 import { memoria } from './memoria'
+import { comprueba } from './version'
 
 export const COMANDO = 'chicle'
 
@@ -47,6 +48,7 @@ export async function chicle($: EngineInterface, args: string): Promise<string> 
     return orden.vista === 'oculta' ? r.lineaOculta : r.guardado(`linea = ${orden.vista}`)
   }
   if (orden.tipo === 'error') return orden.texto
+  if (orden.tipo === 'actualizar') return comprueba($, ajustes.lengua)
 
   const m = IDIOMAS[ajustes.lengua].chicle
   const donde = await ruta($)

@@ -37,6 +37,8 @@ export const memoria: {
   completo?: string
   pendiente?: { meta: Nivel; desde: Nivel }
   intentado: Set<Eleccion['modo']>
+  /** La versión nueva que se está avisando y lo que ha pasado al instalarla. */
+  nueva?: { version: string; enCurso?: boolean; resultado?: string; hecha?: boolean }
   /** Lo elegido por la persona: tras /clear la sesión sigue ajustada y hay que saber a qué volver. */
   deAntes?: Nivel
   /** Lo que enseña la línea. Los agentes escriben a la vez que la conversación, así que manda esta copia. */

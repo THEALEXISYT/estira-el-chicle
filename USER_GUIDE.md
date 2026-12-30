@@ -108,7 +108,7 @@ Valid effort values: `low`, `medium`, `high`, `xhigh` and `max`. The 2.0 keys `c
 }
 ```
 
-Features (`funciones`), all on by default: `cambiarModelo` (switch model), `ajustarEsfuerzo` (adjust effort), `cambiarSelector` (move the selector), `lineaEstado` (status line), `boton` (button), `botonResumen` (summary button), `avisoUltracode`, `valorarConModelo`, `avisoPasos` (many-steps reminder), `avisoLimite` (limit warning), `limiteContexto` (auto-summary cap), `ayudantes` (helpers), `ayudantesDeSerie` (built-in agents use the conversation model when yours is expensive), `reglas` (rules).
+Features (`funciones`), all on by default: `cambiarModelo` (switch model), `ajustarEsfuerzo` (adjust effort), `cambiarSelector` (move the selector), `lineaEstado` (status line), `boton` (button), `botonResumen` (summary button), `avisoUltracode`, `valorarConModelo`, `avisoPasos` (many-steps reminder), `avisoLimite` (limit warning), `limiteContexto` (auto-summary cap), `ayudantes` (helpers), `ayudantesDeSerie` (built-in agents use the conversation model when yours is expensive), `reglas` (rules), `comprobarActualizaciones` (asks GitHub at most once a day whether there is a new version; [details](README.md#updates)).
 
 | What | Where to look |
 |---|---|

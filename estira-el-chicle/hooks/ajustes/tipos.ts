@@ -61,6 +61,8 @@ export type Funciones = {
   valorarConModelo: boolean
   /** Cuando un mensaje lleva muchos pasos, recuerda a Claude que pase lo que falta a un ayudante. */
   avisoPasos: boolean
+  /** Mirar en GitHub, como mucho una vez al día, si hay una versión nueva. */
+  comprobarActualizaciones: boolean
 }
 
 export type Textos = {

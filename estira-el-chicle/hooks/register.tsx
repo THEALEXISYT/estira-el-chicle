@@ -15,6 +15,7 @@ import { leeLinea } from './sesion/linea'
 import { eleccionActual, ensena, memoria, recuerda, vistoActual } from './sesion/memoria'
 import { avisoPasos } from './sesion/pasos'
 import { ajustado, sincroniza, toca, via } from './sesion/selector'
+import { alArrancar } from './sesion/version'
 import { banda } from './vista/banda'
 
 // Agentes de serie que usan el modelo de la conversación.
@@ -29,6 +30,8 @@ export const register: Register = on => {
     if (ajustes.funciones.limiteContexto) await limita($, ajustes.resumenes.resumirAl)
     await registraAyudantes($, ajustes)
     await registraComando($, ajustes)
+    // Con un temporizador, para que ni la red ni el disco retrasen el arranque.
+    if (e.isInteractive) $.clock.after(1, () => alArrancar($, ajustes))
     return next(e)
   })
 

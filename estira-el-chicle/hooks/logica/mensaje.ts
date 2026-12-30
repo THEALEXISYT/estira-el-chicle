@@ -56,7 +56,7 @@ const LARGO = /(^(?![ \t]*([-*•]|\d+[.)])\s)[ \t]*\S.*\n){12,}/gm
 const NEGADO = /\b(no (hace falta|necesito|necesitas|es necesario|hay que|quiero)( que)?|sin necesidad de|sin|no (lo |la |te )?(?=piens|analic|revis)|don'?t|do not|no need to)\b[^.,;:!?\n]{0,15}?\b(piens\w*|pensar\w*|analiz\w*|analic\w*|analisis|revis\w*|a fondo|think\w*|overthink\w*|analy[sz]\w*|thorough\w*|deep\w*|refactor\w*|optimi\w*|audit\w*)[^.,;:!?\n]*/g
 
 const CORTESIA = new Set('hola buenas buenos dias tardes noches que tal gracias muchas perfecto genial estupendo guay adios hasta luego manana hi hello hey good morning afternoon evening thanks thank you so much very great perfect nice cool awesome bye'.split(' '))
-const SEGUIR = new Set('si vale ok okay dale sigue seguimos continua hazlo adelante venga claro eso yes yep yeah go on ahead continue do it sure proceed por favor please'.split(' '))
+const SEGUIR = new Set('si vale ok okay dale sigue seguimos continua hazlo adelante venga claro eso yes yep yeah go on ahead continue do it sure proceed por favor please ya listo hecho done ready'.split(' '))
 // Agradecer algo concreto («gracias por el análisis a fondo») no es pedirlo otra vez.
 const AGRADECE = /^((muchas )?gracias por|(thanks|thank you)( (so|very) much)? for)\b[^.,;:!?\n]*[.!\s]*$/
 const Y_ADEMAS = /\b(y|pero|ahora|and|but|now)\b/
@@ -88,7 +88,8 @@ function propias(palabras: string[]): RegExp | undefined {
 }
 
 function tipo(texto: string): Lectura['tipo'] {
-  const palabras = texto.replace(/\ba lot\b/g, ' ').match(/[a-z']+/g) ?? []
+  // «ya está» y «ya ta» cuentan enteros: «está» sola no es seguir.
+  const palabras = texto.replace(/\ba lot\b/g, ' ').replace(/\bya (esta|ta)\b/g, 'ya').match(/[a-z']+/g) ?? []
   const solo = palabras.length > 0 && palabras.length <= 8 && !/\d/.test(texto) && palabras.every(p => CORTESIA.has(p) || SEGUIR.has(p))
   if (solo) return palabras.some(p => CORTESIA.has(p)) ? 'ligero' : 'continua'
   const agradece = texto.length <= 80 && AGRADECE.test(texto.trim()) && !Y_ADEMAS.test(texto)

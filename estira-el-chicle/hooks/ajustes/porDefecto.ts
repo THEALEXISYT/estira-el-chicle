@@ -39,6 +39,7 @@ export function porDefecto(lengua: Lengua, ahorro: Modo = 'normal'): Ajustes {
       valorarConModelo: true,
       avisoPasos: true,
       reglas: true,
+      comprobarActualizaciones: true,
     },
     ordenes,
     palabras: { usarLasDeSerie: true, delicado: [], dificil: [] },

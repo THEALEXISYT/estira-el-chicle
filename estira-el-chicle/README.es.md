@@ -20,6 +20,10 @@ Qué hace, cómo se usa y cómo se personaliza, en la [portada del repositorio](
 
 `/chicle ahorro maximo`, `normal` o `minimo` elige entre gastar lo menos, lo de siempre o más rendimiento (gasta más). Si tu límite va justo, la línea te pregunta cómo seguir; tú decides.
 
+## Actualizaciones y red
+
+Como mucho una vez al día pide a GitHub el `plugin.json` público del proyecto para saber si hay versión nueva, sin enviar datos tuyos. Solo al pulsar «Actualizar» o escribir `/chicle actualizar` ejecuta `claude plugin marketplace update` y `claude plugin update`. Se apaga con `/chicle funcion comprobarActualizaciones off`.
+
 ## El código
 
 - `hooks/register.tsx`: conecta los eventos.

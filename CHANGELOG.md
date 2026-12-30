@@ -2,6 +2,12 @@
 
 Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
+## 2.4.8 beta
+
+- Aviso de versión nueva, con botón «Actualizar» y `/chicle actualizar`. Hace una petición a GitHub como mucho una vez al día, sin datos tuyos; se apaga con `comprobarActualizaciones`. Nada se actualiza sin pulsar.
+- La primera sesión tras cambiar de versión lo dice una vez.
+- «ya», «listo», «hecho», «ya está», «ya ta», «done» y «ready» mantienen el esfuerzo, como «dale».
+
 ## 2.4.7 beta
 
 - `builder` va siempre en medio; antes seguía a la tarea y podía acabar en muy alto.

@@ -10,7 +10,7 @@ import { llano } from './texto'
 /** Ruta de claves y su valor nuevo; `undefined` borra la clave. */
 type Cambio = [ruta: string[], valor: unknown]
 
-export type Orden = { tipo: 'estado' } | { tipo: 'error'; texto: string } | { tipo: 'linea'; vista: 'entera' | 'mini' | 'oculta' } | { tipo: 'cambia'; cambios: Cambio[]; resumen?: string; nota?: string }
+export type Orden = { tipo: 'estado' } | { tipo: 'error'; texto: string } | { tipo: 'linea'; vista: 'entera' | 'mini' | 'oculta' } | { tipo: 'actualizar' } | { tipo: 'cambia'; cambios: Cambio[]; resumen?: string; nota?: string }
 
 type Contexto = { m: Mensajes['chicle']; ajustes: Ajustes }
 type Manejador = (args: string[], ctx: Contexto) => Orden
@@ -156,6 +156,8 @@ const linea: Manejador = ([dado, sobra], { m }) => {
   return { tipo: 'linea', vista: VISTAS[clave as keyof typeof VISTAS] }
 }
 
+const actualizar: Manejador = ([sobra], { m }) => (sobra === undefined ? { tipo: 'actualizar' } : error(m.uso('actualizar')))
+
 /** Quita solo lo que se puede cambiar con /chicle. */
 const reset: Manejador = () => ({
   tipo: 'cambia',
@@ -165,8 +167,8 @@ const reset: Manejador = () => ({
   ],
 })
 
-const RUTAS: Record<string, Manejador> = { modelo, esfuerzo, fijo, auto, max, ayudante, funcion, idioma, ahorro, linea, reset }
-const INGLES: Record<string, string> = { line: 'linea', model: 'modelo', effort: 'esfuerzo', agent: 'ayudante', feature: 'funcion', language: 'idioma', save: 'ahorro', lock: 'fijo', fix: 'fijo' }
+const RUTAS: Record<string, Manejador> = { modelo, esfuerzo, fijo, auto, max, ayudante, funcion, idioma, ahorro, linea, actualizar, reset }
+const INGLES: Record<string, string> = { update: 'actualizar', line: 'linea', model: 'modelo', effort: 'esfuerzo', agent: 'ayudante', feature: 'funcion', language: 'idioma', save: 'ahorro', lock: 'fijo', fix: 'fijo' }
 
 export function entiende(args: string, ajustes: Ajustes): Orden {
   const m = IDIOMAS[ajustes.lengua].chicle
