@@ -7,9 +7,9 @@
 <p align="center">A Claude plugin, written by Claude, fine-tuned by someone on the $20 plan who is tired of hitting the limit before lunch.</p>
 
 <p align="center">
-  <img src="assets/en/insignia-version.svg" alt="version 2.4 beta">
+  <img src="assets/en/insignia-version.svg" alt="version 2.4.8 beta">
   <a href="LICENSE"><img src="assets/en/insignia-licencia.svg" alt="Apache 2.0 license"></a>
-  <img src="assets/en/insignia-pruebas.svg" alt="80 tests passing">
+  <img src="assets/en/insignia-pruebas.svg" alt="117 tests passing">
 </p>
 
 <p align="center"><b>A Claude Code plugin that saves tokens and stretches your usage limits: the strong model only where it is needed.</b><br>
@@ -129,6 +129,19 @@ When a conversation passes 120,000 tokens, "Save a summary to continue elsewhere
 
 This is not proof: the tasks differ, "with" covers barely a day and a half, and cost is at API prices, not your plan limit. Each helper also has its own startup cost: for small tasks it may not pay off. To see your own numbers without using your limit: `python3 medicion/uso.py` (the report is in Spanish).
 
+**What does real use look like?** Since 2.4.7 came out (28 to 30 December 2026, on 2.4.7 and 2.4.8), from one person's history:
+
+| Figure | Value |
+|---|---:|
+| Conversations | 11 |
+| Messages | 324 |
+| Model steps in the conversation | 1389 |
+| Input reread from cache | 97.9 % |
+| Context per step (median) | 137,500 tokens |
+| Messages at low / medium / high / very high effort | 28 % / 60 % / 11 % / 1 message |
+
+This is real use, not a controlled test: there is nothing to compare it with and it does not measure savings. Helper steps are not included.
+
 **Does quality drop?** A lighter model can fall short on some tasks. That is what `arquitecto`, high effort on delicate subjects and the `force` keyword are for.
 
 **What about other languages?** There is English and Spanish. With `auto` the language set in Claude Code or on your system is used; if it is not recognized, Spanish. The words that detect hard and delicate work count in both; keywords (`force` or `forzar`) follow the language.
@@ -150,6 +163,7 @@ This is not proof: the tasks differ, "with" covers barely a day and a half, and 
 It is in **beta** and improves little by little.
 
 - **2.4.8 beta:** new-version notice with an “Update” button; “done” or “ready” keep the effort.
+- **2.4.7 beta:** automatic messages and messages sent mid-task no longer move the effort; `builder` works at medium.
 - **2.4 beta:** in automatic mode, helpers also raise and lower their level with the task.
 - **2.3 beta:** locked effort per model or automatic (`/chicle lock`, `/chicle auto`), max or ultracode recommendation on very big tasks.
 - **2.2:** savings modes and a warning when your limit runs low.
