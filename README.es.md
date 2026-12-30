@@ -130,16 +130,16 @@ Siguiente paso: probar el formulario de pedidos.
 
 ## Preguntas frecuentes
 
-**¿Cuánto ahorro?** Depende del trabajo. Esta es una primera vista aproximada, sacada del historial real de una sola persona (23 de diciembre de 2026):
+**¿Cuánto ahorro?** Depende del trabajo. Esta es una primera vista aproximada, sacada del historial real de una sola persona (30 de diciembre de 2026):
 
 | | Sin el plugin | Con el plugin |
 |---|---:|---:|
-| Sesiones | 47 | 6 |
-| Mensajes | 1622 | 129 |
-| Coste estimado por mensaje | 0,61 $ | 0,43 $ (30 % menos) |
-| Coste estimado por respuesta | 0,099 $ | 0,046 $ (54 % menos) |
+| Sesiones | 47 | 17 |
+| Mensajes | 1622 | 618 |
+| Coste estimado por mensaje | 0,61 $ | 0,24 $ (60 % menos) |
+| Coste estimado por respuesta | 0,099 $ | 0,041 $ (58 % menos) |
 
-No es una prueba: son tareas distintas, «con» es apenas un día y medio y el coste es a tarifa de API, no el porcentaje del límite. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar. Para ver tus propias cifras sin gastar límite: `python3 medicion/uso.py`.
+No es una prueba: son tareas distintas, «con» es apenas una semana, buena parte dedicada a desarrollar el propio plugin, y el coste es a tarifa de API, no el porcentaje del límite. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar. Para ver tus propias cifras sin gastar límite: `python3 medicion/uso.py`.
 
 **¿Cómo se reparte en el uso real?** Desde que salió la 2.4.7 (del 28 al 30 de diciembre de 2026, con 2.4.7 y 2.4.8), en el historial de una sola persona:
 
@@ -153,6 +153,12 @@ No es una prueba: son tareas distintas, «con» es apenas un día y medio y el c
 | Mensajes en esfuerzo bajo / medio / alto / muy alto | 28 % / 60 % / 11 % / 1 mensaje |
 
 Es uso real, no una prueba controlada: no hay con qué compararlo y no mide ahorro. No incluye los pasos de los ayudantes.
+
+**¿Por qué casi siempre sale Sonnet?** Es lo previsto: Sonnet hace el trabajo normal y lo que cambia es el esfuerzo. Opus entra cuando se le encarga algo difícil al ayudante `arquitecto`; en la comparativa fue el 2 % de las respuestas y el 11 % del coste.
+
+**¿Cómo lo actualizo?** Cuando hay versión nueva aparece un aviso con el botón «Actualizar»; también vale `/chicle actualizar`. Después, reinicia Claude Code (ver [Actualizaciones](#actualizaciones)).
+
+**¿Puedo quitar la línea o los botones?** Sí: «Minimizar» la deja en lo mínimo y «Quitar» la oculta.
 
 **¿Baja la calidad?** Un modelo más ligero puede quedarse corto en algunas tareas. Para eso están `arquitecto`, el esfuerzo alto en lo delicado y la orden `forzar`.
 
