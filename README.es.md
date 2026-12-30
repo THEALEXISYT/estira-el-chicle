@@ -160,6 +160,38 @@ Es uso real, no una prueba controlada: no hay con qué compararlo y no mide ahor
 
 **¿Puedo quitar la línea o los botones?** Sí: «Minimizar» la deja en lo mínimo y «Quitar» la oculta.
 
+**¿Cuánto cuesta?** Nada: es gratis y de código abierto (ver [Autor y licencia](#autor-y-licencia)). Sigues gastando el límite de tu plan de Claude como siempre.
+
+**¿Qué necesito?** Claude Code 2.1.275 o posterior. Funciona en la pestaña Code de la app de escritorio, en la terminal y en los editores. En el chat normal no actúa.
+
+**¿Funciona en Windows?** Todavía no se ha probado en Windows. Si lo usas allí, cuéntanos cómo va en las [incidencias](https://github.com/THEALEXISYT/estira-el-chicle/issues/new/choose).
+
+**Lo he instalado, ¿tengo que hacer algo?** No. Abre una conversación nueva y escribe como siempre. Encima del cuadro de texto verás si está activado y qué modelo ha contestado.
+
+**¿Cómo sé que está funcionando?** Por esa línea. `/chicle` enseña además el modo, los ajustes y el uso de tu límite.
+
+**Había elegido Opus y me contesta Sonnet.** Es el ahorro. Escribe `forzar` en una línea aparte o seguido de puntuación («Forzar: revisa esto»), o pulsa el botón, y usará el que tenías. Con `ahorrar` vuelve.
+
+**¿Cambia de modelo o esfuerzo a mitad de una respuesta?** Los mensajes que envías mientras Claude trabaja no cambian el esfuerzo en curso, salvo las órdenes `forzar`, `ahorrar` y `esfuerzo máximo`.
+
+**¿Cómo elige el esfuerzo?** Por lo que pide cada mensaje: charla en bajo, un cambio claro en medio, un análisis en alto y una auditoría o migración completa en muy alto. Más en [la guía](USER_GUIDE.es.md#cómo-decide-el-esfuerzo).
+
+**¿Valorar cada mensaje también gasta?** Sí, un poco: es una consulta pequeña a Haiku por mensaje (los saludos y los «gracias» no la hacen). Lee tu mensaje, el final de la última respuesta y un resumen del proyecto. Se apaga con `/chicle funcion valorarConModelo off` y entonces deciden las palabras.
+
+**Se ha quedado corto de esfuerzo.** Dile que lo analice a fondo, cambia el esfuerzo a mano (se respeta) o escribe `esfuerzo máximo` en una línea aparte para ese encargo. También puedes fijarlo: `/chicle fijo sonnet medio`.
+
+**¿Usa `max` o ultracode por su cuenta?** No. `max` solo si lo pides o si lo permites con `/chicle max on`. Con ultracode solo avisa; no lo activa.
+
+**¿Gasta menos un ayudante?** Arranca casi vacío, así que compensa cuando hay mucho que leer o muchos pasos. Para una tarea pequeña puede salir más caro.
+
+**¿Qué pasa en las conversaciones muy largas?** A los 120.000 tokens sale un botón para guardar un resumen y seguir en otra; a los 250.000 la conversación se resume. Ambas cifras se cambian en los ajustes (`resumenes`).
+
+**¿Dónde se guardan los resúmenes y los ajustes?** Los resúmenes en `~/resumenes-claude/` y los ajustes en `~/.claude/estira-el-chicle.json`, los dos en tu equipo.
+
+**¿Cómo vuelvo a los ajustes de serie?** Con `/chicle reset`. Conserva tus textos, palabras, órdenes, reglas y ayudantes propios.
+
+**¿Cómo lo desinstalo?** Desactívalo o desinstálalo desde `/plugin`. Los resúmenes y el archivo de ajustes se quedan en tu equipo; bórralos a mano si no los quieres.
+
 **¿Baja la calidad?** Un modelo más ligero puede quedarse corto en algunas tareas. Para eso están `arquitecto`, el esfuerzo alto en lo delicado y la orden `forzar`.
 
 **¿Y si escribo en otro idioma?** Hay español e inglés. Con `auto` se usa el idioma que tengas puesto en Claude Code o en el sistema; si no se reconoce, español. Las palabras que detectan lo difícil y lo delicado valen en los dos; las órdenes (`forzar` o `force`) van con el idioma.

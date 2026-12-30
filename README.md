@@ -148,6 +148,38 @@ This is real use, not a controlled test: there is nothing to compare it with and
 
 **Can I remove the line or the buttons?** Yes: "Minimize" shrinks it and "Remove" hides it.
 
+**How much does it cost?** Nothing: it is free and open source (see the license at the end). You keep using your Claude plan limit as usual.
+
+**What do I need?** Claude Code 2.1.275 or later. It works in the Code tab of the desktop app, in the terminal and in editors. It does nothing in the regular chat.
+
+**Does it work on Windows?** It has not been tested on Windows yet. If you use it there, tell us how it goes in the [issues](https://github.com/THEALEXISYT/estira-el-chicle/issues/new/choose).
+
+**I installed it. Do I have to do anything?** No. Open a new conversation and type as usual. Above the text box you will see whether it is on and which model replied.
+
+**How do I know it is working?** From that line. `/chicle` also shows the mode, the settings and how much of your limit you have used.
+
+**I had picked Opus and Sonnet replies.** That is the saving. Type `force` on its own line or followed by punctuation ("Force: review this"), or press the button, and it will use your choice. `save` turns saving back on.
+
+**Does it change model or effort in the middle of a reply?** Messages you send while Claude is working do not change the current effort, except the `force`, `save` and `max effort` commands.
+
+**How does it choose the effort?** From what each message asks: chat is low, a clear change is medium, analysis is high, and a full audit or migration is extra high. More in [the guide](USER_GUIDE.md).
+
+**Does rating each message use tokens too?** Yes, a little: one small Haiku request per message (greetings and "thanks" skip it). It reads your message, the end of the last reply and a short summary of the project. Turn it off with `/chicle feature valorarConModelo off` and keywords decide instead.
+
+**The effort was too low.** Ask for a deeper analysis, change the effort by hand (it is respected) or write `max effort` on its own line for that task. You can also pin it: `/chicle lock sonnet medium`.
+
+**Does it use `max` or ultracode on its own?** No. `max` only if you ask or allow it with `/chicle max on`. For ultracode it only shows a notice; it does not turn it on.
+
+**Does a helper always save?** It starts almost empty, so it pays off when there is a lot to read or many steps. For a small task it can cost more.
+
+**What happens in very long conversations?** At 120,000 tokens a button appears to save a summary and continue elsewhere; at 250,000 the conversation is compacted. Both figures can be changed in the settings (`resumenes`).
+
+**Where are summaries and settings stored?** Summaries in `~/resumenes-claude/` and settings in `~/.claude/estira-el-chicle.json`, both on your computer.
+
+**How do I go back to the default settings?** With `/chicle reset`. It keeps your own texts, keywords, commands, rules and helpers.
+
+**How do I uninstall it?** Disable or uninstall it from `/plugin`. Summaries and the settings file stay on your computer; delete them by hand if you do not want them.
+
 **Does quality drop?** A lighter model can fall short on some tasks. That is what `arquitecto`, high effort on delicate subjects and the `force` keyword are for.
 
 **What about other languages?** There is English and Spanish. With `auto` the language set in Claude Code or on your system is used; if it is not recognized, Spanish. The words that detect hard and delicate work count in both; keywords (`force` or `forzar`) follow the language.
