@@ -27,6 +27,19 @@ Un solo paso, en una conversación de Claude Code (2.1.275 o posterior):
 
 ¿Tenías instalada una versión anterior con otro nombre? Desinstálala antes para que no actúen las dos.
 
+## Actualizaciones
+
+Al empezar una sesión, como mucho una vez cada 24 horas, el plugin pide a GitHub un archivo público: [`plugin.json`](https://raw.githubusercontent.com/THEALEXISYT/estira-el-chicle/main/estira-el-chicle/.claude-plugin/plugin.json). Solo lee de él el número de versión. La petición no lleva datos tuyos (GitHub ve, como en cualquier visita, tu dirección IP).
+
+Si hay versión nueva, lo avisa encima del cuadro de texto, con los botones «Actualizar» y «Ocultar» (no vuelve a insistir con esa versión). Nada se actualiza solo. Al pulsar «Actualizar», o al escribir `/chicle actualizar`, ejecuta en tu equipo:
+
+```
+claude plugin marketplace update <marketplace>
+claude plugin update estira-el-chicle@<marketplace>
+```
+
+La versión nueva se aplica al reiniciar Claude Code. Si falla, o si no lo instalaste desde un marketplace (cuenta de claude.ai, `--plugin-dir`), te dice cómo hacerlo a mano. Para apagar la comprobación: `/chicle funcion comprobarActualizaciones off` (`/chicle actualizar` sigue comprobando cuando tú lo pides).
+
 ## Qué hace
 
 <p align="center">
@@ -79,6 +92,7 @@ Sin nada detrás enseña cómo está todo. También admite las palabras en ingl�
 | `/chicle funcion boton off` | Apaga o enciende una función |
 | `/chicle idioma es` / `en` / `auto` | Idioma |
 | `/chicle linea mini` | Minimiza la línea (`oculta` la quita, `entera` la devuelve) |
+| `/chicle actualizar` | Comprueba si hay versión nueva y la instala |
 | `/chicle reset` | Vuelve a lo de serie; conserva tus textos, palabras, órdenes, reglas y ayudantes propios |
 
 Guarda solo lo que cambias en `~/.claude/estira-el-chicle.json` y lo aplica desde la próxima respuesta. Si el archivo no es un JSON válido, no lo toca y lo dice. Apagar `limiteContexto` necesita abrir una sesión nueva.
@@ -131,7 +145,7 @@ No es una prueba: son tareas distintas, «con» es apenas un día y medio y el c
 
 **¿Y si escribo en otro idioma?** Hay español e inglés. Con `auto` se usa el idioma que tengas puesto en Claude Code o en el sistema; si no se reconoce, español. Las palabras que detectan lo difícil y lo delicado valen en los dos; las órdenes (`forzar` o `force`) van con el idioma.
 
-**¿Envía mis datos a algún sitio?** El código del plugin no hace peticiones de red. Tus mensajes van a Claude como siempre, y los ayudantes pueden usar la búsqueda web de Claude Code si su encargo lo pide.
+**¿Envía mis datos a algún sitio?** No. El plugin hace una sola petición de red propia, para saber si hay versión nueva (ver [Actualizaciones](#actualizaciones)), y no lleva ningún dato tuyo. Tus mensajes van a Claude como siempre, y los ayudantes pueden usar la búsqueda web de Claude Code si su encargo lo pide.
 
 **La línea me sale dos veces.** Tienes activa también una versión antigua (por ejemplo `ahorro`): desactívala o desinstálala y abre una conversación nueva.
 
@@ -147,6 +161,7 @@ No es una prueba: son tareas distintas, «con» es apenas un día y medio y el c
 
 Está en **beta** y se mejora poco a poco.
 
+- **2.4.8 beta:** aviso de versión nueva con botón «Actualizar»; «ya», «listo» o «hecho» mantienen el esfuerzo.
 - **2.4 beta:** en automático, los ayudantes también suben y bajan de nivel según la tarea.
 - **2.3 beta:** esfuerzo fijo por modelo o automático (`/chicle fijo`, `/chicle auto`), recomendación de máximo o ultracode en encargos muy grandes.
 - **2.2:** modos de ahorro y aviso cuando el límite va justo.

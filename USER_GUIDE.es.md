@@ -117,12 +117,13 @@ Usa `/chicle` o crea el archivo `~/.claude/estira-el-chicle.json` (en Windows, `
     "limiteContexto": true,
     "ayudantes": true,
     "ayudantesDeSerie": true,
-    "reglas": true
+    "reglas": true,
+    "comprobarActualizaciones": true
   }
 }
 ```
 
-`ayudantesDeSerie` hace que los agentes genéricos de Claude Code usen el modelo de la conversación cuando el tuyo es caro.
+`comprobarActualizaciones` mira en GitHub, como mucho una vez al día, si hay versión nueva ([detalles](README.es.md#actualizaciones)). `ayudantesDeSerie` hace que los agentes genéricos de Claude Code usen el modelo de la conversación cuando el tuyo es caro.
 
 **Tus órdenes y tus palabras.** Un `*` al final vale por cualquier terminación. Con `usarLasDeSerie` en `false` solo cuentan las tuyas.
 

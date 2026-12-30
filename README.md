@@ -27,6 +27,19 @@ One step, in a Claude Code conversation (2.1.275 or later):
 
 Had an earlier version installed under another name? Uninstall it first so both do not act.
 
+## Updates
+
+When a session starts, at most once every 24 hours, the plugin asks GitHub for one public file: [`plugin.json`](https://raw.githubusercontent.com/THEALEXISYT/estira-el-chicle/main/estira-el-chicle/.claude-plugin/plugin.json). It only reads the version number from it. The request carries none of your data (GitHub sees your IP address, as with any visit).
+
+If there is a new version, a notice appears above the text box with “Update” and “Hide” buttons (it will not nag again about that version). Nothing updates on its own. When you press “Update”, or type `/chicle update`, it runs on your computer:
+
+```
+claude plugin marketplace update <marketplace>
+claude plugin update estira-el-chicle@<marketplace>
+```
+
+The new version applies when you restart Claude Code. If it fails, or you did not install it from a marketplace (claude.ai account, `--plugin-dir`), it tells you how to do it by hand. To turn the check off: `/chicle feature comprobarActualizaciones off` (`/chicle update` still checks when you ask).
+
 ## What it does
 
 <p align="center">
@@ -79,6 +92,7 @@ On its own it shows how everything is set.
 | `/chicle save max` / `normal` / `min` | Savings mode |
 | `/chicle language es` / `en` / `auto` | Language |
 | `/chicle line mini` | Minimizes the status line (`hide` removes it, `full` brings it back) |
+| `/chicle update` | Checks for a new version and installs it |
 | `/chicle reset` | Back to defaults; keeps your texts, words, keywords, rules and own helpers |
 
 It saves only what you change in `~/.claude/estira-el-chicle.json` and applies it from the next response. If the file is not valid JSON, it leaves it alone and says so. Turning off `limiteContexto` needs a new session.
@@ -119,7 +133,7 @@ This is not proof: the tasks differ, "with" covers barely a day and a half, and 
 
 **What about other languages?** There is English and Spanish. With `auto` the language set in Claude Code or on your system is used; if it is not recognized, Spanish. The words that detect hard and delicate work count in both; keywords (`force` or `forzar`) follow the language.
 
-**Does it send my data anywhere?** The plugin code makes no network requests. Your messages go to Claude as usual, and helpers may use Claude Code web search if their task calls for it.
+**Does it send my data anywhere?** No. The plugin makes one network request of its own, to know whether there is a new version (see [Updates](#updates)), and it carries none of your data. Your messages go to Claude as usual, and helpers may use Claude Code web search if their task calls for it.
 
 **I see the line twice.** An older version (for example `ahorro`) is also enabled: turn it off or uninstall it and start a new conversation.
 
@@ -135,6 +149,7 @@ This is not proof: the tasks differ, "with" covers barely a day and a half, and 
 
 It is in **beta** and improves little by little.
 
+- **2.4.8 beta:** new-version notice with an “Update” button; “done” or “ready” keep the effort.
 - **2.4 beta:** in automatic mode, helpers also raise and lower their level with the task.
 - **2.3 beta:** locked effort per model or automatic (`/chicle lock`, `/chicle auto`), max or ultracode recommendation on very big tasks.
 - **2.2:** savings modes and a warning when your limit runs low.

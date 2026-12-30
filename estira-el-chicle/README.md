@@ -18,6 +18,10 @@ What it does, how to use it and how to customize it: see the [repository front p
 
 `/chicle save max`, `normal` or `min` chooses between spending the least, the usual, or more performance (spends more). When your limit is running low, the line asks how to continue; you decide.
 
+## Updates and network
+
+At most once a day it asks GitHub for the project's public `plugin.json` to know whether there is a new version, sending none of your data. Only when you press “Update” or type `/chicle update` does it run `claude plugin marketplace update` and `claude plugin update`. Turn it off with `/chicle feature comprobarActualizaciones off`.
+
 ## The code
 
 - `hooks/register.tsx`: wires the events.

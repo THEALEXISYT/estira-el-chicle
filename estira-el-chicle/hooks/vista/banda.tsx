@@ -13,6 +13,7 @@ import { responde } from '../sesion/limite'
 import { eleccionActual, ensena, memoria } from '../sesion/memoria'
 import { pideResumen } from '../sesion/resumen'
 import { ajustado, sincroniza } from '../sesion/selector'
+import { actualiza, descarta } from '../sesion/version'
 
 /** Lo mismo que escribir «ahorrar» o «forzar», pero el selector cambia en el acto. */
 async function pulsa($: EngineInterface, ajustes: Ajustes, d: Decision): Promise<void> {
@@ -48,7 +49,8 @@ export function banda($: EngineInterface, { Box, Text, Button }: Elements[Render
   const activar = funciones.boton && v.motivo !== undefined
   const resumen = funciones.botonResumen && v.largo
   const ultracode = funciones.avisoUltracode && v.ultracode
-  if (!funciones.lineaEstado && !pausar && !activar && !resumen && !ultracode && !justa) return undefined
+  const nueva = funciones.comprobarActualizaciones || memoria.nueva?.resultado ? memoria.nueva : undefined
+  if (!funciones.lineaEstado && !pausar && !activar && !resumen && !ultracode && !justa && !nueva) return undefined
   const m = IDIOMAS[ajustes.lengua]
   const quita = async () => {
     await ponLinea($, 'oculta')
@@ -74,10 +76,20 @@ export function banda($: EngineInterface, { Box, Text, Button }: Elements[Render
     </Box>
   )
   const encargo = ultracode && !mini
-  if (!encargo && !justa) return fila
+  if (!encargo && !justa && !nueva) return fila
   return (
     <Box flexDirection="column">
       {fila}
+      {nueva && <Text color="warning">{nueva.resultado ?? (nueva.enCurso ? m.actualizacion.enCurso : m.actualizacion.hay(nueva.version))}</Text>}
+      {nueva && !nueva.enCurso && (
+        <Box gap={1}>
+          {!nueva.hecha && <Button key="actualizar" label={m.actualizacion.boton} onPress={async () => {
+            const texto = await actualiza($, ajustes.lengua)
+            if (texto) await $.ui.toast(texto, { timeoutMs: 10_000 })
+          }} />}
+          <Button key="ocultar-version" label={m.actualizacion.ocultar} onPress={() => descarta($)} />
+        </Box>
+      )}
       {encargo && <Text color="warning">{textos.avisoUltracode}</Text>}
       {justa && <Text color="warning">{avisoLimite(justa, ajustes)}</Text>}
       {justa && (
