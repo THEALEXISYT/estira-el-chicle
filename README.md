@@ -152,7 +152,7 @@ This is real use, not a controlled test: there is nothing to compare it with and
 
 **What do I need?** Claude Code 2.1.275 or later. It works in the Code tab of the desktop app, in the terminal and in editors. It does nothing in the regular chat.
 
-**Does it work on Windows?** It has not been tested on Windows yet. If you use it there, tell us how it goes in the [issues](https://github.com/THEALEXISYT/estira-el-chicle/issues/new/choose).
+**Does it work on Windows?** Yes. It has been used on Windows with 2.4.6 and what failed was fixed in 2.4.7; later versions have not been tried there yet. If you see anything odd, report it in the [issues](https://github.com/THEALEXISYT/estira-el-chicle/issues/new/choose).
 
 **I installed it. Do I have to do anything?** No. Open a new conversation and type as usual. Above the text box you will see whether it is on and which model replied.
 
