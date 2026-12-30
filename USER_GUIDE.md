@@ -18,7 +18,7 @@ Everything you can tune in EstiraElChicle. [Back to the front page](README.md).
 **How it is graded.** Haiku reads your message, the end of the last reply and a summary of the project (name, top-level folders and the start of the README), and judges what that message asks for:
 
 - What counts is what you ask now, not what the previous task took: checking something after an audit goes on normal.
-- A "yes" or a "go on" is worth what you are agreeing to.
+- A "yes" or a "go on" is worth what you are agreeing to. “done”, “ready” and the Spanish “dale”, “ya”, “listo”, “hecho” keep the current effort.
 - Mentioning payroll, payments or production does not raise it to hard. Changing, deleting or calculating that data does.
 - If something keeps failing, it goes up: hard the second time, very hard the third. Once fixed, it comes down.
 - Code blocks, log lines and long pasted text do not count.

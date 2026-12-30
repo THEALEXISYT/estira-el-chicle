@@ -18,7 +18,7 @@ Todo lo que puedes ajustar en EstiraElChicle. [Volver a la portada](README.es.md
 **Cómo se valora.** Haiku lee tu mensaje, el final de la última respuesta y un resumen del proyecto (nombre, carpetas de primer nivel e inicio del README), y juzga lo que pide ese mensaje:
 
 - Vale lo que pides ahora, no lo que costó lo anterior: comprobar algo después de una auditoría va en normal.
-- Un «sí» o un «sigue» vale lo que estás aceptando.
+- Un «sí» o un «sigue» vale lo que estás aceptando. «dale», «ya», «listo», «hecho», «ya está», «ya ta», «done» y «ready» mantienen el esfuerzo que había.
 - Mencionar nóminas, pagos o producción no sube a difícil. Cambiar, borrar o calcular esos datos, sí.
 - Si algo sigue fallando, sube: a la segunda, difícil; a la tercera, muy difícil. Al arreglarse, baja.
 - No cuenta lo que va en bloques de código, las líneas de un registro ni los textos largos pegados.

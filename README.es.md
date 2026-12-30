@@ -7,9 +7,9 @@
 <p align="center">El plugin de Claude, hecho por Claude y afinado por una persona con la suscripción de 20 $ que no quiere ver "has llegado al límite" antes de merendar.</p>
 
 <p align="center">
-  <img src="assets/insignia-version.svg" alt="versión 2.4 beta">
+  <img src="assets/insignia-version.svg" alt="versión 2.4.8 beta">
   <a href="LICENSE"><img src="assets/insignia-licencia.svg" alt="licencia Apache 2.0"></a>
-  <img src="assets/insignia-pruebas.svg" alt="80 pruebas superadas">
+  <img src="assets/insignia-pruebas.svg" alt="117 pruebas superadas">
 </p>
 
 <p align="center"><b>Un plugin para Claude Code que ahorra tokens y estira tus límites de uso: el modelo fuerte solo donde hace falta.</b><br>
@@ -141,6 +141,19 @@ Siguiente paso: probar el formulario de pedidos.
 
 No es una prueba: son tareas distintas, «con» es apenas un día y medio y el coste es a tarifa de API, no el porcentaje del límite. Cada ayudante tiene además su propio gasto de arranque: para tareas pequeñas puede no compensar. Para ver tus propias cifras sin gastar límite: `python3 medicion/uso.py`.
 
+**¿Cómo se reparte en el uso real?** Desde que salió la 2.4.7 (del 28 al 30 de diciembre de 2026, con 2.4.7 y 2.4.8), en el historial de una sola persona:
+
+| Dato | Valor |
+|---|---:|
+| Conversaciones | 11 |
+| Mensajes | 324 |
+| Pasos del modelo en la conversación | 1389 |
+| Entrada releída desde caché | 97,9 % |
+| Contexto por paso (mediana) | 137.500 tokens |
+| Mensajes en esfuerzo bajo / medio / alto / muy alto | 28 % / 60 % / 11 % / 1 mensaje |
+
+Es uso real, no una prueba controlada: no hay con qué compararlo y no mide ahorro. No incluye los pasos de los ayudantes.
+
 **¿Baja la calidad?** Un modelo más ligero puede quedarse corto en algunas tareas. Para eso están `arquitecto`, el esfuerzo alto en lo delicado y la orden `forzar`.
 
 **¿Y si escribo en otro idioma?** Hay español e inglés. Con `auto` se usa el idioma que tengas puesto en Claude Code o en el sistema; si no se reconoce, español. Las palabras que detectan lo difícil y lo delicado valen en los dos; las órdenes (`forzar` o `force`) van con el idioma.
@@ -162,6 +175,7 @@ No es una prueba: son tareas distintas, «con» es apenas un día y medio y el c
 Está en **beta** y se mejora poco a poco.
 
 - **2.4.8 beta:** aviso de versión nueva con botón «Actualizar»; «ya», «listo» o «hecho» mantienen el esfuerzo.
+- **2.4.7 beta:** el esfuerzo ya no sube ni baja solo con mensajes automáticos o enviados a media tarea; `builder` trabaja en medio.
 - **2.4 beta:** en automático, los ayudantes también suben y bajan de nivel según la tarea.
 - **2.3 beta:** esfuerzo fijo por modelo o automático (`/chicle fijo`, `/chicle auto`), recomendación de máximo o ultracode en encargos muy grandes.
 - **2.2:** modos de ahorro y aviso cuando el límite va justo.
